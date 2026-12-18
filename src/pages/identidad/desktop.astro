@@ -1,0 +1,147 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import Icon from '../../components/Icon.astro';
+import TinkuLogo from '../../components/TinkuLogo.astro';
+import { identityNavGroups } from '../../data/navigation';
+---
+
+<DocsLayout
+  title="Identidad Desktop · Tinku Cobalt"
+  description="Lineamientos de identidad visual Tinku Cobalt para aplicaciones nativas de escritorio en Rust e iced."
+  activeSection="identidad"
+  brandSub="Identidad · Desktop"
+  navGroups={identityNavGroups}
+  breadcrumbSection="Identidad"
+  breadcrumbSectionHref="/identidad"
+  breadcrumbCurrent="Desktop"
+>
+  <div class="t-intro">
+    <div>
+      <div class="mb-2 flex items-center gap-2 flex-wrap">
+        <span class="t-badge active">Plataforma activa · Rust e iced</span>
+        <span class="t-badge brand">Tinku Cobalt</span>
+      </div>
+      <h1>Identidad Desktop</h1>
+      <p>
+        En escritorio, las superficies <strong>Obsidiana (<code>#0B1019</code>)</strong> ceden todo el protagonismo al
+        documento. El <strong>Azul Cobalto (<code>#2455E6</code>)</strong> confirma la acción principal y el
+        <strong>Cian Glaciar (<code>#73DCFF</code>)</strong> identifica herramientas de Inteligencia Artificial.
+      </p>
+    </div>
+    <a href="/desktop" class="t-btn primary">
+      Ir a Tinku Desktop Docs
+      <Icon name="arrow-right" size={15} />
+    </a>
+  </div>
+
+  <h2>Firma de producto en barra de título</h2>
+  <p>
+    Escribe <strong>Tinku PDF</strong>, <strong>Tinku Encoder</strong> y <strong>Tinku Stream</strong> en
+    <strong>Poppins Bold</strong> junto a la cabeza del oso. Mantén <strong>«Tinku Labs»</strong> en la ventana de
+    información (Acerca de) e instaladores.
+  </p>
+
+  <div class="t-box mt-4">
+    <div class="flex flex-col gap-3">
+      {[
+        { app: 'Tinku PDF', file: 'Identidad.pdf', aiTag: 'Asistente IA', action: 'Ejecutar OCR' },
+        { app: 'Tinku Encoder', file: 'Cola · 2 archivos', aiTag: 'Audio limpio IA', action: 'Convertir' },
+        { app: 'Tinku Stream', file: 'Escena: Escritorio', aiTag: 'Subtítulos locales', action: 'Transmitir' },
+      ].map((win) => (
+        <div class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl border border-border bg-raised">
+          <div class="flex items-center gap-3 min-w-0">
+            <TinkuLogo variant="auto" class="w-6 h-6 object-contain" />
+            <strong class="font-brand font-bold text-sm whitespace-nowrap">{win.app}</strong>
+            <span class="text-xs px-2.5 py-1 rounded-md bg-surface border border-border text-muted truncate">
+              {win.file}
+            </span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="hidden md:inline-flex items-center gap-1 text-[11px] px-2.5 py-1 rounded-md bg-ai-surface text-ai border border-ai/30 font-medium">
+              <Icon name="sparkles" size={12} />
+              {win.aiTag}
+            </span>
+            <span class="text-xs px-2.5 py-1 rounded-md bg-primary text-white font-medium">{win.action}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <h2>Íconos de aplicación (.ico / .icns / .png)</h2>
+  <div class="t-cols mt-3">
+    <div class="t-box">
+      <h3>Contenedores nativos</h3>
+      <div class="flex items-center gap-5 my-4 flex-wrap">
+        <div class="flex flex-col items-center gap-2">
+          <div
+            class="w-16 h-16 rounded-2xl flex items-center justify-center shadow-lg"
+            style="background:#0B1019;border:1px solid #283344;"
+          >
+            <TinkuLogo variant="white" alt="Ícono Obsidiana" class="w-11 h-11 object-contain" />
+          </div>
+          <small>Obsidiana</small>
+        </div>
+
+        <div class="flex flex-col items-center gap-2">
+          <div
+            class="w-16 h-16 rounded-2xl flex items-center justify-center shadow-lg"
+            style="background:#F4F1E9;border:1px solid #DCE2EB;"
+          >
+            <TinkuLogo variant="cobalt" alt="Ícono Sillar + Cobalto" class="w-11 h-11 object-contain" />
+          </div>
+          <small>Sillar + Cobalto</small>
+        </div>
+
+        <div class="flex flex-col items-center gap-2">
+          <div
+            class="w-16 h-16 rounded-2xl flex items-center justify-center shadow-lg"
+            style="background:#2455E6;"
+          >
+            <TinkuLogo variant="white" alt="Ícono Cobalto" class="w-11 h-11 object-contain" />
+          </div>
+          <small>Cobalto</small>
+        </div>
+
+        <div class="flex flex-col items-center gap-2">
+          <div class="w-10 h-10 rounded-lg flex items-center justify-center border border-border bg-raised">
+            <TinkuLogo variant="auto" alt="Bandeja del sistema" class="w-6 h-6 object-contain" />
+          </div>
+          <small>Bandeja 24 px</small>
+        </div>
+      </div>
+      <p>
+        Incluye resoluciones de <code>16, 24, 32, 48, 64 y 256 px</code> para escalado Windows 100 %–200 %.
+      </p>
+    </div>
+
+    <div class="t-box">
+      <h3>Reglas Tinku Cobalt en escritorio</h3>
+      <div class="t-spec">
+        <span>Superficie oscura</span>
+        <code>Obsidiana #0B1019 · Panel #111824</code>
+      </div>
+      <div class="t-spec">
+        <span>Acción directa</span>
+        <code>Azul Cobalto #2455E6 + texto blanco</code>
+      </div>
+      <div class="t-spec">
+        <span>Asistencia de IA</span>
+        <code>Cian Glaciar #73DCFF + destello</code>
+      </div>
+      <div class="t-spec">
+        <span>Resguardo del oso</span>
+        <code>≥ 1 diámetro de pupila alrededor</code>
+      </div>
+    </div>
+  </div>
+
+  <div class="flex items-center gap-3 mt-8 flex-wrap">
+    <a href="/desktop/color" class="t-btn primary">Ver los 19 tokens</a>
+    <a href="/identidad/fisica" class="t-btn">Identidad física</a>
+    <a href="/identidad/web" class="t-btn ghost">
+      Siguiente: Identidad Web
+      <Icon name="arrow-right" size={15} />
+    </a>
+  </div>
+</DocsLayout>

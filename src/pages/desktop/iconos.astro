@@ -1,0 +1,107 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import Icon from '../../components/Icon.astro';
+import { desktopNavGroups } from '../../data/navigation';
+import { buildTablerSvgCatalog } from '../../data/icons';
+
+const tablerCatalog = buildTablerSvgCatalog();
+const icons = Object.entries(tablerCatalog);
+---
+
+<DocsLayout
+  title="Iconografía · Tinku Desktop"
+  description="Catálogo de iconos Tabler Outline para apps de escritorio en Rust e iced."
+  activeSection="desktop"
+  brandSub="Desktop"
+  navGroups={desktopNavGroups}
+  breadcrumbSection="Tinku Desktop"
+  breadcrumbSectionHref="/desktop"
+  breadcrumbCurrent="Iconografía"
+>
+  <div class="t-intro">
+    <div>
+      <h1>Iconografía</h1>
+      <p>
+        <strong>Tabler Outline</strong> · trazo 1,75 · <code>16 px</code> en herramientas, <code>20 px</code> en
+        navegación y <code>24 px</code> en estados vacíos. Selecciona un icono para copiar su código SVG.
+      </p>
+    </div>
+  </div>
+
+  <div class="t-box">
+    <div class="flex items-end justify-between gap-4 flex-wrap mb-4">
+      <label class="t-label flex-1 min-w-[220px]">
+        <span>Buscar por nombre ({icons.length} iconos incluidos)</span>
+        <input
+          id="icon-filter-input"
+          type="text"
+          class="t-input w-full"
+          placeholder="Ej. photo, arrow, video, pdf…"
+        />
+      </label>
+    </div>
+
+    <div
+      id="icon-grid"
+      class="grid gap-2.5"
+      style="grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));"
+    >
+      {icons.map(([key, svg]) => (
+        <button
+          type="button"
+          class="t-btn flex-col gap-2.5 !h-[94px] !whitespace-normal text-[11px] !text-[var(--muted)] hover:!border-[var(--focus)]"
+          data-icon-name={key}
+          data-copy-value={svg}
+          title={`Copiar SVG: ${key}`}
+        >
+          <span class="text-[var(--ink)]">
+            <Icon name={key} size={24} />
+          </span>
+          <span class="truncate max-w-full">{key}</span>
+        </button>
+      ))}
+    </div>
+    <p id="icon-empty-msg" class="hidden text-center py-6">No hay coincidencias para esa búsqueda.</p>
+  </div>
+
+  <h2>SVG locales para escritorio sin conexión</h2>
+  <div class="t-box">
+    <p class="!mt-0">
+      El Figma original emplea Lucide; esta especificación adopta <strong>Tabler Outline</strong> con trazo 1,75 por su
+      coherencia geométrica y compatibilidad directa con <code>iced::widget::svg</code>. Mantén el área interactiva del
+      botón aunque cambie el tamaño del dibujo y conserva el aviso MIT de Tabler junto a los recursos redistribuidos.
+    </p>
+    <div class="flex items-center gap-3 flex-wrap mt-4">
+      <a href="/desktop/rust" class="t-btn primary">Ver integración en Rust e iced</a>
+      <a href="https://tabler.io/icons" target="_blank" rel="noopener" class="t-btn">
+        Catálogo completo Tabler
+        <Icon name="arrow-up-right" size={14} />
+      </a>
+    </div>
+  </div>
+
+  <script>
+    function initIconsPage() {
+      const grid = document.getElementById('icon-grid');
+      if (!grid) return;
+
+      const input = document.getElementById('icon-filter-input') as HTMLInputElement | null;
+      const emptyMsg = document.getElementById('icon-empty-msg');
+      const buttons = grid.querySelectorAll<HTMLButtonElement>('[data-icon-name]');
+
+      input?.addEventListener('input', () => {
+        const q = input.value.toLowerCase().trim();
+        let visible = 0;
+        buttons.forEach((btn) => {
+          const name = btn.dataset.iconName ?? '';
+          const match = name.includes(q);
+          btn.classList.toggle('hidden', !match);
+          if (match) visible++;
+        });
+        emptyMsg?.classList.toggle('hidden', visible > 0);
+      });
+    }
+
+    document.addEventListener('astro:page-load', initIconsPage);
+  </script>
+</DocsLayout>

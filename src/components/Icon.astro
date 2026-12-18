@@ -1,0 +1,19 @@
+---
+import { resolveTablerIcon } from '../data/icons';
+
+interface Props {
+  name: string;
+  size?: number;
+  stroke?: number;
+  class?: string;
+}
+
+const { name, size = 16, stroke = 1.75, class: className = '' } = Astro.props;
+const IconComponent = resolveTablerIcon(name);
+---
+
+<span
+  class={`inline-flex shrink-0 items-center justify-center leading-none [&>svg]:block ${className}`}
+>
+  <IconComponent size={size} stroke={stroke} aria-hidden="true" />
+</span>

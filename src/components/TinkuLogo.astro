@@ -1,0 +1,43 @@
+---
+import { getImage } from 'astro:assets';
+import cobaltLogo from '../assets/logo_tinku_bear.png';
+import whiteLogo from '../assets/logo_tinku_bear_white.png';
+
+interface Props {
+  variant?: 'auto' | 'cobalt' | 'white' | 'sillar' | 'obsidian' | 'ai';
+  class?: string;
+  alt?: string;
+}
+
+const { variant = 'auto', class: className = 'w-8 h-8 object-contain', alt = '' } = Astro.props;
+const options = { width: 144, format: 'webp', quality: 90 } as const;
+const white = await getImage({ src: whiteLogo, ...options });
+const cobalt = await getImage({ src: cobaltLogo, ...options });
+---
+
+{variant === 'cobalt' && (
+  <img src={cobalt.src} {...cobalt.attributes} alt={alt} class={className} />
+)}
+
+{variant === 'white' && (
+  <img src={white.src} {...white.attributes} alt={alt} class={className} />
+)}
+
+{variant === 'auto' && (
+  <>
+    <img src={white.src} {...white.attributes} alt={alt} class={`logo-dark-only ${className}`} />
+    <img src={cobalt.src} {...cobalt.attributes} alt={alt} class={`logo-light-only ${className}`} />
+  </>
+)}
+
+{(variant === 'sillar' || variant === 'obsidian' || variant === 'ai') && (
+  <span
+    role={alt ? 'img' : undefined}
+    aria-label={alt || undefined}
+    aria-hidden={alt ? undefined : 'true'}
+    class={`tinku-bear-mask ${className}`}
+    style={`--tinku-bear-mask: url("${white.src}"); background-color:${
+      variant === 'sillar' ? '#F4F1E9' : variant === 'obsidian' ? '#0B1019' : '#73DCFF'
+    };`}
+  />
+)}

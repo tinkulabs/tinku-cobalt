@@ -1,0 +1,101 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import { desktopNavGroups } from '../../data/navigation';
+import { tokens, brandSwatches, colorLabels } from '../../data/tokens';
+
+const colorPayload = JSON.stringify({
+  dark: tokens.colors.dark,
+  light: tokens.colors.light,
+  labels: colorLabels,
+});
+---
+
+<DocsLayout
+  title="Color y contraste · Tinku Cobalt"
+  description="Paleta oficial Tinku Cobalt (Obsidiana, Blanco Sillar, Azul Cobalto y Cian Glaciar) con 19 tokens semánticos copiables."
+  activeSection="desktop"
+  brandSub="Desktop"
+  navGroups={desktopNavGroups}
+  breadcrumbSection="Tinku Labs"
+  breadcrumbSectionHref="/desktop"
+  breadcrumbCurrent="Color y contraste"
+>
+  <div class="t-intro">
+    <div>
+      <h1>Color y contraste</h1>
+      <p>
+        Selecciona un color para copiar su código HEX. Cambia el tema en la barra superior para ver los valores de cada
+        función en modo oscuro y claro.
+      </p>
+    </div>
+  </div>
+
+  <h2>Marca</h2>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+    {brandSwatches.map((s) => (
+      <button type="button" class="t-sw" data-copy-value={s.hex}>
+        <div class="t-sw-chip" style={`background:${s.hex};`} />
+        <div class="t-sw-meta">
+          <span class="font-medium">{s.name}</span>
+          <code>{s.hex}</code>
+        </div>
+      </button>
+    ))}
+  </div>
+
+  <h2 id="ui-palette-heading">Interfaz · Oscura</h2>
+  <div id="ui-palette-grid" class="t-colors">
+    {colorLabels.map(({ key, label }) => {
+      const hex = tokens.colors.dark[key];
+      return (
+        <button type="button" class="t-sw" data-copy-value={hex} data-token-key={key}>
+          <div class="t-sw-chip" style={`background:${hex};`} />
+          <div class="t-sw-meta">
+            <span>{label} · {key}</span>
+            <code>{hex}</code>
+          </div>
+        </button>
+      );
+    })}
+  </div>
+
+  <h2>Uso del color</h2>
+  <div class="t-box">
+    <p class="!mt-0">
+      <strong>Obsidiana (<code>#0B1019</code>)</strong> para el fondo y <strong>Azul Cobalto (<code>#2455E6</code>)</strong>
+      con texto blanco para las acciones directas. Identifica la <strong>Inteligencia Artificial</strong> con un destello,
+      una etiqueta clara y su color propio (<strong>Cian Glaciar <code>#73DCFF</code></strong>). Reserva el rojo
+      (<code>danger</code>) para errores y acciones destructivas, siempre acompañado de un texto que describa la acción.
+    </p>
+  </div>
+
+  <script id="palette-data" type="application/json" set:html={colorPayload} />
+
+  <script>
+    function syncPaletteSwatches() {
+      const dataEl = document.getElementById('palette-data');
+      const grid = document.getElementById('ui-palette-grid');
+      if (!dataEl?.textContent || !grid) return;
+      const paletteData = JSON.parse(dataEl.textContent);
+      const theme = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+      const heading = document.getElementById('ui-palette-heading');
+      if (heading) {
+        heading.textContent = `Interfaz · ${theme === 'dark' ? 'Oscura' : 'Clara'}`;
+      }
+      const colors = paletteData[theme];
+      grid.querySelectorAll<HTMLButtonElement>('[data-token-key]').forEach((btn) => {
+        const key = btn.dataset.tokenKey;
+        if (!key || !colors[key]) return;
+        const hex = colors[key];
+        btn.dataset.copyValue = hex;
+        const chip = btn.querySelector<HTMLElement>('.t-sw-chip');
+        const code = btn.querySelector<HTMLElement>('code');
+        if (chip) chip.style.background = hex;
+        if (code) code.textContent = hex;
+      });
+    }
+
+    document.addEventListener('astro:page-load', syncPaletteSwatches);
+    window.addEventListener('tinku:theme-change', syncPaletteSwatches);
+  </script>
+</DocsLayout>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340">
+  <title>Paleta Tinku Cobalt</title>
+  <rect width="300" height="340" fill="#0B1019"/>
+  <rect x="300" width="300" height="340" fill="#F4F1E9"/>
+  <rect x="600" width="300" height="340" fill="#2455E6"/>
+  <rect x="900" width="300" height="340" fill="#73DCFF"/>
+  <g font-family="Inter, system-ui, sans-serif">
+    <g fill="#F4F1E9">
+      <path d="M36 205h228" stroke="currentColor" color="#F4F1E9" opacity=".35"/>
+      <text x="36" y="87" font-size="25" opacity=".72">01</text>
+      <text x="36" y="250" font-size="32" font-weight="700">Obsidiana</text>
+      <text x="36" y="287" font-size="23" font-family="monospace">#0B1019</text>
+    </g>
+    <g transform="translate(300)" color="#0B1019" fill="currentColor">
+      <path d="M36 205h228" stroke="currentColor" opacity=".35"/>
+      <text x="36" y="87" font-size="25" opacity=".72">02</text>
+      <text x="36" y="250" font-size="32" font-weight="700">Blanco Sillar</text>
+      <text x="36" y="287" font-size="23" font-family="monospace">#F4F1E9</text>
+    </g>
+    <g transform="translate(600)" color="#FFFFFF" fill="currentColor">
+      <path d="M36 205h228" stroke="currentColor" opacity=".4"/>
+      <text x="36" y="87" font-size="25" opacity=".8">03</text>
+      <text x="36" y="250" font-size="32" font-weight="700">Azul Cobalto</text>
+      <text x="36" y="287" font-size="23" font-family="monospace">#2455E6</text>
+    </g>
+    <g transform="translate(900)" color="#0B1019" fill="currentColor">
+      <path d="M36 205h228" stroke="currentColor" opacity=".35"/>
+      <text x="36" y="87" font-size="25" opacity=".72">04</text>
+      <text x="36" y="250" font-size="32" font-weight="700">Cian Glaciar</text>
+      <text x="36" y="287" font-size="23" font-family="monospace">#73DCFF</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,126 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import Icon from '../../components/Icon.astro';
+import CodeBlock from '../../components/CodeBlock.astro';
+import { desktopNavGroups } from '../../data/navigation';
+
+const quickRust = `mod tinku;
+let [r, g, b] = tinku::dark::PRIMARY;
+let fondo = iced::Color::from_rgb8(r, g, b);`;
+---
+
+<DocsLayout
+  title="Encoder y Stream · Patrones de escritorio"
+  description="Patrones de escritorio para colas por lote en Tinku Encoder y controles en vivo de Tinku Stream."
+  activeSection="desktop"
+  brandSub="Desktop"
+  navGroups={desktopNavGroups}
+  breadcrumbSection="Tinku Desktop"
+  breadcrumbSectionHref="/desktop"
+  breadcrumbCurrent="Encoder y Stream"
+>
+  <div class="t-intro">
+    <div>
+      <h1>Patrones de escritorio</h1>
+      <p>
+        La misma jerarquía visual para editar, convertir y transmitir. Los ejemplos interactivos usan datos de muestra
+        para validar alineación, controles en lote y estabilidad de audio.
+      </p>
+    </div>
+  </div>
+
+  <div class="t-cols">
+    <section class="t-box">
+      <h3>Tinku Encoder · Cola</h3>
+      <div class="t-spec">
+        <span class="inline-flex items-center gap-2">
+          <Icon name="file-text" size={15} /> Arequipa.mov
+        </span>
+        <code class="tabular-nums">MP4 · 1080p</code>
+      </div>
+      <div class="t-spec">
+        <span class="inline-flex items-center gap-2">
+          <Icon name="wave-sine" size={15} /> Entrevista.wav
+        </span>
+        <code class="tabular-nums">MP3 · 320 kb/s</code>
+      </div>
+      <div class="my-4">
+        <button id="encoder-run-btn" type="button" class="t-btn primary">
+          <Icon name="player-play" size={15} /> Convertir 2 archivos
+        </button>
+      </div>
+      <p>Alinea los formatos y bitrates a la derecha con cifras tabulares y agrupa las acciones por lote debajo de la lista.</p>
+    </section>
+
+    <section class="t-box">
+      <h3>Tinku Stream · Controles</h3>
+      <div class="t-spec">
+        <span>Micrófono</span>
+        <label class="t-check">
+          <input id="stream-mic" class="t-switch" role="switch" type="checkbox" checked />
+          <span id="stream-mic-label">Activo</span>
+        </label>
+      </div>
+      <div class="t-spec">
+        <span>Escena</span>
+        <select class="t-input" aria-label="Escena">
+          <option>Escritorio</option>
+          <option>Cámara</option>
+          <option>Pantalla + Cámara</option>
+        </select>
+      </div>
+      <div class="my-4">
+        <button id="stream-test-btn" type="button" class="t-btn primary" aria-pressed="false">
+          <Icon name="player-play" size={15} />
+          <span id="stream-test-label">Probar transmisión</span>
+        </button>
+      </div>
+      <p>Conserva los controles de audio siempre visibles al cambiar de escena. La prueba es local y no emite contenido.</p>
+    </section>
+  </div>
+
+  <h2>Escalado DPI y tema en Rust e iced</h2>
+  <p>
+    Los nombres de color describen la función del componente. Al cambiar el tema, actualiza la paleta y conserva el
+    documento, la página y la selección en el estado de la aplicación.
+  </p>
+  <div class="my-4">
+    <CodeBlock code={quickRust} label="Aplicación rápida de tokens en iced" />
+  </div>
+  <div class="t-box">
+    <p class="!mt-0">
+      Usa siempre <strong>unidades lógicas</strong>. Comprueba la barra de herramientas al <code>100 %</code>,
+      <code>125 %</code>, <code>150 %</code> y <code>200 %</code> de escala en Windows y monitores HiDPI. Cuando falte
+      espacio horizontal, agrupa las herramientas secundarias dentro de un menú desplegable manteniendo visible la
+      acción principal.
+    </p>
+  </div>
+
+  <script>
+    function initPatternsPage() {
+      const encBtn = document.getElementById('encoder-run-btn');
+      if (!encBtn) return;
+
+      encBtn.addEventListener('click', () => {
+        window.tinku?.toast('Conversión simulada · 2 archivos en cola');
+      });
+
+      const micInput = document.getElementById('stream-mic') as HTMLInputElement | null;
+      const micLabel = document.getElementById('stream-mic-label');
+      micInput?.addEventListener('change', () => {
+        if (micLabel) micLabel.textContent = micInput.checked ? 'Activo' : 'Silenciado';
+      });
+
+      const streamBtn = document.getElementById('stream-test-btn');
+      const streamLabel = document.getElementById('stream-test-label');
+      streamBtn?.addEventListener('click', () => {
+        const active = streamBtn.classList.toggle('on');
+        streamBtn.classList.toggle('primary', !active);
+        streamBtn.setAttribute('aria-pressed', String(active));
+        if (streamLabel) streamLabel.textContent = active ? 'Detener prueba' : 'Probar transmisión';
+      });
+    }
+
+    document.addEventListener('astro:page-load', initPatternsPage);
+  </script>
+</DocsLayout>

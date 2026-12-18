@@ -1,0 +1,151 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import Icon from '../../components/Icon.astro';
+import TinkuLogo from '../../components/TinkuLogo.astro';
+import { identityNavGroups } from '../../data/navigation';
+---
+
+<DocsLayout
+  title="Identidad Mobile · Tinku Cobalt"
+  description="Lineamientos de identidad visual Tinku Cobalt para aplicaciones móviles iOS y Android de Tinku Labs."
+  activeSection="identidad"
+  brandSub="Identidad · Mobile"
+  navGroups={identityNavGroups}
+  breadcrumbSection="Identidad"
+  breadcrumbSectionHref="/identidad"
+  breadcrumbCurrent="Mobile"
+>
+  <div class="t-intro">
+    <div>
+      <div class="mb-2 flex items-center gap-2 flex-wrap">
+        <span class="t-badge brand">Tinku Cobalt</span>
+        <span class="t-badge">Librería Mobile en Fase 3</span>
+      </div>
+      <h1>Identidad Mobile</h1>
+      <p>
+        En pantallas táctiles, la cabeza del oso de anteojos funciona sola sin texto: mantiene legibilidad inmediata en
+        íconos de inicio, notificaciones y barras compactas.
+      </p>
+    </div>
+    <a href="/mobile" class="t-btn">
+      Ver hoja de ruta Mobile
+      <Icon name="arrow-right" size={15} />
+    </a>
+  </div>
+
+  <h2>Íconos de lanzador (iOS y Android)</h2>
+  <div class="t-cols mt-3">
+    <div class="t-box">
+      <h3>Máscaras y variantes cromáticas</h3>
+      <div class="flex items-center gap-6 my-5 flex-wrap">
+        <div class="flex flex-col items-center gap-2">
+          <div
+            class="w-[72px] h-[72px] rounded-[18px] flex items-center justify-center shadow-md"
+            style="background:#F4F1E9;border:1px solid #DCE2EB;"
+          >
+            <TinkuLogo variant="cobalt" alt="Ícono Sillar con oso Cobalto" class="w-11 h-11 object-contain" />
+          </div>
+          <small>Sillar + Cobalto</small>
+        </div>
+
+        <div class="flex flex-col items-center gap-2">
+          <div
+            class="w-[72px] h-[72px] rounded-full flex items-center justify-center shadow-md relative"
+            style="background:#0B1019;border:1px solid #283344;"
+          >
+            <span
+              class="absolute inset-2 rounded-full border border-dashed border-[#73DCFF]/55 pointer-events-none"
+              aria-hidden="true"
+            />
+            <TinkuLogo variant="white" alt="Ícono Android adaptativo" class="w-10 h-10 object-contain" />
+          </div>
+          <small>Android · Safe 66 %</small>
+        </div>
+
+        <div class="flex flex-col items-center gap-2">
+          <div
+            class="w-[72px] h-[72px] rounded-[18px] flex items-center justify-center shadow-md"
+            style="background:#2455E6;"
+          >
+            <TinkuLogo variant="white" alt="Ícono Cobalto" class="w-11 h-11 object-contain" />
+          </div>
+          <small>Variante Cobalto</small>
+        </div>
+      </div>
+      <p>
+        Conserva la cabeza del oso dentro del círculo central del <strong>66 %</strong> en Android Adaptive Icons y deja
+        al menos el diámetro de una pupila como margen interno.
+      </p>
+    </div>
+
+    <div class="t-box">
+      <h3>Splash Screen y navegación móvil</h3>
+      <div class="flex items-center justify-center gap-4 my-3 flex-wrap">
+        <!-- Phone Splash Mockup -->
+        <div
+          class="w-[152px] h-[234px] rounded-[24px] border-2 flex flex-col items-center justify-between p-4"
+          style="background:#0B1019;border-color:#283344;color:#F5F7FA;"
+        >
+          <span class="w-12 h-1.5 rounded-full bg-[#192231]" />
+          <div class="flex flex-col items-center gap-2">
+            <TinkuLogo variant="white" class="w-12 h-12 object-contain" />
+            <span class="font-brand text-xs font-bold tracking-tight text-[#F5F7FA]">Tinku</span>
+          </div>
+          <span class="font-brand font-semibold text-[10px] text-[#89ABFF]">Tinku Labs</span>
+        </div>
+
+        <!-- Phone App UI Mockup -->
+        <div class="w-[152px] h-[234px] rounded-[24px] border-2 border-border bg-surface flex flex-col justify-between overflow-hidden">
+          <div class="flex items-center justify-between px-3 py-2.5 border-b border-border">
+            <div class="flex items-center gap-1.5">
+              <TinkuLogo variant="auto" class="w-5 h-5 object-contain" />
+              <span class="text-xs font-semibold">Tinku PDF</span>
+            </div>
+            <span class="text-ai"><Icon name="sparkles" size={13} /></span>
+          </div>
+          <div class="p-3 flex-1 flex flex-col gap-2">
+            <div class="h-11 rounded-lg bg-raised border border-border p-2 flex items-center justify-between">
+              <span class="text-[10px] text-muted">Reconocer texto</span>
+              <span class="w-2 h-2 rounded-full bg-primary" />
+            </div>
+            <div class="h-11 rounded-lg bg-ai-surface border border-ai/30 p-2 flex items-center">
+              <span class="text-[10px] text-ai font-medium">Asistente IA</span>
+            </div>
+          </div>
+          <div class="flex items-center justify-around py-2 border-t border-border text-muted">
+            <span class="text-accent"><Icon name="file-text" size={14} /></span>
+            <span class="text-ai"><Icon name="text-scan-2" size={14} /></span>
+            <Icon name="settings" size={14} />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2>Reglas clave de marca móvil</h2>
+  <div class="t-box mt-3">
+    <div class="t-spec">
+      <span>Nombre en pantalla de inicio</span>
+      <code>Máximo 12 caracteres (ej. "Tinku PDF")</code>
+    </div>
+    <div class="t-spec">
+      <span>Navegación principal</span>
+      <code>Barra inferior · objetivo táctil ≥ 44 px</code>
+    </div>
+    <div class="t-spec">
+      <span>Fondo oscuro móvil</span>
+      <code>Obsidiana #0B1019 + superficies #111824</code>
+    </div>
+    <div class="t-spec">
+      <span>Funciones de cámara / OCR IA</span>
+      <code>Cian Glaciar #73DCFF + icono de destello</code>
+    </div>
+  </div>
+
+  <div class="flex items-center gap-3 mt-8 flex-wrap">
+    <a href="/identidad/web" class="t-btn ghost">
+      <Icon name="arrow-left" size={15} /> Identidad Web
+    </a>
+    <a href="/identidad" class="t-btn">Volver a Identidad visual</a>
+  </div>
+</DocsLayout>

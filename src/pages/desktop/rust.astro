@@ -1,0 +1,95 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import Icon from '../../components/Icon.astro';
+import CodeBlock from '../../components/CodeBlock.astro';
+import { desktopNavGroups } from '../../data/navigation';
+import {
+  generateRustTokensModule,
+  rustSvgSnippet,
+  rustUsageSnippet,
+} from '../../data/tokens';
+
+const cargoSnippet = `[dependencies]
+iced = { version = "0.14", features = ["svg"] }`;
+
+const rustTokensSource = generateRustTokensModule();
+---
+
+<DocsLayout
+  title="Rust e iced · Tinku Desktop"
+  description="Guía práctica para integrar los tokens de Tinku Desktop e iconos SVG locales en aplicaciones Rust con iced 0.14."
+  activeSection="desktop"
+  brandSub="Desktop"
+  navGroups={desktopNavGroups}
+  breadcrumbSection="Tinku Desktop"
+  breadcrumbSectionHref="/desktop"
+  breadcrumbCurrent="Rust e iced"
+>
+  <div class="t-intro">
+    <div>
+      <h1>Rust e iced</h1>
+      <p>
+        Usa SVG locales y constantes RGB tipadas para mantener tus apps de escritorio disponibles sin conexión, con
+        arranque instantáneo y sin ejecutar Node ni un navegador incrustado.
+      </p>
+    </div>
+  </div>
+
+  <h2>1. Activa el soporte SVG en Cargo.toml</h2>
+  <p>
+    Ejemplo para <code>iced 0.14</code>. Si ya tienes otras características habilitadas (como <code>tokio</code> o
+    <code>canvas</code>), agrega <code>"svg"</code> a tu lista existente.
+  </p>
+  <div class="mt-3">
+    <CodeBlock code={cargoSnippet} label="Cargo.toml" />
+  </div>
+
+  <h2>2. Inserta iconos SVG locales en el ejecutable</h2>
+  <p>
+    Copia el código SVG desde <a href="/desktop/iconos">Iconografía</a> y guárdalo en la carpeta <code>assets/</code>
+    junto a <code>src/</code>. Al reemplazar <code>currentColor</code> antes de crear el <code>Handle</code>, el trazo se adapta
+    automáticamente a modo oscuro o claro.
+  </p>
+  <div class="mt-3">
+    <CodeBlock code={rustSvgSnippet} label="src/icons.rs" />
+  </div>
+
+  <h2>3. Aplica el módulo de tokens tinku.rs</h2>
+  <p>
+    Copia <code>tinku.rs</code> dentro de <code>src/</code> y declara <code>mod tinku;</code>. Usa
+    <code>tinku::dark::PRIMARY</code> o <code>tinku::light::PRIMARY</code> según el tema activo en el estado de tu
+    aplicación.
+  </p>
+  <div class="mt-3">
+    <CodeBlock code={rustUsageSnippet} label="src/theme.rs" />
+  </div>
+
+  <h2>Código completo de tinku.rs</h2>
+  <p>Generado directamente desde la misma fuente de tokens que esta documentación.</p>
+  <div class="mt-3">
+    <CodeBlock code={rustTokensSource} label="src/tinku.rs" />
+  </div>
+
+  <div class="t-box mt-6">
+    <h3>Referencias y licencias</h3>
+    <p>
+      Conserva el aviso MIT de Tabler Icons junto a los recursos redistribuidos en tu paquete. Consulta la documentación
+      oficial de <code>iced</code> para personalizar botones, sliders y diálogos nativos.
+    </p>
+    <div class="flex items-center gap-3 flex-wrap mt-3">
+      <a
+        href="https://docs.rs/iced/0.14.0/iced/widget/svg/struct.Handle.html"
+        target="_blank"
+        rel="noopener"
+        class="t-btn"
+      >
+        Referencia iced::widget::svg::Handle
+        <Icon name="arrow-up-right" size={14} />
+      </a>
+      <a href="https://github.com/tabler/tabler-icons" target="_blank" rel="noopener" class="t-btn">
+        Tabler Icons en GitHub
+        <Icon name="arrow-up-right" size={14} />
+      </a>
+    </div>
+  </div>
+</DocsLayout>

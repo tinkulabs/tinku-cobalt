@@ -1,0 +1,101 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import Icon from '../../components/Icon.astro';
+import { desktopNavGroups } from '../../data/navigation';
+import { tokens, desktopTypeScale } from '../../data/tokens';
+---
+
+<DocsLayout
+  title="Tipografía y medidas · Tinku Desktop"
+  description="Escala tipográfica Inter, espaciado base 4, radios de esquina y tamaños de iconos para Tinku Desktop."
+  activeSection="desktop"
+  brandSub="Desktop"
+  navGroups={desktopNavGroups}
+  breadcrumbSection="Tinku Desktop"
+  breadcrumbSectionHref="/desktop"
+  breadcrumbCurrent="Tipografía y medidas"
+>
+  <div class="t-intro">
+    <div>
+      <h1>Tipografía y medidas</h1>
+      <p>
+        <strong>Inter</strong> para la interfaz y cifras tabulares (<code>tabular-nums</code>) para tiempos, páginas y
+        porcentajes. Todas las medidas se definen en unidades lógicas sobre base de 4.
+      </p>
+    </div>
+  </div>
+
+  <div class="t-cols">
+    <section class="t-box">
+      <h3>Inter · Escala de escritorio</h3>
+      {desktopTypeScale.map((row) => (
+        <div class="t-spec">
+          <span style={`font-size:${row.size}px;font-weight:${row.weight};line-height:${row.lineHeight}px;`}>
+            {row.name}
+          </span>
+          <code class="tabular-nums">
+            {row.size} / {row.lineHeight} · {row.weight}
+          </code>
+        </div>
+      ))}
+      <p class="mt-3">
+        Tamaño / interlineado en unidades lógicas · peso. En Windows, usa <strong>Segoe UI</strong> como alternativa del
+        sistema.
+      </p>
+    </section>
+
+    <section class="t-box">
+      <h3>Espaciado · base de 4</h3>
+      {tokens.sizes.space.map((n) => (
+        <div class="t-spec">
+          <div class="flex-1 pr-4">
+            <div style={`background:var(--accent);height:8px;border-radius:3px;width:${Math.min(100, n * 2.5)}%;`} />
+          </div>
+          <code class="tabular-nums">{n} px</code>
+        </div>
+      ))}
+      <p class="mt-3">
+        Usa múltiplos de 4 en rellenos y separaciones: 8 px entre botones de una barra, 16 px en paneles laterales y 24 px
+        en diálogos.
+      </p>
+    </section>
+
+    <section class="t-box">
+      <h3>Radio de esquina</h3>
+      <div class="flex items-center gap-3 flex-wrap my-4">
+        {tokens.sizes.radius.map((n) => (
+          <div
+            class="flex items-center justify-center font-medium tabular-nums"
+            style={`width:64px;height:54px;background:var(--selected);color:var(--accent);border-radius:${n}px;`}
+          >
+            {n}
+          </div>
+        ))}
+      </div>
+      <p>
+        <code>6</code> para controles compactos, <code>8</code> para botones estándar, <code>12</code> para grupos y
+        tarjetas internas, y <code>16</code> para ventanas y diálogos.
+      </p>
+    </section>
+
+    <section class="t-box">
+      <h3>Iconos Tabler</h3>
+      <div class="flex items-center gap-4 flex-wrap my-5 text-[var(--ink)]">
+        <Icon name="folder-open" size={20} />
+        <Icon name="photo" size={20} />
+        <Icon name="text-scan-2" size={20} />
+        <Icon name="typography" size={20} />
+        <Icon name="adjustments-horizontal" size={20} />
+        <Icon name="stack-2" size={20} />
+        <Icon name="sparkles" size={20} />
+      </div>
+      <p>
+        Trazo constante de <strong>1,75</strong>. Usa <code>16 px</code> en barras de herramientas, <code>20 px</code> en
+        navegación y <code>24 px</code> en estados vacíos. Asigna siempre un nombre accesible a cada botón sin texto.
+      </p>
+      <div class="mt-4">
+        <a href="/desktop/iconos" class="t-btn">Explorar catálogo SVG</a>
+      </div>
+    </section>
+  </div>
+</DocsLayout>

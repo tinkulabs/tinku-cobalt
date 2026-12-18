@@ -1,0 +1,99 @@
+---
+import { encuentroPaths } from '../data/tokens';
+
+interface Props {
+  variant?: 'hero' | 'sample';
+}
+
+const { variant = 'hero' } = Astro.props;
+---
+
+<div class:list={['encuentro-motion', variant]} aria-hidden="true">
+  <svg
+    width="1000"
+    height="600"
+    viewBox="-24 -24 1048 648"
+    preserveAspectRatio="xMaxYMax meet"
+    fill="none"
+    stroke="#F4F1E9"
+    stroke-width="3"
+  >
+    {encuentroPaths.map((path, index) => (
+      <path d={path} style={`--wave-delay: ${index * 220}ms;`} />
+    ))}
+  </svg>
+</div>
+
+<style>
+  .encuentro-motion {
+    display: flex;
+    align-items: center;
+    pointer-events: none;
+  }
+
+  .hero {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 58%;
+    mask-image: linear-gradient(90deg, transparent, #000 38%);
+    opacity: 0.75;
+  }
+
+  .sample {
+    aspect-ratio: 1619 / 971;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: #2455E6;
+  }
+
+  .sample svg {
+    height: 100%;
+  }
+
+  svg {
+    width: 100%;
+    height: auto;
+    max-height: 100%;
+  }
+
+  path {
+    transform-origin: center;
+    transform-box: view-box;
+    stroke-opacity: 0.72;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    path {
+      animation: encuentro-wave 6s ease-in-out var(--wave-delay) infinite;
+    }
+  }
+
+  @keyframes encuentro-wave {
+    0%, 72%, 100% {
+      transform: scale(1);
+      stroke-opacity: 0.62;
+    }
+
+    28% {
+      transform: scale(1.025, 1.065);
+      stroke-opacity: 1;
+    }
+
+    52% {
+      transform: scale(0.995, 0.98);
+      stroke-opacity: 0.48;
+    }
+  }
+
+  @media (max-width: 1023px) {
+    .hero {
+      top: auto;
+      width: 100%;
+      height: min(330px, 62vw);
+      align-items: flex-end;
+      mask-image: linear-gradient(transparent, #000 60%);
+      opacity: 0.55;
+    }
+  }
+</style>

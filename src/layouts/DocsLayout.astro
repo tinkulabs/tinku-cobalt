@@ -1,0 +1,120 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import type { NavGroup } from '../data/navigation';
+import { figmaUrl } from '../data/tokens';
+
+interface Props {
+  title: string;
+  description?: string;
+  activeSection: 'identidad' | 'desktop' | 'web' | 'mobile';
+  brandSub: string;
+  navGroups: NavGroup[];
+  breadcrumbSection: string;
+  breadcrumbCurrent: string;
+  breadcrumbSectionHref?: string;
+}
+
+const {
+  title,
+  description,
+  activeSection,
+  brandSub,
+  navGroups,
+  breadcrumbSection,
+  breadcrumbCurrent,
+  breadcrumbSectionHref,
+} = Astro.props;
+
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+const breadcrumbs = [
+  ...(breadcrumbSectionHref && breadcrumbSectionHref !== currentPath
+    ? [{ name: breadcrumbSection, href: breadcrumbSectionHref }]
+    : []),
+  { name: breadcrumbCurrent, href: currentPath },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  activeSection={activeSection}
+  brandSub={brandSub}
+  hasSidebar={true}
+  breadcrumbs={breadcrumbs}
+>
+  <aside id="docs-sidebar" class="docs-sidebar" aria-label="Navegación lateral" transition:name="docs-sidebar" transition:animate="none">
+    {navGroups.map((group) => (
+      <div>
+        <strong>{group.title}</strong>
+        {group.items.map((item) => {
+          const itemPath = item.href.replace(/\/$/, '') || '/';
+          const isActive = currentPath === itemPath;
+          return (
+            <a
+              href={item.href}
+              class={isActive ? 'active' : ''}
+              aria-current={isActive ? 'page' : undefined}
+            >
+              <Icon name={item.icon} size={17} />
+              <span class="flex-1 truncate">{item.label}</span>
+              {item.badge && (
+                <span
+                  class={`text-[10px] px-1.5 py-0.5 rounded-full font-semibold ${
+                    item.badge === 'Activa'
+                      ? 'bg-[var(--selected)] text-[var(--accent)]'
+                      : 'bg-[var(--raised)] text-[var(--muted)]'
+                  }`}
+                >
+                  {item.badge}
+                </span>
+              )}
+            </a>
+          );
+        })}
+      </div>
+    ))}
+
+    <hr />
+    <a href={figmaUrl} target="_blank" rel="noopener">
+      <Icon name="brand-figma" size={17} />
+      <span class="flex-1">Abrir Figma</span>
+      <Icon name="arrow-up-right" size={14} />
+    </a>
+  </aside>
+
+  <main class="docs-main">
+    <div class="docs-container">
+      <div class="t-crumb">
+        {breadcrumbSectionHref ? (
+          <a href={breadcrumbSectionHref}>{breadcrumbSection}</a>
+        ) : (
+          <small>{breadcrumbSection}</small>
+        )}
+        <span>/</span>
+        <span>{breadcrumbCurrent}</span>
+      </div>
+
+      <slot />
+
+      <footer class="site-footer">
+        <div class="flex items-center justify-between flex-wrap gap-3">
+          <small>Tinku Labs · Sistema de diseño multiplataforma (Desktop · Web · Mobile)</small>
+          <div class="flex items-center gap-4 text-xs">
+            <a href="/">Inicio</a>
+            <a href="/identidad">Identidad</a>
+            <a href="/desktop">Desktop</a>
+            <a href="/web">Web</a>
+            <a href="/mobile">Mobile</a>
+          </div>
+        </div>
+        <details class="mt-4 text-xs">
+          <summary class="cursor-pointer">Licencias: Inter (SIL OFL 1.1), Tabler Icons (MIT), Astro y Tailwind (MIT)</summary>
+          <p class="mt-2 text-xs">
+            Inter se distribuye bajo SIL Open Font License 1.1. Tabler Icons Outline (trazo 1,75) se distribuye bajo licencia MIT — conserva el aviso MIT al redistribuir SVG en ejecutables de Rust e iced.
+          </p>
+        </details>
+      </footer>
+    </div>
+  </main>
+</BaseLayout>

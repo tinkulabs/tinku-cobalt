@@ -1,0 +1,21 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  code: string;
+  label?: string;
+}
+
+const { code, label = 'Ejemplo de integración' } = Astro.props;
+---
+
+<div class="t-box">
+  <div class="flex items-center justify-between gap-3 flex-wrap">
+    <small>{label}</small>
+    <button type="button" class="t-btn" data-copy-target>
+      <Icon name="copy" size={15} />
+      Copiar
+    </button>
+  </div>
+  <pre class="t-snippet">{code}</pre>
+</div>

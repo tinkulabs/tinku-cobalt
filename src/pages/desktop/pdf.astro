@@ -1,0 +1,569 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import Icon from '../../components/Icon.astro';
+import DensitySwitch from '../../components/DensitySwitch.astro';
+import { desktopNavGroups } from '../../data/navigation';
+---
+
+<DocsLayout
+  title="Tinku PDF · Prototipo de escritorio"
+  description="Prototipo interactivo de Tinku PDF: prueba páginas, herramientas, inserción de imágenes, arrastre, zoom y densidad."
+  activeSection="desktop"
+  brandSub="Desktop"
+  navGroups={desktopNavGroups}
+  breadcrumbSection="Tinku Desktop"
+  breadcrumbSectionHref="/desktop"
+  breadcrumbCurrent="Tinku PDF"
+>
+  <div class="t-intro">
+    <div>
+      <h1>Tinku PDF</h1>
+      <p>
+        Prototipo interactivo de escritorio · Prueba las herramientas, inserta y arrastra una imagen sobre cualquier
+        página, ajusta el zoom y alterna la densidad.
+      </p>
+    </div>
+    <DensitySwitch />
+  </div>
+
+  <div class="overflow-auto">
+    <div class="t-window pdf-window">
+      <!-- Title Bar -->
+      <div class="pdf-bar">
+        <strong class="whitespace-nowrap mr-2">Tinku PDF</strong>
+        <span class="pdf-file">
+          <Icon name="file-text" size={14} /> Identidad.pdf
+        </span>
+        <div class="flex-1" />
+        <button type="button" class="t-btn ghost" id="pdf-account-btn">
+          <Icon name="user" size={15} /> Cuenta
+        </button>
+      </div>
+
+      <!-- Tool Bar -->
+      <div class="pdf-bar">
+        <button type="button" class="t-btn ghost px-2" id="pdf-prev" aria-label="Página anterior">
+          <Icon name="chevron-left" size={16} />
+        </button>
+        <span id="pdf-page-num" class="text-[13px] whitespace-nowrap tabular-nums px-1">1 de 3</span>
+        <button type="button" class="t-btn ghost px-2" id="pdf-next" aria-label="Página siguiente">
+          <Icon name="chevron-right" size={16} />
+        </button>
+        <div class="pdf-sep" />
+        <button type="button" class="t-btn ghost pdf-tool" data-pdf-tool="0">
+          <Icon name="pointer" size={15} /> Seleccionar
+        </button>
+        <button type="button" class="t-btn on pdf-tool" data-pdf-tool="1" aria-pressed="true">
+          <Icon name="photo" size={15} /> Imagen
+        </button>
+        <button type="button" class="t-btn ghost pdf-tool" data-pdf-tool="2">
+          <Icon name="typography" size={15} /> Texto
+        </button>
+        <button type="button" class="t-btn ghost pdf-tool" data-pdf-tool="3">
+          <Icon name="text-scan-2" size={15} /> OCR
+        </button>
+        <button type="button" class="t-btn ai-btn pdf-tool" data-pdf-tool="4">
+          <Icon name="sparkles" size={15} /> Asistente IA
+        </button>
+      </div>
+
+      <!-- 3-pane Workspace -->
+      <div class="pdf-layout">
+        <div class="pdf-pages" id="pdf-pages"></div>
+
+        <div class="pdf-stage">
+          <div class="pdf-viewport" id="pdf-viewport"></div>
+          <div class="t-group pdf-zoom">
+            <button type="button" class="t-btn px-2" id="pdf-zoom-out" aria-label="Reducir">
+              <Icon name="minus" size={14} />
+            </button>
+            <button type="button" class="t-btn tabular-nums" id="pdf-zoom-reset" title="Restablecer zoom">
+              100 %
+            </button>
+            <button type="button" class="t-btn px-2" id="pdf-zoom-in" aria-label="Ampliar">
+              <Icon name="plus" size={14} />
+            </button>
+          </div>
+        </div>
+
+        <aside class="pdf-inspector" id="pdf-inspector"></aside>
+      </div>
+    </div>
+  </div>
+
+  <div class="t-cols mt-4">
+    <div>
+      <h2>Acción y asistencia IA</h2>
+      <p>
+        El Azul Cobalto (<code>#2455E6</code>) identifica la acción principal del panel. La selección cobalto distingue la
+        herramienta activa y el Cian Glaciar (<code>#73DCFF</code>) destaca al Asistente IA.
+      </p>
+    </div>
+    <div>
+      <h2>Espacio de trabajo</h2>
+      <p>
+        La navegación de páginas queda a la izquierda. El inspector derecho cambia según la herramienta. El zoom permanece
+        flotando junto al documento.
+      </p>
+    </div>
+  </div>
+
+  <style is:global>
+    .pdf-window {
+      min-width: 780px;
+    }
+    .pdf-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+    .pdf-file {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 7px;
+      font-size: 13px;
+      background: var(--raised);
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .pdf-sep {
+      height: 22px;
+      width: 1px;
+      flex: none;
+      background: var(--border);
+      margin: 0 4px;
+    }
+    .pdf-layout {
+      display: grid;
+      grid-template-columns: 148px minmax(0, 1fr) 256px;
+      height: clamp(465px, 56vh, 640px);
+    }
+    .pdf-pages,
+    .pdf-inspector {
+      overflow: auto;
+      padding: 15px;
+      font-size: 13px;
+    }
+    .pdf-pages {
+      border-right: 1px solid var(--border);
+    }
+    .pdf-inspector {
+      border-left: 1px solid var(--border);
+    }
+    .pdf-pages button.thumb-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 6px;
+      margin: 10px auto;
+      background: transparent;
+      border: 0;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .pdf-pages button.thumb-btn.active {
+      color: var(--accent);
+    }
+    .pdf-pages button.thumb-btn.active .pdf-sheet {
+      outline: 2px solid var(--focus);
+      outline-offset: 3px;
+    }
+    .pdf-stage {
+      position: relative;
+      background: var(--raised);
+      min-width: 0;
+    }
+    .pdf-viewport {
+      position: absolute;
+      inset: 0;
+      overflow: auto;
+      display: flex;
+      padding: 26px 24px 68px;
+    }
+    .pdf-sheet {
+      container-type: inline-size;
+      background: #F4F1E9;
+      color: #0B1019;
+      aspect-ratio: 4 / 5;
+      width: 78px;
+      overflow: hidden;
+      position: relative;
+      text-align: left;
+      flex: none;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    }
+    .pdf-viewport .pdf-sheet {
+      margin: auto;
+      width: min(100%, 340px);
+    }
+    .pdf-art {
+      position: absolute;
+      inset: 0;
+      padding: 8cqw;
+    }
+    .pdf-paperhead {
+      display: flex;
+      justify-content: space-between;
+      font-size: 3cqw;
+      font-weight: 600;
+      border-top: 0.35cqw solid;
+      padding-top: 2cqw;
+    }
+    .pdf-art h4 {
+      font-size: 13cqw;
+      line-height: 0.98;
+      letter-spacing: -0.075em;
+      margin: 7cqw 0 4cqw;
+      font-weight: 700;
+    }
+    .pdf-art p {
+      font-size: 4cqw;
+      color: #333;
+      margin: 0;
+    }
+    .pdf-paperpattern {
+      position: absolute;
+      inset: 51% -12% -5%;
+      background: #2455E6;
+    }
+    .pdf-paperpattern img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .pdf-slot {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      max-height: 80%;
+      object-fit: contain;
+      outline: 1.5px solid #2455E6;
+    }
+    .pdf-stage .pdf-slot {
+      cursor: move;
+      touch-action: none;
+    }
+    .pdf-zoom {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+    }
+    .pdf-drop {
+      display: grid;
+      justify-items: center;
+      text-align: center;
+      gap: 8px;
+      padding: 20px 10px;
+      border: 1px dashed var(--track);
+      border-radius: 12px;
+      margin: 14px 0;
+    }
+    @media (max-width: 900px) {
+      .pdf-window {
+        min-width: 0;
+      }
+      .pdf-layout {
+        grid-template-columns: 1fr;
+        height: auto;
+      }
+      .pdf-pages {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .pdf-pages button.thumb-btn {
+        margin: 0;
+        flex-direction: row;
+      }
+      .pdf-pages .pdf-sheet {
+        width: 34px;
+      }
+      .pdf-stage {
+        height: 430px;
+      }
+      .pdf-inspector {
+        border-left: 0;
+        border-top: 1px solid var(--border);
+      }
+    }
+  </style>
+
+  <script>
+    function initPdfPage() {
+      const viewportEl = document.getElementById('pdf-viewport');
+      if (!viewportEl) return;
+
+      const titles = ['Forma<br>y color', 'El sistema<br>visual', 'Aplicaciones'];
+      const subtitles = ['Guía de identidad visual', 'Geometría y contraste', 'Diseño para escritorio'];
+      const rotations = [0, 25, -25];
+      const toolNames = ['Seleccionar', 'Imagen', 'Texto', 'OCR', 'Asistente IA'];
+      const toolHints = [
+        'Arrastra la imagen que insertaste para cambiar su posición.',
+        '',
+        'El panel agrupa la familia, el tamaño y la alineación del texto.',
+        'Permite elegir el idioma y el intervalo de páginas antes de reconocer el texto.',
+        'Las consultas se muestran junto al documento, sin cubrir la página.',
+      ];
+
+      let page = 0;
+      let tool = 1;
+      let zoom = 100;
+      const images: Array<string | null> = [null, null, null];
+      const widths = [40, 40, 40];
+      const positions: Array<[number, number]> = [
+        [50, 50],
+        [50, 50],
+        [50, 50],
+      ];
+
+      const pagesEl = document.getElementById('pdf-pages');
+      const inspectorEl = document.getElementById('pdf-inspector');
+      const numEl = document.getElementById('pdf-page-num');
+      const prevBtn = document.getElementById('pdf-prev') as HTMLButtonElement | null;
+      const nextBtn = document.getElementById('pdf-next') as HTMLButtonElement | null;
+      const percentBtn = document.getElementById('pdf-zoom-reset');
+
+      function paperHtml(i: number) {
+        const imgTag = images[i]
+          ? `<img alt="Imagen insertada" draggable="false" src="${images[i]}" class="pdf-slot" style="width:${widths[i]}%;left:${positions[i][0]}%;top:${positions[i][1]}%">`
+          : '';
+        return `<div class="pdf-sheet">
+          <div class="pdf-art">
+            <div class="pdf-paperhead"><span>Tinku Labs</span><span>0${i + 1} / 03</span></div>
+            <h4>${titles[i]}</h4>
+            <p>${subtitles[i]}</p>
+            <div class="pdf-paperpattern" style="transform:rotate(${rotations[i]}deg)">
+              <img src="/images/encuentro/trazo.svg" width="1000" height="600" alt="">
+            </div>
+          </div>
+          ${imgTag}
+        </div>`;
+      }
+
+      function applyZoom(delta: number) {
+        zoom = Math.max(60, Math.min(190, zoom + delta));
+        if (percentBtn) percentBtn.textContent = `${zoom} %`;
+        if (!viewportEl) return;
+        const sheet = viewportEl.firstElementChild as HTMLElement | null;
+        if (!sheet) return;
+        const base = Math.min(viewportEl.clientWidth - 48, (viewportEl.clientHeight - 96) * 0.8);
+        sheet.style.width = `${Math.max(180, (base * zoom) / 100)}px`;
+        viewportEl.scrollLeft = (viewportEl.scrollWidth - viewportEl.clientWidth) / 2;
+      }
+
+      function renderStage() {
+        if (numEl) numEl.textContent = `${page + 1} de 3`;
+        if (prevBtn) prevBtn.disabled = page === 0;
+        if (nextBtn) nextBtn.disabled = page === 2;
+
+        document.querySelectorAll<HTMLButtonElement>('[data-pdf-tool]').forEach((b) => {
+          const idx = Number(b.dataset.pdfTool);
+          const active = idx === tool;
+          if (idx === 4) {
+            b.classList.toggle('ai-btn', true);
+            b.style.borderColor = active ? 'var(--ai)' : '';
+          } else {
+            b.classList.toggle('on', active);
+            b.classList.toggle('ghost', !active);
+          }
+          b.setAttribute('aria-pressed', String(active));
+        });
+
+        if (pagesEl) {
+          pagesEl.innerHTML =
+            '<strong class="block text-xs uppercase tracking-wider text-muted mb-2">Páginas</strong>' +
+            titles
+              .map(
+                (_, i) =>
+                  `<button type="button" class="thumb-btn ${i === page ? 'active' : ''}" data-select-page="${i}" aria-label="Página ${i + 1}">${paperHtml(i)}<span class="tabular-nums">${i + 1}</span></button>`
+              )
+              .join('');
+
+          pagesEl.querySelectorAll<HTMLButtonElement>('[data-select-page]').forEach((b) => {
+            b.addEventListener('click', () => {
+              page = Number(b.dataset.selectPage);
+              renderStage();
+            });
+          });
+        }
+
+        if (viewportEl) {
+          viewportEl.innerHTML = paperHtml(page);
+          applyZoom(0);
+        }
+
+        const inserted = images[page];
+        if (inspectorEl) {
+          if (tool === 1) {
+            inspectorEl.innerHTML = `
+              <h3 class="mb-1">${toolNames[tool]}</h3>
+              <small>Página ${page + 1}</small>
+              <div class="pdf-drop">
+                <strong>${inserted ? 'Reemplazar' : 'Insertar'} imagen</strong>
+                <small>PNG, JPG o WebP</small>
+                <button type="button" class="t-btn primary full" id="pdf-pick-btn">Elegir imagen</button>
+                <input id="pdf-pick-input" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+              </div>
+              <label class="t-label">
+                <span class="flex justify-between"><span>Ancho</span><b id="pdf-width-val" class="tabular-nums">${widths[page]} %</b></span>
+                <input type="range" class="t-range" min="10" max="95" value="${widths[page]}" id="pdf-width-range">
+              </label>
+              ${
+                inserted
+                  ? '<button type="button" class="t-btn danger full mt-3" id="pdf-remove-img">Quitar imagen</button>'
+                  : '<hr><p class="text-xs">La imagen se coloca en el centro. Puedes arrastrarla libremente sobre la hoja.</p>'
+              }
+            `;
+
+            document.getElementById('pdf-pick-btn')?.addEventListener('click', () => {
+              document.getElementById('pdf-pick-input')?.click();
+            });
+
+            document.getElementById('pdf-pick-input')?.addEventListener('change', (e) => {
+              const input = e.target as HTMLInputElement;
+              const file = input.files?.[0];
+              if (!file) return;
+              if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type)) {
+                window.tinku?.toast('Formato no admitido');
+                return;
+              }
+              const url = URL.createObjectURL(file);
+              const probe = new Image();
+              probe.onload = () => {
+                if (images[page]) URL.revokeObjectURL(images[page]!);
+                images[page] = url;
+                positions[page] = [50, 50];
+                renderStage();
+              };
+              probe.onerror = () => {
+                URL.revokeObjectURL(url);
+                window.tinku?.toast('No se pudo abrir la imagen');
+              };
+              probe.src = url;
+            });
+
+            const widthRange = document.getElementById('pdf-width-range') as HTMLInputElement | null;
+            widthRange?.addEventListener('input', () => {
+              widths[page] = Number(widthRange.value);
+              const valEl = document.getElementById('pdf-width-val');
+              if (valEl) valEl.textContent = `${widths[page]} %`;
+              document
+                .querySelectorAll<HTMLImageElement>('.pdf-pages .active img, .pdf-viewport img')
+                .forEach((img) => {
+                  img.style.width = `${widths[page]}%`;
+                });
+            });
+
+            document.getElementById('pdf-remove-img')?.addEventListener('click', () => {
+              if (images[page]) URL.revokeObjectURL(images[page]!);
+              images[page] = null;
+              renderStage();
+            });
+          } else {
+            const hint = tool === 0 && !inserted ? 'Elige Imagen para añadir un archivo de prueba.' : toolHints[tool];
+            inspectorEl.innerHTML = `
+              <h3 class="mb-1">${toolNames[tool]}</h3>
+              <small>Página ${page + 1}</small>
+              <hr>
+              <p class="text-xs mb-3">${hint}</p>
+              ${tool > 1 ? '<small class="block mb-4">Vista de diseño. Esta función se ejecuta en el binario nativo en Rust.</small>' : ''}
+              <button type="button" class="t-btn full" id="pdf-goto-image">Ir a Imagen</button>
+            `;
+            document.getElementById('pdf-goto-image')?.addEventListener('click', () => {
+              tool = 1;
+              renderStage();
+            });
+          }
+        }
+
+        const img = viewportEl?.querySelector<HTMLImageElement>('img.pdf-slot');
+        if (img && tool < 2) {
+          img.addEventListener('pointerdown', (e) => {
+            img.setPointerCapture(e.pointerId);
+            const parentRect = img.parentElement!.getBoundingClientRect();
+            const imgRect = img.getBoundingClientRect();
+            const onMove = (ev: PointerEvent) => {
+              if (!img.hasPointerCapture(ev.pointerId)) return;
+              const clamp = (x: number, w: number, d: number) =>
+                (100 * Math.min(w - d / 2, Math.max(d / 2, x))) / w;
+              positions[page] = [
+                clamp(ev.clientX - parentRect.left, parentRect.width, imgRect.width),
+                clamp(ev.clientY - parentRect.top, parentRect.height, imgRect.height),
+              ];
+              document
+                .querySelectorAll<HTMLImageElement>('.pdf-pages .active img, .pdf-viewport img')
+                .forEach((el) => {
+                  el.style.left = `${positions[page][0]}%`;
+                  el.style.top = `${positions[page][1]}%`;
+                });
+            };
+            img.addEventListener('pointermove', onMove);
+            img.addEventListener(
+              'pointerup',
+              () => {
+                img.removeEventListener('pointermove', onMove);
+              },
+              { once: true }
+            );
+          });
+        }
+      }
+
+      prevBtn?.addEventListener('click', () => {
+        if (page > 0) {
+          page--;
+          renderStage();
+        }
+      });
+      nextBtn?.addEventListener('click', () => {
+        if (page < 2) {
+          page++;
+          renderStage();
+        }
+      });
+
+      document.querySelectorAll<HTMLButtonElement>('[data-pdf-tool]').forEach((b) => {
+        b.addEventListener('click', () => {
+          tool = Number(b.dataset.pdfTool);
+          renderStage();
+        });
+      });
+
+      document.getElementById('pdf-zoom-out')?.addEventListener('click', () => applyZoom(-10));
+      document.getElementById('pdf-zoom-in')?.addEventListener('click', () => applyZoom(10));
+      percentBtn?.addEventListener('click', () => {
+        zoom = 100;
+        applyZoom(0);
+      });
+
+      document.getElementById('pdf-account-btn')?.addEventListener('click', () => {
+        window.tinku?.openDialog(
+          '<h3>Cuenta · Invitado</h3><p class="mt-2">Trabaja sin conexión. Las imágenes de esta demo se conservan únicamente en memoria durante la sesión.</p>'
+        );
+      });
+      const onResize = () => {
+        if (document.body.contains(viewportEl)) applyZoom(0);
+      };
+      window.addEventListener('resize', onResize);
+      document.addEventListener(
+        'astro:before-swap',
+        () => window.removeEventListener('resize', onResize),
+        { once: true }
+      );
+
+      renderStage();
+    }
+
+    document.addEventListener('astro:page-load', initPdfPage);
+  </script>
+</DocsLayout>

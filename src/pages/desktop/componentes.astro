@@ -1,0 +1,194 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import Icon from '../../components/Icon.astro';
+import DensitySwitch from '../../components/DensitySwitch.astro';
+import { desktopNavGroups } from '../../data/navigation';
+---
+
+<DocsLayout
+  title="Componentes · Tinku Desktop"
+  description="Botones, estados, herramientas, formularios, switches y avisos interactivos para Tinku Desktop."
+  activeSection="desktop"
+  brandSub="Desktop"
+  navGroups={desktopNavGroups}
+  breadcrumbSection="Tinku Desktop"
+  breadcrumbSectionHref="/desktop"
+  breadcrumbCurrent="Componentes"
+>
+  <div class="t-intro">
+    <div>
+      <h1>Componentes</h1>
+      <p>
+        Prueba los controles con el cursor o con teclado (<code>Tab</code> y <code>Enter</code>). Cambia la densidad para
+        verificar cómo se compactan barras y formularios.
+      </p>
+    </div>
+    <DensitySwitch />
+  </div>
+
+  <div class="t-cols">
+    <!-- Button hierarchy -->
+    <section class="t-box">
+      <h3>Jerarquía de botones</h3>
+      <div class="flex items-center gap-3 flex-wrap my-4">
+        <button
+          type="button"
+          class="t-btn primary"
+          data-demo-dialog="save"
+        >
+          <Icon name="check" size={15} /> Guardar
+        </button>
+        <button type="button" class="t-btn" data-demo-toast="Cambios descartados">Cancelar</button>
+        <button type="button" class="t-btn ai-btn" data-demo-toast="Asistente IA activado">
+          <Icon name="sparkles" size={15} /> Asistente IA
+        </button>
+        <button type="button" class="t-btn ghost" data-demo-toast="Acción secundaria de ejemplo">Opciones</button>
+        <button type="button" class="t-btn danger" data-demo-dialog="remove">
+          <Icon name="trash" size={15} /> Quitar
+        </button>
+      </div>
+      <p>Una acción principal en Azul Cobalto por grupo de trabajo. El Cian Glaciar con destello identifica asistencia IA.</p>
+      <hr />
+      <h3>Alturas estándar</h3>
+      <div class="flex items-center gap-3 flex-wrap mt-3">
+        {[28, 34, 40].map((h) => (
+          <button
+            type="button"
+            class="t-btn tabular-nums"
+            style={`height:${h}px;`}
+            data-demo-toast={`Altura ${h} px`}
+          >
+            {h} px
+          </button>
+        ))}
+      </div>
+    </section>
+
+    <!-- Primary states & tools -->
+    <section class="t-box">
+      <h3>Estados del botón principal</h3>
+      <div class="flex items-center gap-3 flex-wrap my-4">
+        <button type="button" class="t-btn primary" data-demo-toast="Normal">Normal</button>
+        <button type="button" class="t-btn primary demohover" data-demo-toast="Cursor">Cursor</button>
+        <button type="button" class="t-btn primary demodown" data-demo-toast="Presionado">Presionado</button>
+        <button type="button" class="t-btn primary focused" data-demo-toast="Foco">Foco</button>
+        <button type="button" class="t-btn primary" disabled>Desactivado</button>
+      </div>
+      <p>Foco exterior de 2 px con separación de 2 px. El estado desactivado conserva siempre su etiqueta legible.</p>
+      <hr />
+      <h3>Herramientas conmutables</h3>
+      <div class="flex items-center gap-3 flex-wrap mt-3">
+        <button type="button" class="t-btn on" aria-pressed="true" data-toggle-tool>
+          <Icon name="photo" size={15} /> Imagen
+        </button>
+        <button type="button" class="t-btn ghost" aria-pressed="false" data-toggle-tool>
+          <Icon name="layout-sidebar" size={15} /> Miniaturas
+        </button>
+      </div>
+    </section>
+
+    <!-- Form -->
+    <section class="t-box">
+      <h3>Formulario</h3>
+      <label class="t-label">
+        <span>Nombre del archivo</span>
+        <input id="demo-filename" type="text" class="t-input w-full" value="Identidad" />
+        <small id="demo-filename-err" class="t-error hidden">Escribe un nombre antes de guardar.</small>
+      </label>
+
+      <div class="flex items-end gap-4 flex-wrap my-4">
+        <label class="t-label">
+          <span>Formato</span>
+          <select class="t-input">
+            <option>PDF</option>
+            <option>PNG</option>
+            <option>JPG</option>
+          </select>
+        </label>
+        <label class="t-check pb-1.5">
+          <input type="checkbox" checked />
+          <span>Incluir anotaciones</span>
+        </label>
+      </div>
+
+      <label class="t-check">
+        <input type="checkbox" class="t-switch" role="switch" />
+        <span>Abrir al terminar</span>
+      </label>
+    </section>
+
+    <!-- Progress & feedback -->
+    <section class="t-box">
+      <h3>Progreso y mensajes</h3>
+      <label class="t-label">
+        <span class="flex justify-between">
+          <span>Calidad</span>
+          <strong id="demo-quality-val" class="tabular-nums">75 %</strong>
+        </span>
+        <input id="demo-quality" type="range" class="t-range" value="75" min="10" max="100" />
+      </label>
+
+      <div class="t-notice my-4">
+        <Icon name="check" size={16} />
+        <span>Cambios guardados en este dispositivo.</span>
+      </div>
+
+      <p class="t-error mb-4">No se pudo abrir el archivo. Elige otro PDF.</p>
+
+      <button type="button" class="t-btn" data-demo-toast="Cambios guardados · Ejemplo">
+        Mostrar aviso
+      </button>
+    </section>
+  </div>
+
+  <script>
+    function initComponentsPage() {
+      const filenameInput = document.getElementById('demo-filename') as HTMLInputElement | null;
+      if (!filenameInput) return;
+
+      document.querySelectorAll<HTMLButtonElement>('[data-demo-toast]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          window.tinku?.toast(btn.dataset.demoToast ?? '');
+        });
+      });
+
+      document.querySelectorAll<HTMLButtonElement>('[data-demo-dialog]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const kind = btn.dataset.demoDialog;
+          if (kind === 'save') {
+            window.tinku?.openDialog(
+              '<h3>Guardar cambios</h3><p class="mt-2">Ejemplo de diálogo abierto desde la acción principal del panel.</p>'
+            );
+          } else if (kind === 'remove') {
+            window.tinku?.openDialog(
+              '<h3>¿Quitar de la lista?</h3><p class="mt-2">El archivo original en disco se conservará intacto.</p>'
+            );
+          }
+        });
+      });
+
+      document.querySelectorAll<HTMLButtonElement>('[data-toggle-tool]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const next = btn.classList.toggle('on');
+          btn.classList.toggle('ghost', !next);
+          btn.setAttribute('aria-pressed', String(next));
+        });
+      });
+
+      const filenameErr = document.getElementById('demo-filename-err');
+      filenameInput.addEventListener('input', () => {
+        const empty = !filenameInput.value.trim();
+        filenameInput.setAttribute('aria-invalid', String(empty));
+        filenameErr?.classList.toggle('hidden', !empty);
+      });
+
+      const qualitySlider = document.getElementById('demo-quality') as HTMLInputElement | null;
+      const qualityVal = document.getElementById('demo-quality-val');
+      qualitySlider?.addEventListener('input', () => {
+        if (qualityVal) qualityVal.textContent = `${qualitySlider.value} %`;
+      });
+    }
+
+    document.addEventListener('astro:page-load', initComponentsPage);
+  </script>
+</DocsLayout>

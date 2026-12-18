@@ -1,0 +1,691 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EncuentroMotion from '../components/EncuentroMotion.astro';
+import Icon from '../components/Icon.astro';
+import TinkuLogo from '../components/TinkuLogo.astro';
+import casacaModelo from '../assets/branding/07-casaca-modelo.png';
+import poloModelo from '../assets/branding/08-polo-modelo.png';
+import { brandSwatches, figmaUrl, rustUsageSnippet } from '../data/tokens';
+---
+
+<BaseLayout
+  title="Tinku Cobalt · Sistema de diseño de Tinku Labs"
+  description="Explora Tinku Cobalt, el sistema de diseño de Tinku Labs, empresa de software de Arequipa especializada en desarrollo a medida e inteligencia artificial."
+  activeSection="overview"
+  brandSub="Tinku Cobalt"
+>
+  <main class="relative overflow-hidden">
+    <!-- Ambient Cobalt Glow + Architectural Grid -->
+    <div
+      class="pointer-events-none absolute inset-x-0 top-0 h-[620px] bg-tinku-grid opacity-45 [mask-image:radial-gradient(ellipse_75%_65%_at_50%_15%,#000_35%,transparent_100%)]"
+      aria-hidden="true"
+    />
+    <div
+      class="pointer-events-none absolute -top-28 left-1/2 -translate-x-1/2 h-[420px] w-[min(920px,95vw)] rounded-full blur-[130px] opacity-30"
+      style="background: radial-gradient(circle, #2455E6 0%, transparent 75%);"
+      aria-hidden="true"
+    />
+
+    <div class="relative mx-auto max-w-[1260px] px-4 sm:px-6 lg:px-10 pt-8 sm:pt-12 pb-20">
+      <!-- HERO SECTION: TINKU COBALT -->
+      <section
+        class="relative overflow-hidden rounded-[26px] bg-[#2455E6] bg-[radial-gradient(ellipse_at_bottom_right,#3977EA,transparent_65%)] text-white shadow-[0_32px_90px_-34px_rgba(36,85,230,0.65)]"
+      >
+        <EncuentroMotion />
+
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 p-6 sm:p-10 lg:p-12 items-center">
+          <!-- Hero Left Copy -->
+          <div class="lg:col-span-7 flex flex-col items-start">
+            <p class="hero-stagger !m-0 text-xs font-medium text-[#F4F1E9]">Tinku Labs · Arequipa</p>
+
+            <h1 class="hero-stagger font-brand mt-5 text-4xl sm:text-5xl lg:text-[60px] font-bold tracking-[-0.04em] leading-[1.04] text-white">
+              Tinku Cobalt.<br />
+              <span class="text-[#F4F1E9]">Un encuentro, tres plataformas.</span>
+            </h1>
+
+            <p class="hero-stagger mt-5 max-w-[54ch] text-[15.5px] leading-relaxed text-white/92">
+              Somos <strong class="font-semibold text-white">Tinku Labs</strong>, una empresa de software de Arequipa.
+              Desarrollamos productos digitales a medida e integramos inteligencia artificial para mejorar procesos
+              empresariales. Tinku Cobalt es el sistema de diseño que da coherencia a nuestras aplicaciones.
+            </p>
+
+            <div class="hero-stagger mt-7 flex flex-wrap items-center gap-3">
+              <a href="/desktop" class="t-btn sillar lg">
+                Explorar Tinku Desktop
+                <Icon name="arrow-right" size={16} />
+              </a>
+              <a href="/identidad" class="t-btn plain lg">
+                <Icon name="paw" size={16} />
+                Identidad visual
+              </a>
+              <a href="/identidad/fisica" class="t-btn plain lg">
+                <Icon name="shirt" size={16} />
+                Identidad física
+              </a>
+            </div>
+
+            <!-- Metrics row -->
+            <div class="hero-stagger mt-9 pt-6 border-t border-white/20 grid grid-cols-3 gap-5 sm:gap-8 w-full max-w-[470px]">
+              <div>
+                <div class="font-brand text-xl sm:text-2xl font-bold tracking-tight text-[#F4F1E9] tabular-nums">19</div>
+                <div class="text-xs text-white/80 mt-0.5">Tokens semánticos</div>
+              </div>
+              <div>
+                <div class="font-brand text-xl sm:text-2xl font-bold tracking-tight text-white tabular-nums">3</div>
+                <div class="text-xs text-white/80 mt-0.5">Plataformas separadas</div>
+              </div>
+              <div>
+                <div class="font-brand text-xl sm:text-2xl font-bold tracking-tight text-[#F4F1E9] tabular-nums">Rust</div>
+                <div class="text-xs text-white/80 mt-0.5">Escritorio iced 0.14</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Right: Interactive 3-Platform Live Switcher on Obsidiana #0B1019 -->
+          <div class="hero-stagger lg:col-span-5">
+            <div class="rounded-2xl border border-[#283344] bg-[#0B1019]/96 p-4 sm:p-5 backdrop-blur-xl shadow-2xl text-[#F5F7FA]">
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <div class="inline-flex items-center gap-1 rounded-xl border border-[#283344] bg-[#111824] p-1" role="tablist" aria-label="Vista previa de plataforma">
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected="true"
+                    data-stage-tab="desktop"
+                    class="stage-tab rounded-lg px-3 py-1.5 text-xs font-medium transition-colors bg-[#2455E6] text-white cursor-pointer"
+                  >
+                    Desktop
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected="false"
+                    data-stage-tab="web"
+                    class="stage-tab rounded-lg px-3 py-1.5 text-xs font-medium transition-colors text-[#9CAABF] hover:text-white cursor-pointer"
+                  >
+                    Web
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected="false"
+                    data-stage-tab="mobile"
+                    class="stage-tab rounded-lg px-3 py-1.5 text-xs font-medium transition-colors text-[#9CAABF] hover:text-white cursor-pointer"
+                  >
+                    Mobile
+                  </button>
+                </div>
+                <span id="stage-status-pill" class="rounded-full bg-[#192D59] px-2.5 py-1 text-[11px] font-semibold text-[#89ABFF]">
+                  Activa · Rust
+                </span>
+              </div>
+
+              <!-- Dynamic Preview Stage -->
+              <div id="platform-stage-card" class="min-h-[256px] flex flex-col justify-between">
+                <!-- Desktop Mockup (Matches Tinku Cobalt Board UI!) -->
+                <div data-stage-panel="desktop" class="flex flex-col gap-3">
+                  <div class="rounded-xl border border-[#283344] bg-[#111824] p-4 flex flex-col justify-between h-[196px]">
+                    <div class="flex items-center justify-between pb-3 border-b border-[#283344]">
+                      <div class="flex items-center gap-2.5">
+                        <TinkuLogo variant="white" class="w-6 h-6 object-contain" />
+                        <span class="font-brand text-sm font-bold text-[#F5F7FA]">Tinku PDF</span>
+                      </div>
+                      <span class="text-[11px] text-[#9CAABF] font-mono">Identidad.pdf</span>
+                    </div>
+
+                    <div class="my-auto py-2">
+                      <div class="text-base font-bold text-[#F5F7FA] mb-3">Reconocer texto</div>
+                      <div class="flex items-center gap-2.5">
+                        <div class="flex-1 h-9 rounded-lg border border-[#788BA3]/60 bg-[#0B1019] px-3 flex items-center justify-between text-xs text-[#9CAABF]">
+                          <span class="inline-flex items-center gap-2">
+                            <Icon name="file-text" size={14} /> Español · 01–03
+                          </span>
+                          <Icon name="chevron-right" size={14} />
+                        </div>
+                        <a href="/desktop/pdf" class="h-9 px-3.5 rounded-lg bg-[#2455E6] hover:bg-[#3565ED] text-white text-xs font-semibold inline-flex items-center no-underline">
+                          Ejecutar OCR
+                        </a>
+                      </div>
+                    </div>
+
+                    <div class="flex items-center justify-between pt-2">
+                      <span class="text-xs font-medium text-[#F4F1E9]">Asistente IA</span>
+                      <span class="font-mono text-[11px] text-[#9CAABF]">iced 0.14</span>
+                    </div>
+                  </div>
+                  <div class="flex items-center justify-between text-xs text-[#9CAABF]">
+                    <span>Prototipo de escritorio</span>
+                    <a href="/desktop/pdf" class="text-[#89ABFF] hover:text-white font-medium no-underline">Abrir Tinku PDF →</a>
+                  </div>
+                </div>
+
+                <!-- Web Mockup -->
+                <div data-stage-panel="web" class="hidden flex-col gap-3">
+                  <div class="rounded-xl border border-[#283344] bg-[#111824] overflow-hidden h-[196px] flex flex-col">
+                    <div class="flex items-center gap-2 px-3 py-2 border-b border-[#283344] bg-[#0B1019]">
+                      <div class="flex gap-1">
+                        <span class="w-2 h-2 rounded-full bg-white/20" />
+                        <span class="w-2 h-2 rounded-full bg-white/20" />
+                        <span class="w-2 h-2 rounded-full bg-white/20" />
+                      </div>
+                      <div class="flex-1 text-center text-[10px] text-[#9CAABF] bg-[#111824] rounded py-0.5">
+                         tinkulabs.com
+                      </div>
+                    </div>
+                    <div class="p-4 flex-1 flex flex-col justify-between bg-[#F4F1E9] text-[#0B1019]">
+                      <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                          <TinkuLogo variant="cobalt" class="w-5 h-5 object-contain" />
+                          <span class="font-brand text-xs font-bold text-[#0B1019]">Tinku Labs</span>
+                        </div>
+                        <span class="text-[10px] px-2 py-0.5 rounded bg-[#2455E6] text-white font-medium">Web</span>
+                      </div>
+                      <div>
+                        <div class="font-brand text-sm font-bold tracking-tight">Cobalto sobre Blanco Sillar</div>
+                        <div class="text-[11px] text-[#526176] mt-0.5">Portales editoriales, OpenGraph y patrón Encuentro.</div>
+                      </div>
+                       <div class="grid grid-cols-3 gap-1.5">
+                        <div class="h-3 rounded-sm bg-[#0B1019]" />
+                        <div class="h-3 rounded-sm bg-[#F4F1E9] border border-[#0B1019]/20" />
+                        <div class="h-3 rounded-sm bg-[#2455E6]" />
+                      </div>
+                    </div>
+                  </div>
+                  <div class="flex items-center justify-between text-xs text-[#9CAABF]">
+                    <span>Identidad Web lista · UI en Fase 2</span>
+                    <a href="/identidad/web" class="text-[#89ABFF] hover:text-white font-medium no-underline">Identidad Web →</a>
+                  </div>
+                </div>
+
+                <!-- Mobile Mockup -->
+                <div data-stage-panel="mobile" class="hidden flex-col gap-3">
+                  <div class="rounded-xl border border-[#283344] bg-[#111824] h-[196px] flex items-center justify-center gap-5 p-3">
+                    <div class="w-[104px] h-[164px] rounded-[20px] border-2 border-[#283344] bg-[#0B1019] p-2.5 flex flex-col justify-between shadow-xl">
+                      <div class="mx-auto w-9 h-1 rounded-full bg-white/20" />
+                      <div class="flex flex-col items-center gap-1.5">
+                        <div class="w-11 h-11 rounded-[13px] bg-[#F4F1E9] flex items-center justify-center shadow">
+                          <TinkuLogo variant="cobalt" class="w-7 h-7 object-contain" />
+                        </div>
+                        <span class="font-brand text-[10px] font-bold text-[#F5F7FA]">Tinku</span>
+                      </div>
+                      <div class="flex justify-around pt-1.5 border-t border-[#283344]">
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#2455E6]" />
+                         <span class="w-2.5 h-2.5 rounded-full bg-white/20" />
+                        <span class="w-2.5 h-2.5 rounded-full bg-white/20" />
+                      </div>
+                    </div>
+                    <div class="space-y-2 max-w-[172px]">
+                      <div class="text-xs font-semibold text-[#F5F7FA]">Táctil y directo</div>
+                      <p class="!m-0 text-[11px] leading-relaxed text-[#9CAABF]">
+                        Cabeza del oso en Cobalto sobre Sillar o Blanco sobre Obsidiana, objetivos ≥ 44 px.
+                      </p>
+                       <span class="block text-[10px] text-[#9CAABF]">
+                        Fase 3 · Próximamente
+                      </span>
+                    </div>
+                  </div>
+                  <div class="flex items-center justify-between text-xs text-[#9CAABF]">
+                    <span>Identidad Mobile lista · UI en Fase 3</span>
+                    <a href="/identidad/mobile" class="text-[#89ABFF] hover:text-white font-medium no-underline">Identidad Mobile →</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VISUAL & PHYSICAL BRAND PLATES SHOWCASE -->
+      <section class="mt-16 sm:mt-20">
+        <div class="reveal-block flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-[0.12em] text-accent">Marca integral · Tinku Cobalt</span>
+            <h2 class="font-brand !mt-1.5 !mb-1 text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-ink">
+              De la firma de marca a las prendas y los objetos cotidianos
+            </h2>
+            <p class="!m-0 text-sm sm:text-[15px] text-muted">
+              El oso de anteojos une dos formas circulares en una T; las curvas del patrón Encuentro evocan el relieve de Arequipa.
+            </p>
+          </div>
+          <a href="/identidad" class="t-btn shrink-0">
+            Abrir guía de identidad
+            <Icon name="arrow-right" size={15} />
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <a
+            href="/identidad"
+            class="reveal-card group rounded-2xl border border-border bg-surface overflow-hidden no-underline text-ink transition-all duration-300 hover:-translate-y-1 hover:border-focus hover:shadow-[0_20px_45px_-24px_rgba(36,85,230,0.45)]"
+          >
+            <div class="aspect-[16/10] overflow-hidden bg-raised border-b border-border">
+              <img
+                src="/images/tinku-firma.png"
+                alt="Firma Tinku Labs: oso Cobalto y nombre en Obsidiana sobre Blanco Sillar"
+                width="1200"
+                height="750"
+                loading="lazy"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+              />
+            </div>
+            <div class="p-5 flex items-center justify-between gap-3">
+              <div>
+                <div class="font-brand font-bold text-base text-ink group-hover:text-accent transition-colors">
+                  Identidad visual · Tinku Cobalt
+                </div>
+                <p class="!m-0 text-xs text-muted mt-1">
+                  Poppins Bold, regla de resguardo de la pupila, paleta de 4 pilares y distinción Cobalto vs. Cian IA.
+                </p>
+              </div>
+              <span class="text-muted group-hover:text-accent transition-transform group-hover:translate-x-1">
+                <Icon name="arrow-right" size={18} />
+              </span>
+            </div>
+          </a>
+
+          <a
+            href="/identidad/fisica"
+            class="reveal-card group rounded-2xl border border-border bg-surface overflow-hidden no-underline text-ink transition-all duration-300 hover:-translate-y-1 hover:border-focus hover:shadow-[0_20px_45px_-24px_rgba(36,85,230,0.45)]"
+          >
+            <div class="aspect-[16/10] grid grid-cols-2 gap-px overflow-hidden bg-raised border-b border-border">
+              <Image
+                src={casacaModelo}
+                alt="Modelo con casaca Obsidiana y bordado en Blanco Sillar"
+                width={480}
+                widths={[240, 360, 480, 640]}
+                sizes="(min-width: 1260px) 290px, (min-width: 1024px) 23vw, 50vw"
+                format="webp"
+                quality={80}
+                loading="lazy"
+                decoding="async"
+                class="w-full h-full min-h-0 object-cover"
+              />
+              <Image
+                src={poloModelo}
+                alt="Modelo con polo Blanco Sillar y oso Cobalto"
+                width={480}
+                widths={[240, 360, 480, 640]}
+                sizes="(min-width: 1260px) 290px, (min-width: 1024px) 23vw, 50vw"
+                format="webp"
+                quality={80}
+                loading="lazy"
+                decoding="async"
+                class="w-full h-full min-h-0 object-cover"
+              />
+            </div>
+            <div class="p-5 flex items-center justify-between gap-3">
+              <div>
+                <div class="font-brand font-bold text-base text-ink group-hover:text-accent transition-colors">
+                  Identidad física y patrón Encuentro
+                </div>
+                <p class="!m-0 text-xs text-muted mt-1">
+                  Prendas, vasos, tazas y empaques de Tinku Labs, con el patrón gráfico Encuentro.
+                </p>
+              </div>
+              <span class="text-muted group-hover:text-accent transition-transform group-hover:translate-x-1">
+                <Icon name="arrow-right" size={18} />
+              </span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- BENTO GRID: 3 PLATFORMS ARCHITECTURE -->
+      <section class="mt-16 sm:mt-20">
+        <div class="reveal-block flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-[0.12em] text-accent">Arquitectura Multiplataforma</span>
+            <h2 class="font-brand !mt-1.5 !mb-1 text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-ink">
+              Separado para Desktop, Web y Mobile
+            </h2>
+            <p class="!m-0 text-sm sm:text-[15px] text-muted">
+              Construimos hoy la especificación completa de escritorio para Rust e iced manteniendo separada la identidad de cada soporte.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+          <!-- Featured Desktop Bento Card -->
+          <article class="reveal-card md:col-span-12 lg:col-span-6 group relative overflow-hidden rounded-2xl border border-primary/65 bg-surface p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 hover:border-hover hover:shadow-[0_18px_45px_-22px_rgba(36,85,230,0.5)]">
+            <div
+              class="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full opacity-20 blur-3xl transition-opacity duration-300 group-hover:opacity-35"
+              style="background:#2455E6;"
+              aria-hidden="true"
+            />
+            <div class="relative z-10">
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <div class="flex items-center gap-3">
+                  <div class="w-11 h-11 rounded-xl bg-selected text-accent flex items-center justify-center">
+                    <Icon name="device-desktop" size={22} />
+                  </div>
+                  <div>
+                    <h3 class="font-brand !mb-0 text-lg font-bold text-ink">Tinku Desktop</h3>
+                    <small class="text-xs">Rust · iced 0.14 · Escritorio nativo</small>
+                  </div>
+                </div>
+                <span class="t-badge active">Disponible ahora</span>
+              </div>
+
+              <p class="text-sm leading-relaxed text-muted">
+                Guía completa para aplicaciones locales (<strong class="text-ink font-medium">Tinku PDF</strong>,
+                <strong class="text-ink font-medium">Tinku Encoder</strong> y <strong class="text-ink font-medium">Tinku Stream</strong>).
+                Controles de 28 / 34 / 40 px, densidad cómoda y compacta, 60 iconos Tabler en SVG y módulo tipado
+                <code>tinku.rs</code>.
+              </p>
+
+              <div class="mt-5 grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                <div class="rounded-xl border border-border bg-raised/70 p-3">
+                  <div class="text-[11px] text-muted">Acción directa</div>
+                  <div class="text-sm font-semibold text-ink mt-0.5">#2455E6 Cobalto</div>
+                </div>
+                <div class="rounded-xl border border-border bg-raised/70 p-3">
+                  <div class="text-[11px] text-muted">Asistencia IA</div>
+                  <div class="text-sm font-semibold text-ai mt-0.5">#73DCFF Glaciar</div>
+                </div>
+                <div class="rounded-xl border border-border bg-raised/70 p-3 col-span-2 sm:col-span-1">
+                  <div class="text-[11px] text-muted">Densidad</div>
+                  <div class="text-sm font-semibold text-ink tabular-nums mt-0.5">34 px · 28 px</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="relative z-10 mt-6 pt-4 border-t border-border flex flex-wrap items-center gap-2.5">
+              <a href="/desktop" class="t-btn primary">
+                Abrir documentación
+                <Icon name="arrow-right" size={15} />
+              </a>
+              <a href="/desktop/rust" class="t-btn">Rust e iced</a>
+              <a href="/identidad/desktop" class="t-btn ghost">Identidad Desktop →</a>
+            </div>
+          </article>
+
+          <!-- Web Bento Card -->
+          <article class="reveal-card md:col-span-6 lg:col-span-3 rounded-2xl border border-border bg-surface p-6 flex flex-col justify-between transition-all duration-200 hover:border-track">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <div class="w-10 h-10 rounded-xl bg-raised text-ink flex items-center justify-center">
+                  <Icon name="world" size={20} />
+                </div>
+                <span class="t-badge">Fase 2</span>
+              </div>
+              <h3 class="font-brand !mb-1 text-base font-bold text-ink">Tinku Web</h3>
+              <p class="text-xs text-muted !mt-0 mb-3">Astro · Tailwind v4 · React</p>
+              <p class="text-[13px] leading-relaxed text-muted">
+                Portales editoriales, documentación y aplicaciones web con el patrón Encuentro y tokens CSS compartidos.
+              </p>
+              <ul class="mt-4 space-y-1.5 text-xs text-muted list-none p-0">
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-accent" /> Identidad Web separada</li>
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-track" /> Librería UI en Fase 2</li>
+              </ul>
+            </div>
+            <div class="mt-6 pt-4 border-t border-border flex items-center gap-2">
+              <a href="/web" class="t-btn flex-1">Hoja de ruta</a>
+              <a href="/identidad/web" class="t-btn ghost px-2.5" title="Identidad Web">
+                <Icon name="paw" size={15} />
+              </a>
+            </div>
+          </article>
+
+          <!-- Mobile Bento Card -->
+          <article class="reveal-card md:col-span-6 lg:col-span-3 rounded-2xl border border-border bg-surface p-6 flex flex-col justify-between transition-all duration-200 hover:border-track">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <div class="w-10 h-10 rounded-xl bg-raised text-ink flex items-center justify-center">
+                  <Icon name="device-mobile" size={20} />
+                </div>
+                <span class="t-badge">Fase 3</span>
+              </div>
+              <h3 class="font-brand !mb-1 text-base font-bold text-ink">Tinku Mobile</h3>
+              <p class="text-xs text-muted !mt-0 mb-3">iOS · Android (táctil)</p>
+              <p class="text-[13px] leading-relaxed text-muted">
+                Interfaces táctiles para una mano: objetivos ≥ 44 px, cabeza del oso sin texto en barras e íconos adaptativos.
+              </p>
+              <ul class="mt-4 space-y-1.5 text-xs text-muted list-none p-0">
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-accent" /> Identidad Mobile separada</li>
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-track" /> Librería táctil en Fase 3</li>
+              </ul>
+            </div>
+            <div class="mt-6 pt-4 border-t border-border flex items-center gap-2">
+              <a href="/mobile" class="t-btn flex-1">Hoja de ruta</a>
+              <a href="/identidad/mobile" class="t-btn ghost px-2.5" title="Identidad Mobile">
+                <Icon name="paw" size={15} />
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE TOKENS + RUST SHOWCASE -->
+      <section class="mt-16 sm:mt-20 grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Left: 4 Brand Pillars & Foundations -->
+        <div class="reveal-card lg:col-span-7 rounded-2xl border border-border bg-surface p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h3 class="font-brand !mb-0 text-lg font-bold text-ink">Paleta de marca · Tinku Cobalt</h3>
+              <a href="/desktop/color" class="text-xs font-medium text-accent no-underline hover:underline">
+                Ver los 19 tokens →
+              </a>
+            </div>
+            <p class="text-sm text-muted !mt-0 mb-5">
+              Haz clic en cualquiera de los cuatro colores principales para copiar su código HEX.
+            </p>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              {brandSwatches.map((sw) => (
+                <button
+                  type="button"
+                  data-copy-value={sw.hex}
+                  class="group rounded-xl border border-border bg-raised/60 p-2 text-left transition-all hover:border-focus hover:-translate-y-0.5 cursor-pointer"
+                  title={`Copiar ${sw.hex}`}
+                >
+                  <div class="h-14 w-full rounded-lg border border-black/15" style={`background:${sw.hex};`} />
+                  <div class="mt-2 px-0.5">
+                    <div class="text-xs font-semibold text-ink truncate">{sw.name}</div>
+                    <code class="text-[11px]">{sw.hex}</code>
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-6 pt-5 border-t border-border">
+            <a
+              href="/desktop/tipografia"
+              class="rounded-xl border border-border bg-raised/50 p-3.5 no-underline text-ink hover:border-focus transition-colors"
+            >
+              <div class="flex items-baseline gap-1.5">
+                <span class="font-brand text-2xl font-bold tracking-tight">Aa</span>
+                <span class="text-xs text-muted">Poppins + Inter</span>
+              </div>
+              <div class="text-xs font-medium mt-1">Tipografía y medidas →</div>
+            </a>
+            <a
+              href="/desktop/iconos"
+              class="rounded-xl border border-border bg-raised/50 p-3.5 no-underline text-ink hover:border-focus transition-colors"
+            >
+              <div class="flex items-center gap-2 text-ink">
+                <Icon name="brand-rust" size={18} />
+                <Icon name="shirt" size={18} />
+                <Icon name="sparkles" size={18} />
+              </div>
+              <div class="text-xs font-medium mt-2">61 iconos Tabler →</div>
+            </a>
+            <a
+              href="/desktop/movimiento"
+              class="rounded-xl border border-border bg-raised/50 p-3.5 no-underline text-ink hover:border-focus transition-colors"
+            >
+              <div class="flex items-center gap-2 text-accent">
+                <Icon name="wave-sine" size={18} />
+                <span class="text-xs font-semibold tabular-nums">140–220 ms</span>
+              </div>
+              <div class="text-xs font-medium mt-2">Lab de movimiento →</div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: Direct Rust Integration Card -->
+        <div class="reveal-card lg:col-span-5 rounded-2xl border border-border bg-surface p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="t-badge active">Rust · iced 0.14</span>
+              <a href="/desktop/rust" class="text-xs font-medium text-accent no-underline hover:underline">
+                Guía completa →
+              </a>
+            </div>
+            <h3 class="font-brand !mb-1.5 text-lg font-bold text-ink">De Tinku Cobalt al binario en Rust</h3>
+            <p class="text-[13px] text-muted !mt-0 mb-4">
+              Integra <code>tinku.rs</code> con constantes para las acciones en Azul Cobalto y el canal Cian Glaciar de IA.
+            </p>
+            <pre class="t-snippet !mt-0 text-[12px] leading-relaxed border border-border">{rustUsageSnippet}</pre>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 mt-5 pt-4 border-t border-border">
+            <a href={figmaUrl} target="_blank" rel="noopener" class="t-btn">
+              <Icon name="brand-figma" size={15} /> Figma
+              <Icon name="arrow-up-right" size={14} />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="site-footer mt-16">
+        <div class="flex items-center justify-between flex-wrap gap-3">
+          <div class="flex items-center gap-2.5">
+            <TinkuLogo variant="auto" class="w-5 h-5 object-contain" />
+            <small>Tinku Labs · Tinku Cobalt · Arequipa</small>
+          </div>
+          <div class="flex items-center gap-4 text-xs">
+            <a href="/identidad">Identidad visual</a>
+            <a href="/identidad/fisica">Identidad física</a>
+            <a href="/desktop">Desktop (Rust)</a>
+            <a href="/web">Web</a>
+            <a href="/mobile">Mobile</a>
+            <a href="https://tinkulabs.com/about-us">Sobre Tinku Labs</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    import gsap from 'gsap';
+    import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    function initLanding() {
+      const stageCard = document.getElementById('platform-stage-card');
+      if (!stageCard) return;
+
+      const prefersReduced =
+        document.body.classList.contains('reduced') ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      ScrollTrigger.getAll().forEach((t) => t.kill());
+
+      if (!prefersReduced) {
+        if (!document.documentElement.hasAttribute('data-astro-transition')) {
+          gsap.fromTo(
+            '.hero-stagger',
+            { opacity: 0, y: 20 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.55,
+              stagger: 0.08,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+            }
+          );
+        }
+
+        gsap.utils.toArray<HTMLElement>('.reveal-block').forEach((el) => {
+          gsap.fromTo(
+            el,
+            { opacity: 0, y: 18 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.48,
+              ease: 'power2.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: el,
+                start: 'top 88%',
+                once: true,
+              },
+            }
+          );
+        });
+
+        gsap.utils.toArray<HTMLElement>('.reveal-card').forEach((card, idx) => {
+          gsap.fromTo(
+            card,
+            { opacity: 0, y: 22, scale: 0.985 },
+            {
+              opacity: 1,
+              y: 0,
+              scale: 1,
+              duration: 0.5,
+              delay: (idx % 3) * 0.06,
+              ease: 'power2.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: card,
+                start: 'top 90%',
+                once: true,
+              },
+            }
+          );
+        });
+      }
+
+      const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-stage-tab]'));
+      const panels = Array.from(document.querySelectorAll<HTMLElement>('[data-stage-panel]'));
+      const pill = document.getElementById('stage-status-pill');
+
+      const pillLabels: Record<string, { text: string; active: boolean }> = {
+        desktop: { text: 'Activa · Rust', active: true },
+        web: { text: 'Fase 2 · Web', active: false },
+        mobile: { text: 'Fase 3 · Mobile', active: false },
+      };
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const target = tab.dataset.stageTab || 'desktop';
+
+          tabs.forEach((b) => {
+            const isSel = b === tab;
+            b.setAttribute('aria-selected', String(isSel));
+            b.className = isSel
+              ? 'stage-tab rounded-lg px-3 py-1.5 text-xs font-medium transition-colors bg-[#2455E6] text-white cursor-pointer'
+              : 'stage-tab rounded-lg px-3 py-1.5 text-xs font-medium transition-colors text-[#9CAABF] hover:text-white cursor-pointer';
+          });
+
+          if (pill && pillLabels[target]) {
+            pill.textContent = pillLabels[target].text;
+            pill.className = pillLabels[target].active
+              ? 'rounded-full bg-[#192D59] px-2.5 py-1 text-[11px] font-semibold text-[#89ABFF]'
+              : 'rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-[#DCE2EB]';
+          }
+
+          panels.forEach((panel) => {
+            const match = panel.dataset.stagePanel === target;
+            panel.classList.toggle('hidden', !match);
+            panel.classList.toggle('flex', match);
+            if (match && !prefersReduced) {
+              gsap.fromTo(
+                panel,
+                { opacity: 0, y: 10 },
+                { opacity: 1, y: 0, duration: 0.28, ease: 'power2.out', clearProps: 'transform,opacity' }
+              );
+            }
+          });
+        });
+      });
+    }
+
+    document.addEventListener('astro:page-load', initLanding);
+  </script>
+</BaseLayout>

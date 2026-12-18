@@ -1,0 +1,109 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import Icon from '../../components/Icon.astro';
+import LoopsArt from '../../components/LoopsArt.astro';
+import TinkuLogo from '../../components/TinkuLogo.astro';
+import { identityNavGroups } from '../../data/navigation';
+---
+
+<DocsLayout
+  title="Identidad Web · Tinku Cobalt"
+  description="Lineamientos de identidad visual Tinku Cobalt para portales web, documentación y aplicaciones web de Tinku Labs."
+  activeSection="identidad"
+  brandSub="Identidad · Web"
+  navGroups={identityNavGroups}
+  breadcrumbSection="Identidad"
+  breadcrumbSectionHref="/identidad"
+  breadcrumbCurrent="Web"
+>
+  <div class="t-intro">
+    <div>
+      <div class="mb-2 flex items-center gap-2 flex-wrap">
+        <span class="t-badge brand">Tinku Cobalt</span>
+        <span class="t-badge">Librería Web en Fase 2</span>
+      </div>
+      <h1>Identidad Web</h1>
+      <p>
+        En la web, la firma <strong>Tinku Labs</strong> se combina con las curvas topográficas del patrón
+        <strong>Encuentro</strong> en cabeceras editoriales, portadas de documentación y tarjetas OpenGraph.
+      </p>
+    </div>
+    <a href="/web" class="t-btn">
+      Ver hoja de ruta Web
+      <Icon name="arrow-right" size={15} />
+    </a>
+  </div>
+
+  <h2>Cabecera Web y Tarjeta OpenGraph</h2>
+  <div class="t-cols mt-3">
+    <div class="t-box">
+      <h3>Cabecera Web adaptativa</h3>
+      <div class="flex items-center justify-between px-4 py-3 rounded-xl border border-border bg-bg my-3">
+        <div class="flex items-center gap-2.5">
+          <TinkuLogo variant="auto" class="w-7 h-7 object-contain" />
+          <span class="font-brand font-bold text-base tracking-tight">Tinku Labs</span>
+          <span class="text-xs pl-2.5 border-l border-border text-muted">Docs</span>
+        </div>
+        <div class="flex items-center gap-2.5 text-xs text-muted">
+          <span>Productos</span>
+          <span>Guía</span>
+          <span class="px-2.5 py-1 rounded-md bg-primary text-white font-medium">Explorar</span>
+        </div>
+      </div>
+      <p>
+        Sobre tema oscuro muestra el oso blanco y sobre tema claro o Blanco Sillar muestra el oso en Azul Cobalto.
+      </p>
+    </div>
+
+    <div class="t-box">
+      <h3>Tarjeta OpenGraph (1200 × 630)</h3>
+      <div
+        class="relative overflow-hidden rounded-xl p-5 my-3"
+        style="background:#2455E6;min-height:148px;isolation:isolate;"
+      >
+        <LoopsArt />
+        <div class="flex items-center gap-2 text-white text-xs font-medium mb-3">
+          <TinkuLogo variant="white" class="w-5 h-5 object-contain" />
+          <span>tinkulabs.com</span>
+        </div>
+        <div class="font-brand text-white font-bold text-xl tracking-tight leading-tight max-w-[250px]">
+          Tinku Cobalt · Diseño y software desde Arequipa
+        </div>
+      </div>
+      <p>
+        Combina el fondo <strong>Azul Cobalto (<code>#2455E6</code>)</strong> con el patrón <strong>Encuentro</strong> a
+        la derecha y titulares en <strong>Poppins Bold</strong>.
+      </p>
+    </div>
+  </div>
+
+  <h2>Favicon y escala editorial</h2>
+  <div class="t-box mt-3">
+    <div class="t-spec">
+      <span>Favicon oficial</span>
+      <code>Cabeza del oso en Azul Cobalto</code>
+    </div>
+    <div class="t-spec">
+      <span>CTA sobre portada Cobalto</span>
+      <code>Fondo Blanco Sillar #F4F1E9 con texto Obsidiana #0B1019</code>
+    </div>
+    <div class="t-spec">
+      <span>Tipografía</span>
+      <code>Poppins Bold (títulos y marca) · Inter (interfaz y lectura)</code>
+    </div>
+    <div class="t-spec">
+      <span>Contraste mínimo</span>
+      <code>WCAG AA · foco exterior de 2 px (#89ABFF / #2455E6)</code>
+    </div>
+  </div>
+
+  <div class="flex items-center gap-3 mt-8 flex-wrap">
+    <a href="/identidad/desktop" class="t-btn ghost">
+      <Icon name="arrow-left" size={15} /> Identidad Desktop
+    </a>
+    <a href="/identidad/mobile" class="t-btn">
+      Siguiente: Identidad Mobile
+      <Icon name="arrow-right" size={15} />
+    </a>
+  </div>
+</DocsLayout>

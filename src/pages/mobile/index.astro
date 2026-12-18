@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import LoopsArt from '../../components/LoopsArt.astro';
+---
+
+<BaseLayout
+  title="Tinku Mobile · Tinku Cobalt · Próximamente"
+  description="Hoja de ruta de Tinku Mobile para iOS y Android dentro del sistema de diseño Tinku Cobalt de Tinku Labs."
+  activeSection="mobile"
+  brandSub="Mobile · Roadmap"
+  breadcrumbs={[{ name: 'Tinku Mobile', href: '/mobile' }]}
+>
+  <main class="landing-main">
+    <div class="t-crumb">
+      <a href="/">Inicio</a>
+      <span>/</span>
+      <span>Tinku Mobile</span>
+    </div>
+
+    <section class="t-hero">
+      <LoopsArt />
+      <div class="mb-3 flex items-center gap-2 flex-wrap">
+        <span class="t-badge" style="background:rgba(255,255,255,0.14);border-color:rgba(255,255,255,0.3);color:#ffffff;">
+          Próximamente · Fase 3
+        </span>
+        <span class="t-badge" style="background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.2);color:#F4F1E9;">
+          iOS · Android · Diseño táctil
+        </span>
+      </div>
+      <h1>Tinku Mobile</h1>
+      <p>
+        La librería móvil llegará después de consolidar <strong>Tinku Desktop</strong> y <strong>Tinku Web</strong>.
+        Hereda los tokens <strong>Tinku Cobalt</strong> adaptados a ergonomía de una mano, áreas táctiles ≥ 44 px y
+        navegación inferior.
+      </p>
+      <div class="flex items-center gap-3 flex-wrap">
+        <a href="/identidad/mobile" class="t-btn sillar lg">
+          <Icon name="paw" size={16} />
+          Ver Identidad Mobile
+        </a>
+        <a href="/desktop" class="t-btn plain lg">
+          <Icon name="device-desktop" size={16} />
+          Explorar Tinku Desktop (Activa)
+        </a>
+      </div>
+    </section>
+
+    <div class="t-cols my-8">
+      <section class="t-box">
+        <h3>Lo que ya está definido hoy</h3>
+        <div class="t-spec">
+          <span>Identidad Mobile · Tinku Cobalt</span>
+          <a href="/identidad/mobile">Ver guía →</a>
+        </div>
+        <div class="t-spec">
+          <span>Íconos iOS y Android Adaptive</span>
+          <code>Sillar + Cobalto · Obsidiana Safe 66 %</code>
+        </div>
+        <div class="t-spec">
+          <span>Paleta Tinku Cobalt</span>
+          <code>#0B1019 · #F4F1E9 · #2455E6 · #73DCFF</code>
+        </div>
+        <div class="t-spec">
+          <span>Objetivo táctil mínimo</span>
+          <code>44 × 44 pt / 48 × 48 dp</code>
+        </div>
+      </section>
+
+      <section class="t-box">
+        <h3>Lo que llegará en Fase 3</h3>
+        <div class="t-spec">
+          <span>Navegación por tabs inferiores</span>
+          <span class="t-badge">Planeado</span>
+        </div>
+        <div class="t-spec">
+          <span>Bottom sheets y gestos de arrastre</span>
+          <span class="t-badge">Planeado</span>
+        </div>
+        <div class="t-spec">
+          <span>Escáner OCR asistido por IA móvil</span>
+          <span class="t-badge">Planeado</span>
+        </div>
+        <div class="t-spec">
+          <span>Patrones offline-first en móvil</span>
+          <span class="t-badge">Planeado</span>
+        </div>
+      </section>
+    </div>
+
+    <footer class="site-footer">
+      <div class="flex items-center justify-between flex-wrap gap-3">
+        <small>Tinku Labs · Plataforma Mobile (Tinku Cobalt)</small>
+        <div class="flex items-center gap-4 text-xs">
+          <a href="/">Inicio</a>
+          <a href="/identidad/mobile">Identidad Mobile</a>
+          <a href="/desktop">Desktop</a>
+          <a href="/web">Web</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+</BaseLayout>

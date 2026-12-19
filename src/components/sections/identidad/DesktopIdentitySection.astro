@@ -1,30 +1,20 @@
 ---
-import DocsLayout from '../../layouts/DocsLayout.astro';
-import Icon from '../../components/Icon.astro';
-import TinkuLogo from '../../components/TinkuLogo.astro';
-import { identityNavGroups } from '../../data/navigation';
+import Icon from '../../Icon.astro';
+import TinkuLogo from '../../TinkuLogo.astro';
 ---
 
-<DocsLayout
-  title="Identidad Desktop · Tinku Cobalt"
-  description="Lineamientos de identidad visual Tinku Cobalt para aplicaciones nativas de escritorio en Rust e iced."
-  activeSection="identidad"
-  brandSub="Identidad · Desktop"
-  navGroups={identityNavGroups}
-  breadcrumbSection="Identidad"
-  breadcrumbSectionHref="/identidad"
-  breadcrumbCurrent="Desktop"
->
+<section id="desktop" data-spy-section="desktop" data-spy-label="Desktop · Rust" class="docs-spy-section">
   <div class="t-intro">
     <div>
       <div class="mb-2 flex items-center gap-2 flex-wrap">
         <span class="t-badge active">Plataforma activa · Rust e iced</span>
         <span class="t-badge brand">Tinku Cobalt</span>
       </div>
-      <h1>Identidad Desktop</h1>
+      <h2 class="t-section-title">Identidad Desktop</h2>
       <p>
-        En escritorio, las superficies <strong>Obsidiana (<code>#0B1019</code>)</strong> ceden todo el protagonismo al
-        documento. El <strong>Azul Cobalto (<code>#2455E6</code>)</strong> confirma la acción principal y el
+        En escritorio, el fondo oscuro (<code>#000000</code>) y las superficies <strong>Obsidiana
+        (<code>#0B1019</code>)</strong> y <code>#111824</code> ceden todo el protagonismo al documento. El
+        <strong>Azul Cobalto (<code>#2455E6</code>)</strong> confirma la acción principal y el
         <strong>Cian Glaciar (<code>#73DCFF</code>)</strong> identifica herramientas de Inteligencia Artificial.
       </p>
     </div>
@@ -119,7 +109,7 @@ import { identityNavGroups } from '../../data/navigation';
       <h3>Reglas Tinku Cobalt en escritorio</h3>
       <div class="t-spec">
         <span>Superficie oscura</span>
-        <code>Obsidiana #0B1019 · Panel #111824</code>
+        <code>Fondo #000000 · Obsidiana #0B1019 · Panel #111824</code>
       </div>
       <div class="t-spec">
         <span>Acción directa</span>
@@ -136,12 +126,7 @@ import { identityNavGroups } from '../../data/navigation';
     </div>
   </div>
 
-  <div class="flex items-center gap-3 mt-8 flex-wrap">
-    <a href="/desktop/color" class="t-btn primary">Ver los 19 tokens</a>
-    <a href="/identidad/fisica" class="t-btn">Identidad física</a>
-    <a href="/identidad/web" class="t-btn ghost">
-      Siguiente: Identidad Web
-      <Icon name="arrow-right" size={15} />
-    </a>
+  <div class="flex items-center gap-3 mt-6 flex-wrap">
+    <a href="/desktop#color" class="t-btn primary">Ver escalas y tokens</a>
   </div>
-</DocsLayout>
+</section>

@@ -1,13 +1,11 @@
 ---
-import DocsLayout from '../../layouts/DocsLayout.astro';
-import Icon from '../../components/Icon.astro';
-import CodeBlock from '../../components/CodeBlock.astro';
-import { desktopNavGroups } from '../../data/navigation';
+import Icon from '../../Icon.astro';
+import CodeBlock from '../../CodeBlock.astro';
 import {
   generateRustTokensModule,
   rustSvgSnippet,
   rustUsageSnippet,
-} from '../../data/tokens';
+} from '../../../data/tokens';
 
 const cargoSnippet = `[dependencies]
 iced = { version = "0.14", features = ["svg"] }`;
@@ -15,19 +13,10 @@ iced = { version = "0.14", features = ["svg"] }`;
 const rustTokensSource = generateRustTokensModule();
 ---
 
-<DocsLayout
-  title="Rust e iced · Tinku Desktop"
-  description="Guía práctica para integrar los tokens de Tinku Desktop e iconos SVG locales en aplicaciones Rust con iced 0.14."
-  activeSection="desktop"
-  brandSub="Desktop"
-  navGroups={desktopNavGroups}
-  breadcrumbSection="Tinku Desktop"
-  breadcrumbSectionHref="/desktop"
-  breadcrumbCurrent="Rust e iced"
->
+<section id="rust" data-spy-section="rust" data-spy-label="Rust e iced" class="docs-spy-section">
   <div class="t-intro">
     <div>
-      <h1>Rust e iced</h1>
+      <h2 class="t-section-title">Rust e iced</h2>
       <p>
         Usa SVG locales y constantes RGB tipadas para mantener tus apps de escritorio disponibles sin conexión, con
         arranque instantáneo y sin ejecutar Node ni un navegador incrustado.
@@ -46,7 +35,7 @@ const rustTokensSource = generateRustTokensModule();
 
   <h2>2. Inserta iconos SVG locales en el ejecutable</h2>
   <p>
-    Copia el código SVG desde <a href="/desktop/iconos">Iconografía</a> y guárdalo en la carpeta <code>assets/</code>
+    Copia el código SVG desde <a href="#iconos">Iconografía</a> y guárdalo en la carpeta <code>assets/</code>
     junto a <code>src/</code>. Al reemplazar <code>currentColor</code> antes de crear el <code>Handle</code>, el trazo se adapta
     automáticamente a modo oscuro o claro.
   </p>
@@ -92,4 +81,4 @@ const rustTokensSource = generateRustTokensModule();
       </a>
     </div>
   </div>
-</DocsLayout>
+</section>

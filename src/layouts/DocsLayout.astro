@@ -44,17 +44,20 @@ const breadcrumbs = [
   breadcrumbs={breadcrumbs}
 >
   <aside id="docs-sidebar" class="docs-sidebar" aria-label="Navegación lateral" transition:name="docs-sidebar" transition:animate="none">
-    {navGroups.map((group) => (
+    {navGroups.map((group, groupIdx) => (
       <div>
         <strong>{group.title}</strong>
-        {group.items.map((item) => {
-          const itemPath = item.href.replace(/\/$/, '') || '/';
-          const isActive = currentPath === itemPath;
+        {group.items.map((item, itemIdx) => {
+          const itemBasePath = item.href.split('#')[0].replace(/\/$/, '') || '/';
+          const isInitialActive = item.sectionId
+            ? groupIdx === 0 && itemIdx === 0
+            : currentPath === itemBasePath;
           return (
             <a
               href={item.href}
-              class={isActive ? 'active' : ''}
-              aria-current={isActive ? 'page' : undefined}
+              data-spy-link={item.sectionId}
+              class={isInitialActive ? 'active' : ''}
+              aria-current={isInitialActive ? (item.sectionId ? 'location' : 'page') : undefined}
             >
               <Icon name={item.icon} size={17} />
               <span class="flex-1 truncate">{item.label}</span>
@@ -92,7 +95,7 @@ const breadcrumbs = [
           <small>{breadcrumbSection}</small>
         )}
         <span>/</span>
-        <span>{breadcrumbCurrent}</span>
+        <span id="docs-breadcrumb-current">{breadcrumbCurrent}</span>
       </div>
 
       <slot />
@@ -117,4 +120,184 @@ const breadcrumbs = [
       </footer>
     </div>
   </main>
+
+  <script>
+    function initDocsScrollSpy() {
+      const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-spy-section]'));
+      const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-spy-link]'));
+      if (!sections.length || !links.length) return;
+
+      const sidebar = document.getElementById('docs-sidebar');
+      const breadcrumbCurrent = document.getElementById('docs-breadcrumb-current');
+
+      let activeId = '';
+      let manualTargetId: string | null = null;
+      let manualLockUntil = 0;
+      let rafPending = false;
+
+      const normPath = (p: string) => p.replace(/\/$/, '') || '/';
+
+      function setActive(id: string) {
+        if (!id || id === activeId) return;
+        activeId = id;
+
+        links.forEach((link) => {
+          const match = link.dataset.spyLink === id;
+          link.classList.toggle('active', match);
+          if (match) {
+            link.setAttribute('aria-current', 'location');
+            if (sidebar) {
+              const sRect = sidebar.getBoundingClientRect();
+              const lRect = link.getBoundingClientRect();
+              if (lRect.top < sRect.top + 12 || lRect.bottom > sRect.bottom - 12) {
+                link.scrollIntoView({ block: 'nearest' });
+              }
+            }
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+
+        const sec = sections.find((s) => s.dataset.spySection === id);
+        if (breadcrumbCurrent && sec?.dataset.spyLabel) {
+          breadcrumbCurrent.textContent = sec.dataset.spyLabel;
+        }
+      }
+
+      function computeActiveFromScroll() {
+        rafPending = false;
+        if (manualTargetId && performance.now() < manualLockUntil) {
+          setActive(manualTargetId);
+          return;
+        }
+        manualTargetId = null;
+
+        const atBottom =
+          window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+        if (atBottom) {
+          const last = sections[sections.length - 1];
+          if (last?.dataset.spySection) setActive(last.dataset.spySection);
+          return;
+        }
+
+        const topOffset =
+          parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--top')) || 68;
+        const triggerLine = topOffset + 76;
+
+        let candidate = sections[0]?.dataset.spySection ?? '';
+        for (const sec of sections) {
+          if (sec.getBoundingClientRect().top <= triggerLine) {
+            candidate = sec.dataset.spySection ?? candidate;
+          } else {
+            break;
+          }
+        }
+        if (candidate) setActive(candidate);
+      }
+
+      function onScroll() {
+        if (!rafPending) {
+          rafPending = true;
+          window.requestAnimationFrame(computeActiveFromScroll);
+        }
+      }
+
+      function releaseManualLock() {
+        manualTargetId = null;
+        manualLockUntil = 0;
+      }
+
+      function scrollToHash(rawHash: string, smooth: boolean) {
+        const id = decodeURIComponent(rawHash.replace(/^#/, ''));
+        if (!id) return false;
+        const targetEl = document.getElementById(id);
+        if (!targetEl) return false;
+
+        const ownerSection =
+          targetEl.closest<HTMLElement>('[data-spy-section]') ??
+          (targetEl.hasAttribute('data-spy-section') ? targetEl : null);
+
+        if (ownerSection?.dataset.spySection) {
+          manualTargetId = ownerSection.dataset.spySection;
+          manualLockUntil = performance.now() + (smooth ? 850 : 350);
+          setActive(ownerSection.dataset.spySection);
+        }
+
+        const reduced =
+          !smooth ||
+          document.body.classList.contains('reduced') ||
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        targetEl.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+        return true;
+      }
+
+      function onAnchorClick(e: MouseEvent) {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+          return;
+        }
+        const target = e.target as HTMLElement | null;
+        const anchor = target?.closest<HTMLAnchorElement>('a[href]');
+        if (!anchor) return;
+
+        let url: URL;
+        try {
+          url = new URL(anchor.href, window.location.origin);
+        } catch {
+          return;
+        }
+
+        if (
+          url.origin !== window.location.origin ||
+          normPath(url.pathname) !== normPath(window.location.pathname) ||
+          !url.hash
+        ) {
+          return;
+        }
+
+        if (scrollToHash(url.hash, true)) {
+          e.preventDefault();
+          e.stopPropagation();
+          sidebar?.classList.remove('open');
+          document.getElementById('menu-toggle')?.setAttribute('aria-expanded', 'false');
+          (document.getElementById('tinku-search-dialog') as HTMLDialogElement | null)?.close();
+          history.replaceState(history.state, '', url.hash);
+        }
+      }
+
+      function onHashChange() {
+        if (window.location.hash) {
+          scrollToHash(window.location.hash, true);
+        }
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+      window.addEventListener('wheel', releaseManualLock, { passive: true });
+      window.addEventListener('touchmove', releaseManualLock, { passive: true });
+      window.addEventListener('hashchange', onHashChange);
+      document.addEventListener('click', onAnchorClick, true);
+
+      if (window.location.hash) {
+        scrollToHash(window.location.hash, false);
+      } else {
+        computeActiveFromScroll();
+      }
+
+      document.addEventListener(
+        'astro:before-swap',
+        () => {
+          window.removeEventListener('scroll', onScroll);
+          window.removeEventListener('resize', onScroll);
+          window.removeEventListener('wheel', releaseManualLock);
+          window.removeEventListener('touchmove', releaseManualLock);
+          window.removeEventListener('hashchange', onHashChange);
+          document.removeEventListener('click', onAnchorClick, true);
+        },
+        { once: true }
+      );
+    }
+
+    document.addEventListener('astro:page-load', initDocsScrollSpy);
+  </script>
 </BaseLayout>

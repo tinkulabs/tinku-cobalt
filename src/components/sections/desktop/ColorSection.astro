@@ -1,0 +1,297 @@
+---
+import Icon from '../../Icon.astro';
+import {
+  baseColors,
+  brandScale,
+  darkScale,
+  semanticGroups,
+  getContrastColor,
+} from '../../../data/tokens';
+
+const semanticSections = [
+  {
+    id: 'superficies',
+    title: 'Superficies y Estructura',
+    gridClass: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4',
+    tokens: semanticGroups.surfaces,
+  },
+  {
+    id: 'texto',
+    title: 'Texto e Interacción',
+    gridClass: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3',
+    tokens: semanticGroups.text,
+  },
+  {
+    id: 'estado',
+    title: 'Semántica e IA',
+    gridClass: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3',
+    tokens: semanticGroups.status,
+  },
+];
+---
+
+<section id="color" data-spy-section="color" data-spy-label="Color y contraste" class="docs-spy-section">
+  <div class="t-intro">
+    <div>
+      <h2 class="t-section-title">Color y contraste</h2>
+      <p>
+        Haz clic en cualquier muestra para copiar su código HEX. Usa el botón de tema en la barra superior para probar
+        cómo responden las superficies y los tokens activos en Modo Oscuro y Modo Claro.
+      </p>
+    </div>
+    <div class="inline-flex items-center gap-2 text-xs text-muted px-3 py-1.5 rounded-lg border border-border bg-raised">
+      <span class="w-2.5 h-2.5 rounded-full bg-primary shrink-0" />
+      <span>
+        primaryColor: <strong class="text-ink">brand</strong> (shade 6)
+      </span>
+    </div>
+  </div>
+
+  <div aria-labelledby="base-colors-heading">
+    <h2 id="base-colors-heading">Variables Base (Globales)</h2>
+    <p class="!mt-0 mb-4">Constantes cromáticas independientes del esquema de color activo.</p>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+      {baseColors.map((c) => {
+        const textColor = getContrastColor(c.hex);
+        return (
+          <button
+            type="button"
+            data-copy-value={c.hex}
+            aria-label={`Copiar ${c.name}: ${c.hex}`}
+            class="palette-swatch p-4 sm:p-5 flex flex-col justify-between min-h-[124px] text-left rounded-xl border cursor-pointer"
+            style={`background-color: ${c.hex}; color: ${textColor}; border-color: rgba(128,128,128,0.22);`}
+          >
+            <div class="flex items-start justify-between gap-2 w-full">
+              <div>
+                <div class="font-brand font-bold text-base leading-snug">{c.name}</div>
+                <div class="text-xs font-mono opacity-80">{c.variable}</div>
+              </div>
+              <span
+                class="text-[11px] font-medium px-2 py-0.5 rounded-md shrink-0"
+                style={`background-color: color-mix(in srgb, ${textColor} 14%, transparent);`}
+              >
+                {c.note}
+              </span>
+            </div>
+            <div class="flex items-center justify-between pt-4 text-xs font-mono font-semibold w-full">
+              <span>{c.hex}</span>
+              <span class="opacity-75 text-[11px] font-sans font-medium">Clic para copiar</span>
+            </div>
+          </button>
+        );
+      })}
+    </div>
+  </div>
+
+  <div aria-labelledby="brand-scale-heading">
+    <h2 id="brand-scale-heading">Escala Brand (0–9)</h2>
+    <p class="!mt-0 mb-4">
+      Tonos principales de marca. Índice <code>6</code> definido como <code>primaryShade</code>.
+    </p>
+
+    <div class="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-10 gap-2.5">
+      {brandScale.map((item) => {
+        const textColor = getContrastColor(item.hex);
+        return (
+          <button
+            type="button"
+            data-copy-value={item.hex}
+            title={`Copiar ${item.hex}`}
+            aria-label={`Copiar brand.${item.index}: ${item.hex}`}
+            class="palette-swatch p-3 flex flex-col justify-between min-h-[114px] text-left rounded-xl border cursor-pointer"
+            style={`background-color: ${item.hex}; color: ${textColor}; border-color: rgba(128,128,128,0.22);`}
+          >
+            <div class="w-full">
+              <div class="font-brand font-bold text-sm leading-tight">brand.{item.index}</div>
+              {item.badge && (
+                <span
+                  class="inline-block text-[10px] font-semibold px-1.5 py-0.5 rounded mt-1.5 truncate max-w-full"
+                  style={`background-color: color-mix(in srgb, ${textColor} 16%, transparent);`}
+                >
+                  {item.badge}
+                </span>
+              )}
+            </div>
+            <div class="font-mono text-xs font-semibold opacity-90 pt-3">{item.hex}</div>
+          </button>
+        );
+      })}
+    </div>
+  </div>
+
+  <div aria-labelledby="dark-scale-heading">
+    <h2 id="dark-scale-heading">Escala Dark (0–9)</h2>
+    <p class="!mt-0 mb-4">Escala neutra fría para fondos, superficies, bordes y tipografía.</p>
+
+    <div class="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-10 gap-2.5">
+      {darkScale.map((item) => {
+        const textColor = getContrastColor(item.hex);
+        return (
+          <button
+            type="button"
+            data-copy-value={item.hex}
+            title={`Copiar ${item.hex}`}
+            aria-label={`Copiar dark.${item.index}: ${item.hex}`}
+            class="palette-swatch p-3 flex flex-col justify-between min-h-[114px] text-left rounded-xl border cursor-pointer"
+            style={`background-color: ${item.hex}; color: ${textColor}; border-color: rgba(128,128,128,0.22);`}
+          >
+            <div class="w-full">
+              <div class="font-brand font-bold text-sm leading-tight">dark.{item.index}</div>
+              {item.badge && (
+                <span
+                  class="inline-block text-[10px] font-semibold px-1.5 py-0.5 rounded mt-1.5 truncate max-w-full"
+                  style={`background-color: color-mix(in srgb, ${textColor} 16%, transparent);`}
+                >
+                  {item.badge}
+                </span>
+              )}
+            </div>
+            <div class="font-mono text-xs font-semibold opacity-90 pt-3">{item.hex}</div>
+          </button>
+        );
+      })}
+    </div>
+  </div>
+
+  <div aria-labelledby="semantic-tokens-heading">
+    <h2 id="semantic-tokens-heading">Tokens Semánticos (Light vs Dark)</h2>
+    <p class="!mt-0 mb-5">
+      Comparativa lado a lado de cada variable CSS en Modo Claro y Modo Oscuro. Haz clic en cualquiera de las dos
+      mitades para copiar su valor HEX.
+    </p>
+
+    <div class="space-y-7">
+      {semanticSections.map((group) => (
+        <div class="space-y-3">
+          <h3 class="!text-xs font-semibold uppercase tracking-wider text-muted">{group.title}</h3>
+          <div class={`grid ${group.gridClass} gap-3.5`}>
+            {group.tokens.map((t) => {
+              const lightInk = getContrastColor(t.light);
+              const darkInk = getContrastColor(t.dark);
+              return (
+                <div class="rounded-xl border border-border bg-surface overflow-hidden flex flex-col">
+                  <div class="px-3.5 py-2.5 border-b border-border flex items-center justify-between gap-2">
+                    <code class="font-mono text-xs font-semibold !text-ink">{t.variable}</code>
+                    <span class="text-xs text-muted truncate">{t.label}</span>
+                  </div>
+                  <div class="grid grid-cols-2 flex-1">
+                    <button
+                      type="button"
+                      data-copy-value={t.light}
+                      aria-label={`Copiar ${t.variable} Light: ${t.light}`}
+                      class="p-3.5 text-left flex flex-col justify-between min-h-[76px] transition-opacity hover:opacity-90 cursor-pointer border-0"
+                      style={`background-color: ${t.light}; color: ${lightInk};`}
+                    >
+                      <span class="text-[10px] font-semibold uppercase tracking-wider opacity-75">Light</span>
+                      <span class="font-mono text-xs font-semibold pt-2">{t.light}</span>
+                    </button>
+                    <button
+                      type="button"
+                      data-copy-value={t.dark}
+                      aria-label={`Copiar ${t.variable} Dark: ${t.dark}`}
+                      class="p-3.5 text-left flex flex-col justify-between min-h-[76px] transition-opacity hover:opacity-90 cursor-pointer border-0 border-l"
+                      style={`background-color: ${t.dark}; color: ${darkInk}; border-color: rgba(128,128,128,0.22);`}
+                    >
+                      <span class="text-[10px] font-semibold uppercase tracking-wider opacity-75">Dark</span>
+                      <span class="font-mono text-xs font-semibold pt-2">{t.dark}</span>
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <h2>Estados y uso del color</h2>
+  <div class="t-cols">
+    <div class="t-box space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="!mb-0">Badges de estado e IA</h3>
+        <span class="text-xs font-mono text-muted">--success / --warning / --danger / --info</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <span
+          class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-semibold border"
+          style="color: var(--success); border-color: color-mix(in srgb, var(--success) 35%, transparent); background-color: color-mix(in srgb, var(--success) 12%, transparent);"
+        >
+          <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--success);" />
+          Éxito (Success)
+        </span>
+        <span
+          class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-semibold border"
+          style="color: var(--warning); border-color: color-mix(in srgb, var(--warning) 35%, transparent); background-color: color-mix(in srgb, var(--warning) 12%, transparent);"
+        >
+          <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--warning);" />
+          Advertencia (Warning)
+        </span>
+        <span
+          class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-semibold border"
+          style="color: var(--danger); border-color: color-mix(in srgb, var(--danger) 35%, transparent); background-color: color-mix(in srgb, var(--danger) 12%, transparent);"
+        >
+          <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--danger);" />
+          Peligro (Danger)
+        </span>
+        <span
+          class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-semibold border"
+          style="color: var(--info); border-color: color-mix(in srgb, var(--info) 35%, transparent); background-color: color-mix(in srgb, var(--info) 12%, transparent);"
+        >
+          <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--info);" />
+          Información (Info)
+        </span>
+      </div>
+
+      <div
+        class="p-4 rounded-xl border space-y-1.5"
+        style="background-color: var(--ai-surface); border-color: color-mix(in srgb, var(--ai) 30%, transparent);"
+      >
+        <div class="flex items-center justify-between gap-2">
+          <span class="inline-flex items-center gap-1.5 text-sm font-semibold" style="color: var(--ai);">
+            <Icon name="sparkles" size={16} />
+            Asistencia IA Destacada
+          </span>
+          <span class="text-xs font-mono" style="color: var(--ai);">--ai / --ai-surface</span>
+        </div>
+        <p class="!m-0 text-xs leading-relaxed !text-ink">
+          Usa <code>--ai-surface</code> para el contenedor y <code>--ai</code> para acentos e iconografía manteniendo
+          contraste limpio en ambos temas.
+        </p>
+      </div>
+    </div>
+
+    <div class="t-box flex flex-col justify-between">
+      <div>
+        <h3>Jerarquía cromática</h3>
+        <p class="!mt-0">
+          En modo oscuro el fondo principal es <strong><code>#000000</code> (<code>dark.9</code>)</strong>, con paneles
+          sobre <strong><code>#111824</code> (<code>dark.7</code>)</strong> y contenedores elevados en
+          <strong><code>#192231</code> (<code>dark.6</code>)</strong>, reservando <strong>Obsidiana (<code>#0B1019</code>,
+          <code>dark.8</code>)</strong> como base oscura de marca y tinta principal en modo claro.
+        </p>
+        <p>
+          Usa <strong>Azul Cobalto (<code>#2455E6</code>, <code>brand.6</code>)</strong> con texto blanco para acciones
+          primarias, <strong>Cian Glaciar (<code>#73DCFF</code> / <code>#036A89</code>)</strong> para funciones de
+          Inteligencia Artificial y reserva <code>--danger</code> para errores y acciones destructivas.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .palette-swatch {
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+  }
+
+  .palette-swatch:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px -8px rgba(11, 16, 25, 0.32);
+  }
+
+  .palette-swatch:active {
+    transform: translateY(0) scale(0.99);
+  }
+</style>

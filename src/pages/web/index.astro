@@ -7,10 +7,24 @@ import CodeBlock from '../../components/CodeBlock.astro';
 const tailwindPreview = `@import "tailwindcss";
 
 @theme {
-  --color-action: #2455E6;
+  --color-obsidian: #0B1019;
+  --color-sillar: #F4F1E9;
+  --color-glacier: #73DCFF;
+  --color-primary: #2455E6;
+  --color-hover: #3565ED;
   --color-pressed: #193EBC;
-  --color-focus: #89ABFF;
-  --color-ai: #73DCFF;
+
+  /* Escala Brand (0–9) · primaryShade: 6 */
+  --color-brand-0: #E4ECFF;
+  --color-brand-1: #C7D7FF;
+  --color-brand-2: #A8C1FF;
+  --color-brand-3: #89ABFF;
+  --color-brand-4: #5984FC;
+  --color-brand-5: #3565ED;
+  --color-brand-6: #2455E6;
+  --color-brand-7: #193EBC;
+  --color-brand-8: #162F88;
+  --color-brand-9: #192D59;
 }`;
 ---
 
@@ -45,7 +59,7 @@ const tailwindPreview = `@import "tailwindcss";
         tokens base ya están definidos.
       </p>
       <div class="flex items-center gap-3 flex-wrap">
-        <a href="/identidad/web" class="t-btn sillar lg">
+        <a href="/identidad#web" class="t-btn sillar lg">
           <Icon name="paw" size={16} />
           Ver Identidad Web
         </a>
@@ -61,11 +75,11 @@ const tailwindPreview = `@import "tailwindcss";
         <h3>Lo que ya está definido hoy</h3>
         <div class="t-spec">
           <span>Identidad Web · Tinku Cobalt</span>
-          <a href="/identidad/web">Ver guía →</a>
+          <a href="/identidad#web">Ver guía →</a>
         </div>
         <div class="t-spec">
           <span>19 tokens semánticos</span>
-          <a href="/desktop/color">Ver colores de ambos temas →</a>
+          <a href="/desktop#color">Ver colores de ambos temas →</a>
         </div>
         <div class="t-spec">
           <span>Tipografía e iconografía</span>
@@ -73,7 +87,7 @@ const tailwindPreview = `@import "tailwindcss";
         </div>
         <div class="t-spec">
           <span>Patrón gráfico Encuentro</span>
-          <a href="/identidad/fisica#patron-encuentro">Ver variantes →</a>
+          <a href="/identidad#patron-encuentro">Ver variantes →</a>
         </div>
       </section>
 
@@ -109,7 +123,7 @@ const tailwindPreview = `@import "tailwindcss";
         <small>Tinku Labs · Plataforma Web (Tinku Cobalt)</small>
         <div class="flex items-center gap-4 text-xs">
           <a href="/">Inicio</a>
-          <a href="/identidad/web">Identidad Web</a>
+          <a href="/identidad#web">Identidad Web</a>
           <a href="/desktop">Desktop</a>
           <a href="/mobile">Mobile</a>
         </div>

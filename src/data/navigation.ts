@@ -1,6 +1,7 @@
 export interface NavItem {
   label: string;
   href: string;
+  sectionId?: string;
   icon: string;
   badge?: string;
   tags?: string;
@@ -53,21 +54,10 @@ export const desktopNavGroups: NavGroup[] = [
     items: [
       {
         label: 'Introducción',
-        href: '/desktop',
+        href: '/desktop#introduccion',
+        sectionId: 'introduccion',
         icon: 'layout-dashboard',
         tags: 'inicio guía tinku cobalt diseño rust iced windows escritorio',
-      },
-      {
-        label: 'Identidad visual',
-        href: '/identidad',
-        icon: 'paw',
-        tags: 'marca oso tinku labs cobalto sillar obsidiana encuentro',
-      },
-      {
-        label: 'Identidad física',
-        href: '/identidad/fisica',
-        icon: 'shirt',
-        tags: 'casacas polos bordado identidad fisica ropa patron grafico textil prendas etiquetas encuentro',
       },
     ],
   },
@@ -76,25 +66,29 @@ export const desktopNavGroups: NavGroup[] = [
     items: [
       {
         label: 'Color y contraste',
-        href: '/desktop/color',
+        href: '/desktop#color',
+        sectionId: 'color',
         icon: 'palette',
-        tags: 'paleta hex tema obsidiana blanco sillar azul cobalto cian glaciar ia',
+        tags: 'paleta hex tema obsidiana blanco sillar azul cobalto cian glaciar ia escala brand dark 0-9 tokens semanticos light',
       },
       {
         label: 'Tipografía y medidas',
-        href: '/desktop/tipografia',
+        href: '/desktop#tipografia',
+        sectionId: 'tipografia',
         icon: 'typography',
         tags: 'inter poppins fuentes escala radio espacio 4px cifras tabulares segoe',
       },
       {
         label: 'Iconografía',
-        href: '/desktop/iconos',
+        href: '/desktop#iconos',
+        sectionId: 'iconos',
         icon: 'apps',
         tags: 'tabler svg iconos copiar trazo 1.75 herramientas',
       },
       {
         label: 'Movimiento',
-        href: '/desktop/movimiento',
+        href: '/desktop#movimiento',
+        sectionId: 'movimiento',
         icon: 'wave-sine',
         tags: 'animación motion gsap transiciones duración 140ms 220ms reducir movimiento',
       },
@@ -105,19 +99,22 @@ export const desktopNavGroups: NavGroup[] = [
     items: [
       {
         label: 'Componentes',
-        href: '/desktop/componentes',
+        href: '/desktop#componentes',
+        sectionId: 'componentes',
         icon: 'stack-2',
         tags: 'switch botones campos estados aviso formulario densidad cómoda compacta',
       },
       {
         label: 'Tinku PDF',
-        href: '/desktop/pdf',
+        href: '/desktop#pdf',
+        sectionId: 'pdf',
         icon: 'file-text',
         tags: 'editor prototipo imagen documento zoom ocr asistente ia páginas',
       },
       {
         label: 'Encoder y Stream',
-        href: '/desktop/patrones',
+        href: '/desktop#patrones',
+        sectionId: 'patrones',
         icon: 'adjustments-horizontal',
         tags: 'patrones audio transmisión cola vídeo dpi escala',
       },
@@ -128,7 +125,8 @@ export const desktopNavGroups: NavGroup[] = [
     items: [
       {
         label: 'Rust e iced',
-        href: '/desktop/rust',
+        href: '/desktop#rust',
+        sectionId: 'rust',
         icon: 'brand-rust',
         tags: 'rust iced 0.14 cargo svg include_bytes tinku.rs escritorio nativo',
       },
@@ -142,13 +140,15 @@ export const identityNavGroups: NavGroup[] = [
     items: [
       {
         label: 'Identidad visual',
-        href: '/identidad',
+        href: '/identidad#visual',
+        sectionId: 'visual',
         icon: 'paw',
         tags: 'identidad marca tinku cobalt encuentro castilla arequipa oso anteojos lamina',
       },
       {
         label: 'Identidad física',
-        href: '/identidad/fisica',
+        href: '/identidad#fisica',
+        sectionId: 'fisica',
         icon: 'shirt',
         tags: 'casaca obsidiana polo sillar bordado textil prendas patron encuentro svg',
       },
@@ -159,21 +159,24 @@ export const identityNavGroups: NavGroup[] = [
     items: [
       {
         label: 'Desktop · Rust',
-        href: '/identidad/desktop',
+        href: '/identidad#desktop',
+        sectionId: 'desktop',
         icon: 'device-desktop',
         badge: 'Activa',
         tags: 'identidad desktop escritorio windows linux macos barra título',
       },
       {
         label: 'Web',
-        href: '/identidad/web',
+        href: '/identidad#web',
+        sectionId: 'web',
         icon: 'world',
         badge: 'Pronto',
         tags: 'identidad web astro react tailwind favicon opengraph editorial',
       },
       {
         label: 'Mobile',
-        href: '/identidad/mobile',
+        href: '/identidad#mobile',
+        sectionId: 'mobile',
         icon: 'device-mobile',
         badge: 'Pronto',
         tags: 'identidad mobile ios android icono adaptativo squircle splash táctil',

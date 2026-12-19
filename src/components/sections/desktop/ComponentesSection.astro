@@ -1,23 +1,12 @@
 ---
-import DocsLayout from '../../layouts/DocsLayout.astro';
-import Icon from '../../components/Icon.astro';
-import DensitySwitch from '../../components/DensitySwitch.astro';
-import { desktopNavGroups } from '../../data/navigation';
+import Icon from '../../Icon.astro';
+import DensitySwitch from '../../DensitySwitch.astro';
 ---
 
-<DocsLayout
-  title="Componentes · Tinku Desktop"
-  description="Botones, estados, herramientas, formularios, switches y avisos interactivos para Tinku Desktop."
-  activeSection="desktop"
-  brandSub="Desktop"
-  navGroups={desktopNavGroups}
-  breadcrumbSection="Tinku Desktop"
-  breadcrumbSectionHref="/desktop"
-  breadcrumbCurrent="Componentes"
->
+<section id="componentes" data-spy-section="componentes" data-spy-label="Componentes" class="docs-spy-section">
   <div class="t-intro">
     <div>
-      <h1>Componentes</h1>
+      <h2 class="t-section-title">Componentes</h2>
       <p>
         Prueba los controles con el cursor o con teclado (<code>Tab</code> y <code>Enter</code>). Cambia la densidad para
         verificar cómo se compactan barras y formularios.
@@ -27,8 +16,7 @@ import { desktopNavGroups } from '../../data/navigation';
   </div>
 
   <div class="t-cols">
-    <!-- Button hierarchy -->
-    <section class="t-box">
+    <div class="t-box">
       <h3>Jerarquía de botones</h3>
       <div class="flex items-center gap-3 flex-wrap my-4">
         <button
@@ -62,10 +50,9 @@ import { desktopNavGroups } from '../../data/navigation';
           </button>
         ))}
       </div>
-    </section>
+    </div>
 
-    <!-- Primary states & tools -->
-    <section class="t-box">
+    <div class="t-box">
       <h3>Estados del botón principal</h3>
       <div class="flex items-center gap-3 flex-wrap my-4">
         <button type="button" class="t-btn primary" data-demo-toast="Normal">Normal</button>
@@ -74,7 +61,7 @@ import { desktopNavGroups } from '../../data/navigation';
         <button type="button" class="t-btn primary focused" data-demo-toast="Foco">Foco</button>
         <button type="button" class="t-btn primary" disabled>Desactivado</button>
       </div>
-      <p>Foco exterior de 2 px con separación de 2 px. El estado desactivado conserva siempre su etiqueta legible.</p>
+      <p>Halo de foco sutil de 2,5 px integrado al borde. El estado desactivado conserva siempre su etiqueta legible.</p>
       <hr />
       <h3>Herramientas conmutables</h3>
       <div class="flex items-center gap-3 flex-wrap mt-3">
@@ -85,10 +72,9 @@ import { desktopNavGroups } from '../../data/navigation';
           <Icon name="layout-sidebar" size={15} /> Miniaturas
         </button>
       </div>
-    </section>
+    </div>
 
-    <!-- Form -->
-    <section class="t-box">
+    <div class="t-box">
       <h3>Formulario</h3>
       <label class="t-label">
         <span>Nombre del archivo</span>
@@ -115,10 +101,9 @@ import { desktopNavGroups } from '../../data/navigation';
         <input type="checkbox" class="t-switch" role="switch" />
         <span>Abrir al terminar</span>
       </label>
-    </section>
+    </div>
 
-    <!-- Progress & feedback -->
-    <section class="t-box">
+    <div class="t-box">
       <h3>Progreso y mensajes</h3>
       <label class="t-label">
         <span class="flex justify-between">
@@ -138,57 +123,58 @@ import { desktopNavGroups } from '../../data/navigation';
       <button type="button" class="t-btn" data-demo-toast="Cambios guardados · Ejemplo">
         Mostrar aviso
       </button>
-    </section>
+    </div>
   </div>
+</section>
 
-  <script>
-    function initComponentsPage() {
-      const filenameInput = document.getElementById('demo-filename') as HTMLInputElement | null;
-      if (!filenameInput) return;
+<script>
+  function initComponentsSection() {
+    const root = document.getElementById('componentes');
+    const filenameInput = document.getElementById('demo-filename') as HTMLInputElement | null;
+    if (!root || !filenameInput) return;
 
-      document.querySelectorAll<HTMLButtonElement>('[data-demo-toast]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          window.tinku?.toast(btn.dataset.demoToast ?? '');
-        });
+    root.querySelectorAll<HTMLButtonElement>('[data-demo-toast]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        window.tinku?.toast(btn.dataset.demoToast ?? '');
       });
+    });
 
-      document.querySelectorAll<HTMLButtonElement>('[data-demo-dialog]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const kind = btn.dataset.demoDialog;
-          if (kind === 'save') {
-            window.tinku?.openDialog(
-              '<h3>Guardar cambios</h3><p class="mt-2">Ejemplo de diálogo abierto desde la acción principal del panel.</p>'
-            );
-          } else if (kind === 'remove') {
-            window.tinku?.openDialog(
-              '<h3>¿Quitar de la lista?</h3><p class="mt-2">El archivo original en disco se conservará intacto.</p>'
-            );
-          }
-        });
+    root.querySelectorAll<HTMLButtonElement>('[data-demo-dialog]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const kind = btn.dataset.demoDialog;
+        if (kind === 'save') {
+          window.tinku?.openDialog(
+            '<h3>Guardar cambios</h3><p class="mt-2">Ejemplo de diálogo abierto desde la acción principal del panel.</p>'
+          );
+        } else if (kind === 'remove') {
+          window.tinku?.openDialog(
+            '<h3>¿Quitar de la lista?</h3><p class="mt-2">El archivo original en disco se conservará intacto.</p>'
+          );
+        }
       });
+    });
 
-      document.querySelectorAll<HTMLButtonElement>('[data-toggle-tool]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const next = btn.classList.toggle('on');
-          btn.classList.toggle('ghost', !next);
-          btn.setAttribute('aria-pressed', String(next));
-        });
+    root.querySelectorAll<HTMLButtonElement>('[data-toggle-tool]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const next = btn.classList.toggle('on');
+        btn.classList.toggle('ghost', !next);
+        btn.setAttribute('aria-pressed', String(next));
       });
+    });
 
-      const filenameErr = document.getElementById('demo-filename-err');
-      filenameInput.addEventListener('input', () => {
-        const empty = !filenameInput.value.trim();
-        filenameInput.setAttribute('aria-invalid', String(empty));
-        filenameErr?.classList.toggle('hidden', !empty);
-      });
+    const filenameErr = document.getElementById('demo-filename-err');
+    filenameInput.addEventListener('input', () => {
+      const empty = !filenameInput.value.trim();
+      filenameInput.setAttribute('aria-invalid', String(empty));
+      filenameErr?.classList.toggle('hidden', !empty);
+    });
 
-      const qualitySlider = document.getElementById('demo-quality') as HTMLInputElement | null;
-      const qualityVal = document.getElementById('demo-quality-val');
-      qualitySlider?.addEventListener('input', () => {
-        if (qualityVal) qualityVal.textContent = `${qualitySlider.value} %`;
-      });
-    }
+    const qualitySlider = document.getElementById('demo-quality') as HTMLInputElement | null;
+    const qualityVal = document.getElementById('demo-quality-val');
+    qualitySlider?.addEventListener('input', () => {
+      if (qualityVal) qualityVal.textContent = `${qualitySlider.value} %`;
+    });
+  }
 
-    document.addEventListener('astro:page-load', initComponentsPage);
-  </script>
-</DocsLayout>
+  document.addEventListener('astro:page-load', initComponentsSection);
+</script>

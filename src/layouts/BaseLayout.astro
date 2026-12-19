@@ -181,7 +181,6 @@ const pageTransition: TransitionDirectionalAnimations = {
     />
 
     <script>
-      import { navigate } from 'astro:transitions/client';
       import type { SearchItem } from '../data/navigation';
 
       let toastTimer: number | undefined;
@@ -390,7 +389,7 @@ const pageTransition: TransitionDirectionalAnimations = {
               if (first) {
                 const dlg = document.getElementById('tinku-search-dialog') as HTMLDialogElement | null;
                 dlg?.close();
-                navigate(first.getAttribute('href') || '/');
+                first.click();
               }
             }
           });

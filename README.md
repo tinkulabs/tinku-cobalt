@@ -4,7 +4,7 @@ Landing y documentación oficial del sistema de diseño de **Tinku Labs**, const
 
 ## Arquitectura multiplataforma
 
-El sistema comparte un núcleo común de marca (identidad **Tinku**, oso de anteojos, paleta `#3735FF`, Inter y Tabler Outline 1,75) y separa claramente la identidad y especificación técnica para tres plataformas:
+El sistema comparte un núcleo común de marca (identidad **Tinku Cobalt**, oso de anteojos, paleta `#2455E6` / `#0B1019` / `#F4F1E9` / `#73DCFF` con escalas `brand` y `dark` 0–9, Inter y Tabler Outline 1,75) y separa claramente la identidad y especificación técnica para tres plataformas:
 
 | Plataforma | Estado | Stack objetivo | Rutas |
 | :--- | :--- | :--- | :--- |

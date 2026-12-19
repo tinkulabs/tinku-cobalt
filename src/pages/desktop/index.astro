@@ -1,116 +1,33 @@
 ---
 import DocsLayout from '../../layouts/DocsLayout.astro';
-import Icon from '../../components/Icon.astro';
-import LoopsArt from '../../components/LoopsArt.astro';
+import IntroSection from '../../components/sections/desktop/IntroSection.astro';
+import ColorSection from '../../components/sections/desktop/ColorSection.astro';
+import TipografiaSection from '../../components/sections/desktop/TipografiaSection.astro';
+import IconosSection from '../../components/sections/desktop/IconosSection.astro';
+import MovimientoSection from '../../components/sections/desktop/MovimientoSection.astro';
+import ComponentesSection from '../../components/sections/desktop/ComponentesSection.astro';
+import PdfSection from '../../components/sections/desktop/PdfSection.astro';
+import PatronesSection from '../../components/sections/desktop/PatronesSection.astro';
+import RustSection from '../../components/sections/desktop/RustSection.astro';
 import { desktopNavGroups } from '../../data/navigation';
-import { tokens } from '../../data/tokens';
 ---
 
 <DocsLayout
   title="Tinku Cobalt · Tinku Desktop (Rust e iced)"
-  description="Sistema de diseño Tinku Cobalt de Tinku Labs para aplicaciones nativas de escritorio en Rust e iced."
+  description="Sistema de diseño Tinku Cobalt de Tinku Labs para aplicaciones nativas de escritorio en Rust e iced: paleta, escalas, componentes, Tinku PDF y código Rust."
   activeSection="desktop"
   brandSub="Desktop · Rust"
   navGroups={desktopNavGroups}
-  breadcrumbSection="Tinku Labs"
+  breadcrumbSection="Tinku Desktop"
   breadcrumbCurrent="Introducción"
 >
-  <section class="t-hero">
-    <LoopsArt />
-    <h1>Tinku Cobalt</h1>
-    <p>
-      Identidad visual y sistema de diseño de Tinku Labs para escritorio. Del oso bordado en una casaca a las
-      herramientas de inteligencia artificial de nuestras apps nativas en <strong>Rust e iced</strong>.
-    </p>
-    <div class="flex items-center gap-3 flex-wrap">
-      <a href="/identidad/fisica" class="t-btn sillar lg">
-        Identidad física
-        <Icon name="arrow-right" size={16} />
-      </a>
-      <a href="/desktop/pdf" class="t-btn plain lg">
-        Probar Tinku PDF
-      </a>
-      <a href="/desktop/componentes" class="t-btn plain lg">
-        Ver componentes
-      </a>
-    </div>
-  </section>
-
-  <h2>Fundamentos</h2>
-  <div class="t-tiles">
-    <a href="/desktop/color" class="t-tile">
-      <div class="t-tile-head px-4">
-        {tokens.brand.map((c) => (
-          <span
-            class="rounded-md border border-[#88888855]"
-            style={`width:19%;height:64px;background:${c};display:inline-block;`}
-          />
-        ))}
-      </div>
-      <div class="t-tile-foot">
-        <span>Color y contraste</span>
-        <Icon name="arrow-right" size={18} />
-      </div>
-    </a>
-
-    <a href="/desktop/tipografia" class="t-tile">
-      <div class="t-tile-head">
-        <span class="font-brand text-[52px] font-bold tracking-[-0.04em] leading-none">Aa</span>
-        <span class="text-[22px] text-muted tabular-nums">123</span>
-      </div>
-      <div class="t-tile-foot">
-        <span>Tipografía y medidas</span>
-        <Icon name="arrow-right" size={18} />
-      </div>
-    </a>
-
-    <a href="/desktop/iconos" class="t-tile">
-      <div class="t-tile-head gap-4">
-        <Icon name="folder-open" size={28} />
-        <Icon name="photo" size={28} />
-        <Icon name="sparkles" size={28} />
-        <Icon name="text-scan-2" size={28} />
-      </div>
-      <div class="t-tile-foot">
-        <span>Iconografía</span>
-        <Icon name="arrow-right" size={18} />
-      </div>
-    </a>
-  </div>
-
-  <h2>De la guía a la aplicación</h2>
-  <div class="t-cols">
-    <div class="t-box">
-      <h3>Acción principal e IA</h3>
-      <div class="flex items-center gap-2.5 flex-wrap my-3">
-        <a href="/desktop/pdf" class="t-btn primary">
-          <Icon name="file-text" size={15} /> Abrir editor
-        </a>
-        <a href="/desktop/patrones" class="t-btn">Ver patrones</a>
-        <a href="/desktop/pdf" class="t-btn ai-btn">
-          <Icon name="sparkles" size={15} /> Asistente IA
-        </a>
-      </div>
-      <p>
-        Reserva el <strong>Azul Cobalto (<code>#2455E6</code>)</strong> sólido para la acción que permite avanzar. El
-        <strong>Cian Glaciar (<code>#73DCFF</code>)</strong> identifica las funciones de Inteligencia Artificial.
-      </p>
-    </div>
-
-    <div class="t-box">
-      <h3>Respuesta al interactuar</h3>
-      <div class="flex items-center gap-2.5 flex-wrap my-3">
-        <a href="/desktop/movimiento" class="t-btn on">
-          <Icon name="wave-sine" size={15} /> Probar movimiento
-        </a>
-        <a href="/identidad" class="t-btn">
-          <Icon name="paw" size={15} /> Identidad visual
-        </a>
-      </div>
-      <p>
-        Usa <strong>140 ms</strong> para cambios de estado y <strong>220 ms</strong> para la entrada de paneles. Respeta
-        siempre la preferencia de movimiento reducido.
-      </p>
-    </div>
-  </div>
+  <IntroSection />
+  <ColorSection />
+  <TipografiaSection />
+  <IconosSection />
+  <MovimientoSection />
+  <ComponentesSection />
+  <PdfSection />
+  <PatronesSection />
+  <RustSection />
 </DocsLayout>

@@ -1,26 +1,15 @@
 ---
-import DocsLayout from '../../layouts/DocsLayout.astro';
-import Icon from '../../components/Icon.astro';
-import { desktopNavGroups } from '../../data/navigation';
-import { buildTablerSvgCatalog } from '../../data/icons';
+import Icon from '../../Icon.astro';
+import { buildTablerSvgCatalog } from '../../../data/icons';
 
 const tablerCatalog = buildTablerSvgCatalog();
 const icons = Object.entries(tablerCatalog);
 ---
 
-<DocsLayout
-  title="Iconografía · Tinku Desktop"
-  description="Catálogo de iconos Tabler Outline para apps de escritorio en Rust e iced."
-  activeSection="desktop"
-  brandSub="Desktop"
-  navGroups={desktopNavGroups}
-  breadcrumbSection="Tinku Desktop"
-  breadcrumbSectionHref="/desktop"
-  breadcrumbCurrent="Iconografía"
->
+<section id="iconos" data-spy-section="iconos" data-spy-label="Iconografía" class="docs-spy-section">
   <div class="t-intro">
     <div>
-      <h1>Iconografía</h1>
+      <h2 class="t-section-title">Iconografía</h2>
       <p>
         <strong>Tabler Outline</strong> · trazo 1,75 · <code>16 px</code> en herramientas, <code>20 px</code> en
         navegación y <code>24 px</code> en estados vacíos. Selecciona un icono para copiar su código SVG.
@@ -72,36 +61,36 @@ const icons = Object.entries(tablerCatalog);
       botón aunque cambie el tamaño del dibujo y conserva el aviso MIT de Tabler junto a los recursos redistribuidos.
     </p>
     <div class="flex items-center gap-3 flex-wrap mt-4">
-      <a href="/desktop/rust" class="t-btn primary">Ver integración en Rust e iced</a>
+      <a href="#rust" class="t-btn primary">Ver integración en Rust e iced</a>
       <a href="https://tabler.io/icons" target="_blank" rel="noopener" class="t-btn">
         Catálogo completo Tabler
         <Icon name="arrow-up-right" size={14} />
       </a>
     </div>
   </div>
+</section>
 
-  <script>
-    function initIconsPage() {
-      const grid = document.getElementById('icon-grid');
-      if (!grid) return;
+<script>
+  function initIconsSection() {
+    const grid = document.getElementById('icon-grid');
+    if (!grid) return;
 
-      const input = document.getElementById('icon-filter-input') as HTMLInputElement | null;
-      const emptyMsg = document.getElementById('icon-empty-msg');
-      const buttons = grid.querySelectorAll<HTMLButtonElement>('[data-icon-name]');
+    const input = document.getElementById('icon-filter-input') as HTMLInputElement | null;
+    const emptyMsg = document.getElementById('icon-empty-msg');
+    const buttons = grid.querySelectorAll<HTMLButtonElement>('[data-icon-name]');
 
-      input?.addEventListener('input', () => {
-        const q = input.value.toLowerCase().trim();
-        let visible = 0;
-        buttons.forEach((btn) => {
-          const name = btn.dataset.iconName ?? '';
-          const match = name.includes(q);
-          btn.classList.toggle('hidden', !match);
-          if (match) visible++;
-        });
-        emptyMsg?.classList.toggle('hidden', visible > 0);
+    input?.addEventListener('input', () => {
+      const q = input.value.toLowerCase().trim();
+      let visible = 0;
+      buttons.forEach((btn) => {
+        const name = btn.dataset.iconName ?? '';
+        const match = name.includes(q);
+        btn.classList.toggle('hidden', !match);
+        if (match) visible++;
       });
-    }
+      emptyMsg?.classList.toggle('hidden', visible > 0);
+    });
+  }
 
-    document.addEventListener('astro:page-load', initIconsPage);
-  </script>
-</DocsLayout>
+  document.addEventListener('astro:page-load', initIconsSection);
+</script>

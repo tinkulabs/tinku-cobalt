@@ -2,9 +2,11 @@
 
 @theme inline {
   --color-bg: var(--bg);
+  --color-background: var(--background);
   --color-surface: var(--surface);
   --color-raised: var(--raised);
   --color-border: var(--border);
+  --color-line: var(--line);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
@@ -20,21 +22,77 @@
   --color-danger: var(--danger);
   --color-focus: var(--focus);
   --color-track: var(--track);
-  --color-sillar: #F4F1E9;
-  --color-obsidian: #0B1019;
-  --color-cobalt: #2455E6;
-  --color-glacier: #73DCFF;
+  --color-sillar: var(--sillar);
+  --color-obsidian: var(--obsidian);
+  --color-cobalt: var(--primary);
+  --color-glacier: var(--glacier);
+  --color-brand-0: var(--brand-0);
+  --color-brand-1: var(--brand-1);
+  --color-brand-2: var(--brand-2);
+  --color-brand-3: var(--brand-3);
+  --color-brand-4: var(--brand-4);
+  --color-brand-5: var(--brand-5);
+  --color-brand-6: var(--brand-6);
+  --color-brand-7: var(--brand-7);
+  --color-brand-8: var(--brand-8);
+  --color-brand-9: var(--brand-9);
+  --color-dark-0: var(--dark-0);
+  --color-dark-1: var(--dark-1);
+  --color-dark-2: var(--dark-2);
+  --color-dark-3: var(--dark-3);
+  --color-dark-4: var(--dark-4);
+  --color-dark-5: var(--dark-5);
+  --color-dark-6: var(--dark-6);
+  --color-dark-7: var(--dark-7);
+  --color-dark-8: var(--dark-8);
+  --color-dark-9: var(--dark-9);
   --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-brand: "Poppins", "Inter", system-ui, sans-serif;
 }
 
-/* Tinku Cobalt · Modo Oscuro (Obsidiana #0B1019 + Azul Cobalto #2455E6 + Cian Glaciar #73DCFF) */
+/* Variables Base (Globales) y Escalas (0–9) */
+:root {
+  --obsidian: #0B1019;
+  --sillar: #F4F1E9;
+  --glacier: #73DCFF;
+  --primary: #2455E6;
+  --hover: #3565ED;
+  --pressed: #193EBC;
+
+  /* Escala Brand (0–9) · primaryShade: 6 */
+  --brand-0: #E4ECFF;
+  --brand-1: #C7D7FF;
+  --brand-2: #A8C1FF;
+  --brand-3: #89ABFF;
+  --brand-4: #5984FC;
+  --brand-5: #3565ED;
+  --brand-6: #2455E6;
+  --brand-7: #193EBC;
+  --brand-8: #162F88;
+  --brand-9: #192D59;
+
+  /* Escala Dark (0–9) · obsidian: 8 */
+  --dark-0: #F5F7FA;
+  --dark-1: #DCE2EB;
+  --dark-2: #9CAABF;
+  --dark-3: #788BA3;
+  --dark-4: #526176;
+  --dark-5: #283344;
+  --dark-6: #192231;
+  --dark-7: #111824;
+  --dark-8: #0B1019;
+  --dark-9: #000000;
+}
+
+/* Tinku Cobalt · Modo Oscuro (Dark) */
 :root,
 [data-theme="dark"] {
-  --bg: #0B1019;
+  --background: #000000;
+  --bg: var(--background);
   --surface: #111824;
   --raised: #192231;
-  --border: #283344;
+  --line: #283344;
+  --border: var(--line);
   --ink: #F5F7FA;
   --muted: #9CAABF;
   --accent: #89ABFF;
@@ -53,12 +111,14 @@
   color-scheme: dark;
 }
 
-/* Tinku Cobalt · Modo Claro */
+/* Tinku Cobalt · Modo Claro (Light) */
 [data-theme="light"] {
-  --bg: #F7F8FA;
+  --background: #F7F8FA;
+  --bg: var(--background);
   --surface: #FFFFFF;
   --raised: #EEF1F6;
-  --border: #DCE2EB;
+  --line: #DCE2EB;
+  --border: var(--line);
   --ink: #0B1019;
   --muted: #526176;
   --accent: #193EBC;
@@ -194,7 +254,7 @@
 
   :focus-visible,
   .focused {
-    outline: 2px solid var(--focus);
+    outline: 1.5px solid color-mix(in srgb, var(--focus) 48%, transparent);
     outline-offset: 2px;
   }
 }
@@ -277,6 +337,17 @@ select.t-input:hover {
   border-color: var(--track);
 }
 
+.t-btn:focus-visible,
+.t-btn.focused,
+select.t-input:focus,
+select.t-input:focus-visible,
+input.t-input:not([type="checkbox"], [type="range"]):focus,
+input.t-input:not([type="checkbox"], [type="range"]):focus-visible {
+  outline: none;
+  border-color: color-mix(in srgb, var(--focus) 62%, var(--border));
+  box-shadow: 0 0 0 2.5px color-mix(in srgb, var(--focus) 16%, transparent);
+}
+
 .t-btn:active {
   transform: scale(0.98);
 }
@@ -312,6 +383,15 @@ select.t-input:hover {
 .t-btn.primary:active,
 .t-btn.primary.demodown {
   background: var(--pressed);
+}
+
+.t-btn.primary:focus-visible,
+.t-btn.primary.focused {
+  outline: none;
+  border-color: transparent;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.22),
+    0 0 0 2.5px color-mix(in srgb, var(--focus) 22%, transparent);
 }
 
 .t-btn.sillar {
@@ -421,9 +501,9 @@ select.t-input:hover {
 }
 
 .t-badge.brand {
-  background: rgba(36, 85, 230, 0.2);
-  color: #B4CAFF;
-  border-color: rgba(137, 171, 255, 0.38);
+  background: color-mix(in srgb, var(--primary) 16%, var(--selected));
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 36%, transparent);
 }
 
 .t-badge.ai {
@@ -969,6 +1049,27 @@ input[type="range"].t-range {
 .t-intro p {
   font-size: 15px;
   line-height: 1.65;
+}
+
+/* Continuous Single-Page Sections & Scroll-Spy Targets */
+.docs-spy-section {
+  scroll-margin-top: calc(var(--top) + 18px);
+}
+
+.docs-spy-section + .docs-spy-section {
+  margin-top: 72px;
+  padding-top: 48px;
+  border-top: 1px solid var(--border);
+}
+
+.t-section-title {
+  font-family: var(--font-brand);
+  font-size: clamp(26px, 3vw, 40px);
+  letter-spacing: -0.038em;
+  line-height: 1.14;
+  font-weight: 700;
+  margin: 0;
+  color: var(--ink);
 }
 
 /* Dialog & Toast */

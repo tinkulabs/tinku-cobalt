@@ -1,0 +1,196 @@
+---
+import { Image } from 'astro:assets';
+import EncuentroMotion from '../../EncuentroMotion.astro';
+import Icon from '../../Icon.astro';
+import encuentro from '../../../assets/branding/09-encuentro.png';
+import { brandSwatches } from '../../../data/tokens';
+---
+
+<section id="visual" data-spy-section="visual" data-spy-label="Identidad visual" class="docs-spy-section">
+  <div class="t-intro">
+    <div>
+      <h1>Identidad visual</h1>
+      <p>
+        El oso de anteojos une las dos formas circulares en una <strong>T</strong>. El patrón repite ese encuentro y
+        evoca el relieve de Arequipa.
+      </p>
+    </div>
+    <a href="#fisica" class="t-btn">
+      <Icon name="shirt" size={15} />
+      Aplicaciones físicas
+      <Icon name="arrow-right" size={15} />
+    </a>
+  </div>
+
+  <h2>Firma y lectura</h2>
+  <div class="t-cols">
+    <div class="t-box">
+      <h3>Marca · Poppins Bold</h3>
+      <img
+        class="t-plate my-3"
+        src="/images/tinku-firma.png"
+        width="1200"
+        height="750"
+        alt="Firma Tinku Labs: oso Cobalto y nombre en Obsidiana sobre Blanco Sillar"
+      />
+      <p>
+        Deja al menos el <strong>diámetro de una pupila</strong> de espacio libre alrededor del oso. Para tamaños
+        pequeños, usa solo la cabeza.
+      </p>
+    </div>
+
+    <div class="t-box flex flex-col justify-between">
+      <div>
+        <h3>Aplicaciones · Inter</h3>
+        <img
+          class="t-plate my-3"
+          src="/images/tinku-pdf-ocr.svg"
+          width="960"
+          height="600"
+          alt="Ejemplo de Tinku PDF: Ejecutar OCR en Azul Cobalto y Asistente IA en Cian Glaciar"
+        />
+        <p>
+          El <strong>Azul Cobalto (<code>#2455E6</code>)</strong> indica una acción directa. El
+          <strong>Cian Glaciar (<code>#73DCFF</code>)</strong>, junto con el destello y la etiqueta, identifica la
+          asistencia de Inteligencia Artificial.
+        </p>
+      </div>
+      <div class="mt-4 pt-4 border-t border-border flex items-center gap-2 flex-wrap">
+        <a href="/desktop#pdf" class="t-btn">
+          Abrir Tinku PDF <Icon name="arrow-right" size={14} />
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div aria-labelledby="paleta">
+    <h2 id="paleta">Paleta de marca · Tinku Cobalt</h2>
+    <p>Selecciona un color para copiar su código HEX.</p>
+    <div class="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2 min-[1121px]:grid-cols-4">
+      {brandSwatches.map(({ name, token, hex, foreground, usage }) => (
+        <button
+          type="button"
+          class="t-sw brand-swatch"
+          data-copy-value={hex}
+          aria-label={`Copiar ${name}: ${hex}`}
+          aria-describedby={`${token}-uso`}
+        >
+          <span
+            class="flex min-h-32 w-full flex-col justify-end gap-2 border-b border-border p-4"
+            style={`background-color: ${hex}; color: ${foreground};`}
+          >
+            <strong class="text-base font-bold leading-tight">{name}</strong>
+            <span class="font-mono text-xs">{hex}</span>
+          </span>
+          <span id={`${token}-uso`} class="block p-4 text-xs leading-relaxed text-muted">{usage}</span>
+        </button>
+      ))}
+    </div>
+    <a href="/desktop#color" class="t-btn ghost mt-3">
+      Ver escalas y tokens <Icon name="arrow-right" size={14} />
+    </a>
+  </div>
+
+  <div aria-labelledby="patron-resumen">
+    <h2 id="patron-resumen">Patrón gráfico · Encuentro</h2>
+    <div class="t-cols">
+      <figure>
+        <Image
+          class="t-plate"
+          src={encuentro}
+          width={640}
+          widths={[320, 480, 640, 960]}
+          sizes="(min-width: 1480px) 580px, (min-width: 741px) 50vw, 100vw"
+          format="webp"
+          quality={88}
+          loading="lazy"
+          decoding="async"
+          alt="Curvas Sillar sobre Cobalto que se unen como los anteojos del oso"
+        />
+        <figcaption class="mt-2 text-xs text-muted">Versión estática</figcaption>
+      </figure>
+      <figure>
+        <EncuentroMotion variant="sample" />
+        <figcaption class="mt-2 text-xs text-muted">Versión animada</figcaption>
+      </figure>
+    </div>
+    <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+      <p class="!m-0">Las curvas se unen entre los dos ojos del oso. El motivo funciona en portadas, empaques y forros.</p>
+      <a href="#patron-encuentro" class="t-btn">
+        Ver variantes <Icon name="arrow-right" size={14} />
+      </a>
+    </div>
+  </div>
+
+  <h2>Identidad separada por plataforma</h2>
+  <p>
+    Cada entorno aplica <strong>Tinku Cobalt</strong> respetando su propia densidad, contenedor de marca y modelo de interacción:
+  </p>
+
+  <div class="t-cols-3 mt-4">
+    <div class="t-box flex flex-col justify-between" style="border-color: var(--primary);">
+      <div>
+        <div class="flex items-center justify-between mb-3">
+          <span class="inline-flex items-center gap-2 font-semibold">
+            <Icon name="device-desktop" size={18} /> Desktop · Rust
+          </span>
+          <span class="t-badge active">Activa</span>
+        </div>
+        <p>
+          Fondo oscuro <code>#000000</code> y superficies Obsidiana <code>#0B1019</code> / <code>#111824</code>, firma
+          por producto (<code>Tinku PDF</code>, <code>Tinku Encoder</code>, <code>Tinku Stream</code>), acciones en
+          Cobalto y herramientas de IA en Cian Glaciar.
+        </p>
+      </div>
+      <a href="#desktop" class="t-btn primary mt-4 full">
+        Identidad Desktop
+        <Icon name="arrow-right" size={15} />
+      </a>
+    </div>
+
+    <div class="t-box flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between mb-3">
+          <span class="inline-flex items-center gap-2 font-semibold">
+            <Icon name="world" size={18} /> Web
+          </span>
+          <span class="t-badge">Fase 2</span>
+        </div>
+        <p>
+          Portadas Cobalto con el patrón topográfico <strong>Encuentro</strong>, contraste editorial sobre Blanco Sillar
+          <code>#F4F1E9</code>, favicons y tarjetas OpenGraph.
+        </p>
+      </div>
+      <a href="#web" class="t-btn mt-4 full">
+        Identidad Web
+        <Icon name="arrow-right" size={15} />
+      </a>
+    </div>
+
+    <div class="t-box flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between mb-3">
+          <span class="inline-flex items-center gap-2 font-semibold">
+            <Icon name="device-mobile" size={18} /> Mobile
+          </span>
+          <span class="t-badge">Fase 3</span>
+        </div>
+        <p>
+          Íconos adaptativos iOS/Android con el oso Cobalto sobre Sillar o Blanco sobre Obsidiana, splash minimalista y
+          navegación táctil ≥ 44 px.
+        </p>
+      </div>
+      <a href="#mobile" class="t-btn mt-4 full">
+        Identidad Mobile
+        <Icon name="arrow-right" size={15} />
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .brand-swatch {
+    display: flex;
+    flex-direction: column;
+  }
+</style>

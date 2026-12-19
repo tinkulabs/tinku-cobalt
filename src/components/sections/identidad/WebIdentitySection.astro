@@ -1,28 +1,17 @@
 ---
-import DocsLayout from '../../layouts/DocsLayout.astro';
-import Icon from '../../components/Icon.astro';
-import LoopsArt from '../../components/LoopsArt.astro';
-import TinkuLogo from '../../components/TinkuLogo.astro';
-import { identityNavGroups } from '../../data/navigation';
+import Icon from '../../Icon.astro';
+import LoopsArt from '../../LoopsArt.astro';
+import TinkuLogo from '../../TinkuLogo.astro';
 ---
 
-<DocsLayout
-  title="Identidad Web · Tinku Cobalt"
-  description="Lineamientos de identidad visual Tinku Cobalt para portales web, documentación y aplicaciones web de Tinku Labs."
-  activeSection="identidad"
-  brandSub="Identidad · Web"
-  navGroups={identityNavGroups}
-  breadcrumbSection="Identidad"
-  breadcrumbSectionHref="/identidad"
-  breadcrumbCurrent="Web"
->
+<section id="web" data-spy-section="web" data-spy-label="Web" class="docs-spy-section">
   <div class="t-intro">
     <div>
       <div class="mb-2 flex items-center gap-2 flex-wrap">
         <span class="t-badge brand">Tinku Cobalt</span>
         <span class="t-badge">Librería Web en Fase 2</span>
       </div>
-      <h1>Identidad Web</h1>
+      <h2 class="t-section-title">Identidad Web</h2>
       <p>
         En la web, la firma <strong>Tinku Labs</strong> se combina con las curvas topográficas del patrón
         <strong>Encuentro</strong> en cabeceras editoriales, portadas de documentación y tarjetas OpenGraph.
@@ -93,17 +82,7 @@ import { identityNavGroups } from '../../data/navigation';
     </div>
     <div class="t-spec">
       <span>Contraste mínimo</span>
-      <code>WCAG AA · foco exterior de 2 px (#89ABFF / #2455E6)</code>
+      <code>WCAG AA · halo de foco sutil de 2,5 px (#89ABFF / #2455E6)</code>
     </div>
   </div>
-
-  <div class="flex items-center gap-3 mt-8 flex-wrap">
-    <a href="/identidad/desktop" class="t-btn ghost">
-      <Icon name="arrow-left" size={15} /> Identidad Desktop
-    </a>
-    <a href="/identidad/mobile" class="t-btn">
-      Siguiente: Identidad Mobile
-      <Icon name="arrow-right" size={15} />
-    </a>
-  </div>
-</DocsLayout>
+</section>

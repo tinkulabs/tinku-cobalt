@@ -1,27 +1,16 @@
 ---
-import DocsLayout from '../../layouts/DocsLayout.astro';
-import Icon from '../../components/Icon.astro';
-import CodeBlock from '../../components/CodeBlock.astro';
-import { desktopNavGroups } from '../../data/navigation';
+import Icon from '../../Icon.astro';
+import CodeBlock from '../../CodeBlock.astro';
 
 const quickRust = `mod tinku;
 let [r, g, b] = tinku::dark::PRIMARY;
 let fondo = iced::Color::from_rgb8(r, g, b);`;
 ---
 
-<DocsLayout
-  title="Encoder y Stream · Patrones de escritorio"
-  description="Patrones de escritorio para colas por lote en Tinku Encoder y controles en vivo de Tinku Stream."
-  activeSection="desktop"
-  brandSub="Desktop"
-  navGroups={desktopNavGroups}
-  breadcrumbSection="Tinku Desktop"
-  breadcrumbSectionHref="/desktop"
-  breadcrumbCurrent="Encoder y Stream"
->
+<section id="patrones" data-spy-section="patrones" data-spy-label="Encoder y Stream" class="docs-spy-section">
   <div class="t-intro">
     <div>
-      <h1>Patrones de escritorio</h1>
+      <h2 class="t-section-title">Encoder y Stream</h2>
       <p>
         La misma jerarquía visual para editar, convertir y transmitir. Los ejemplos interactivos usan datos de muestra
         para validar alineación, controles en lote y estabilidad de audio.
@@ -30,7 +19,7 @@ let fondo = iced::Color::from_rgb8(r, g, b);`;
   </div>
 
   <div class="t-cols">
-    <section class="t-box">
+    <div class="t-box">
       <h3>Tinku Encoder · Cola</h3>
       <div class="t-spec">
         <span class="inline-flex items-center gap-2">
@@ -50,9 +39,9 @@ let fondo = iced::Color::from_rgb8(r, g, b);`;
         </button>
       </div>
       <p>Alinea los formatos y bitrates a la derecha con cifras tabulares y agrupa las acciones por lote debajo de la lista.</p>
-    </section>
+    </div>
 
-    <section class="t-box">
+    <div class="t-box">
       <h3>Tinku Stream · Controles</h3>
       <div class="t-spec">
         <span>Micrófono</span>
@@ -76,7 +65,7 @@ let fondo = iced::Color::from_rgb8(r, g, b);`;
         </button>
       </div>
       <p>Conserva los controles de audio siempre visibles al cambiar de escena. La prueba es local y no emite contenido.</p>
-    </section>
+    </div>
   </div>
 
   <h2>Escalado DPI y tema en Rust e iced</h2>
@@ -95,32 +84,32 @@ let fondo = iced::Color::from_rgb8(r, g, b);`;
       acción principal.
     </p>
   </div>
+</section>
 
-  <script>
-    function initPatternsPage() {
-      const encBtn = document.getElementById('encoder-run-btn');
-      if (!encBtn) return;
+<script>
+  function initPatternsSection() {
+    const encBtn = document.getElementById('encoder-run-btn');
+    if (!encBtn) return;
 
-      encBtn.addEventListener('click', () => {
-        window.tinku?.toast('Conversión simulada · 2 archivos en cola');
-      });
+    encBtn.addEventListener('click', () => {
+      window.tinku?.toast('Conversión simulada · 2 archivos en cola');
+    });
 
-      const micInput = document.getElementById('stream-mic') as HTMLInputElement | null;
-      const micLabel = document.getElementById('stream-mic-label');
-      micInput?.addEventListener('change', () => {
-        if (micLabel) micLabel.textContent = micInput.checked ? 'Activo' : 'Silenciado';
-      });
+    const micInput = document.getElementById('stream-mic') as HTMLInputElement | null;
+    const micLabel = document.getElementById('stream-mic-label');
+    micInput?.addEventListener('change', () => {
+      if (micLabel) micLabel.textContent = micInput.checked ? 'Activo' : 'Silenciado';
+    });
 
-      const streamBtn = document.getElementById('stream-test-btn');
-      const streamLabel = document.getElementById('stream-test-label');
-      streamBtn?.addEventListener('click', () => {
-        const active = streamBtn.classList.toggle('on');
-        streamBtn.classList.toggle('primary', !active);
-        streamBtn.setAttribute('aria-pressed', String(active));
-        if (streamLabel) streamLabel.textContent = active ? 'Detener prueba' : 'Probar transmisión';
-      });
-    }
+    const streamBtn = document.getElementById('stream-test-btn');
+    const streamLabel = document.getElementById('stream-test-label');
+    streamBtn?.addEventListener('click', () => {
+      const active = streamBtn.classList.toggle('on');
+      streamBtn.classList.toggle('primary', !active);
+      streamBtn.setAttribute('aria-pressed', String(active));
+      if (streamLabel) streamLabel.textContent = active ? 'Detener prueba' : 'Probar transmisión';
+    });
+  }
 
-    document.addEventListener('astro:page-load', initPatternsPage);
-  </script>
-</DocsLayout>
+  document.addEventListener('astro:page-load', initPatternsSection);
+</script>

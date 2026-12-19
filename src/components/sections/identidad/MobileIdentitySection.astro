@@ -1,27 +1,16 @@
 ---
-import DocsLayout from '../../layouts/DocsLayout.astro';
-import Icon from '../../components/Icon.astro';
-import TinkuLogo from '../../components/TinkuLogo.astro';
-import { identityNavGroups } from '../../data/navigation';
+import Icon from '../../Icon.astro';
+import TinkuLogo from '../../TinkuLogo.astro';
 ---
 
-<DocsLayout
-  title="Identidad Mobile · Tinku Cobalt"
-  description="Lineamientos de identidad visual Tinku Cobalt para aplicaciones móviles iOS y Android de Tinku Labs."
-  activeSection="identidad"
-  brandSub="Identidad · Mobile"
-  navGroups={identityNavGroups}
-  breadcrumbSection="Identidad"
-  breadcrumbSectionHref="/identidad"
-  breadcrumbCurrent="Mobile"
->
+<section id="mobile" data-spy-section="mobile" data-spy-label="Mobile" class="docs-spy-section">
   <div class="t-intro">
     <div>
       <div class="mb-2 flex items-center gap-2 flex-wrap">
         <span class="t-badge brand">Tinku Cobalt</span>
         <span class="t-badge">Librería Mobile en Fase 3</span>
       </div>
-      <h1>Identidad Mobile</h1>
+      <h2 class="t-section-title">Identidad Mobile</h2>
       <p>
         En pantallas táctiles, la cabeza del oso de anteojos funciona sola sin texto: mantiene legibilidad inmediata en
         íconos de inicio, notificaciones y barras compactas.
@@ -81,7 +70,6 @@ import { identityNavGroups } from '../../data/navigation';
     <div class="t-box">
       <h3>Splash Screen y navegación móvil</h3>
       <div class="flex items-center justify-center gap-4 my-3 flex-wrap">
-        <!-- Phone Splash Mockup -->
         <div
           class="w-[152px] h-[234px] rounded-[24px] border-2 flex flex-col items-center justify-between p-4"
           style="background:#0B1019;border-color:#283344;color:#F5F7FA;"
@@ -94,7 +82,6 @@ import { identityNavGroups } from '../../data/navigation';
           <span class="font-brand font-semibold text-[10px] text-[#89ABFF]">Tinku Labs</span>
         </div>
 
-        <!-- Phone App UI Mockup -->
         <div class="w-[152px] h-[234px] rounded-[24px] border-2 border-border bg-surface flex flex-col justify-between overflow-hidden">
           <div class="flex items-center justify-between px-3 py-2.5 border-b border-border">
             <div class="flex items-center gap-1.5">
@@ -134,18 +121,11 @@ import { identityNavGroups } from '../../data/navigation';
     </div>
     <div class="t-spec">
       <span>Fondo oscuro móvil</span>
-      <code>Obsidiana #0B1019 + superficies #111824</code>
+      <code>Fondo #000000 · Obsidiana #0B1019 · Superficie #111824</code>
     </div>
     <div class="t-spec">
       <span>Funciones de cámara / OCR IA</span>
       <code>Cian Glaciar #73DCFF + icono de destello</code>
     </div>
   </div>
-
-  <div class="flex items-center gap-3 mt-8 flex-wrap">
-    <a href="/identidad/web" class="t-btn ghost">
-      <Icon name="arrow-left" size={15} /> Identidad Web
-    </a>
-    <a href="/identidad" class="t-btn">Volver a Identidad visual</a>
-  </div>
-</DocsLayout>
+</section>

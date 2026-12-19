@@ -20,11 +20,38 @@ export interface ThemeColors {
   info: string;
 }
 
+export interface ScaleStep {
+  index: number;
+  hex: string;
+  badge?: string;
+}
+
+export interface BaseColorToken {
+  name: string;
+  variable: string;
+  hex: string;
+  note: string;
+}
+
+export interface SemanticPairToken {
+  variable: string;
+  key: keyof ThemeColors;
+  label: string;
+  light: string;
+  dark: string;
+}
+
 export interface TokenDefinition {
   colors: {
     dark: ThemeColors;
     light: ThemeColors;
   };
+  scales: {
+    brand: ScaleStep[];
+    dark: ScaleStep[];
+  };
+  primaryColor: 'brand';
+  primaryShade: 6;
   brand: [string, string, string, string];
   font: string;
   wordmark: string;
@@ -37,10 +64,86 @@ export interface TokenDefinition {
   };
 }
 
+export const baseColors: BaseColorToken[] = [
+  { name: 'Obsidian', variable: '--obsidian', hex: '#0B1019', note: 'Base oscura' },
+  { name: 'Sillar', variable: '--sillar', hex: '#F4F1E9', note: 'Neutro cálido' },
+  { name: 'Glacier', variable: '--glacier', hex: '#73DCFF', note: 'Acento IA / Cyan' },
+  { name: 'Primary (Cobalt)', variable: '--primary', hex: '#2455E6', note: 'Color principal' },
+  { name: 'Hover', variable: '--hover', hex: '#3565ED', note: 'Estado hover' },
+  { name: 'Pressed', variable: '--pressed', hex: '#193EBC', note: 'Estado activo' },
+];
+
+export const brandScale: ScaleStep[] = [
+  { index: 0, hex: '#E4ECFF' },
+  { index: 1, hex: '#C7D7FF' },
+  { index: 2, hex: '#A8C1FF' },
+  { index: 3, hex: '#89ABFF' },
+  { index: 4, hex: '#5984FC' },
+  { index: 5, hex: '#3565ED', badge: 'hover' },
+  { index: 6, hex: '#2455E6', badge: 'primaryShade' },
+  { index: 7, hex: '#193EBC', badge: 'pressed' },
+  { index: 8, hex: '#162F88' },
+  { index: 9, hex: '#192D59' },
+];
+
+export const darkScale: ScaleStep[] = [
+  { index: 0, hex: '#F5F7FA' },
+  { index: 1, hex: '#DCE2EB' },
+  { index: 2, hex: '#9CAABF' },
+  { index: 3, hex: '#788BA3' },
+  { index: 4, hex: '#526176' },
+  { index: 5, hex: '#283344' },
+  { index: 6, hex: '#192231' },
+  { index: 7, hex: '#111824' },
+  { index: 8, hex: '#0B1019', badge: 'obsidian' },
+  { index: 9, hex: '#000000' },
+];
+
+export const semanticGroups: {
+  surfaces: SemanticPairToken[];
+  text: SemanticPairToken[];
+  status: SemanticPairToken[];
+} = {
+  surfaces: [
+    { variable: '--background', key: 'bg', label: 'Fondo principal', light: '#F7F8FA', dark: '#000000' },
+    { variable: '--surface', key: 'surface', label: 'Superficie / Tarjetas', light: '#FFFFFF', dark: '#111824' },
+    { variable: '--raised', key: 'raised', label: 'Superficie elevada', light: '#EEF1F6', dark: '#192231' },
+    { variable: '--line', key: 'border', label: 'Bordes y divisores', light: '#DCE2EB', dark: '#283344' },
+  ],
+  text: [
+    { variable: '--ink', key: 'ink', label: 'Texto principal', light: '#0B1019', dark: '#F5F7FA' },
+    { variable: '--muted', key: 'muted', label: 'Texto secundario', light: '#526176', dark: '#9CAABF' },
+    { variable: '--accent', key: 'accent', label: 'Texto de acento', light: '#193EBC', dark: '#89ABFF' },
+    { variable: '--selected', key: 'selected', label: 'Fondo seleccionado', light: '#E4ECFF', dark: '#192D59' },
+    { variable: '--focus', key: 'focus', label: 'Anillo de foco', light: '#2455E6', dark: '#89ABFF' },
+    { variable: '--track', key: 'track', label: 'Rieles y controles', light: '#65758A', dark: '#788BA3' },
+  ],
+  status: [
+    { variable: '--ai', key: 'ai', label: 'Acento IA', light: '#036A89', dark: '#73DCFF' },
+    { variable: '--ai-surface', key: 'aiSurface', label: 'Superficie IA', light: '#E4F7FF', dark: '#102936' },
+    { variable: '--success', key: 'success', label: 'Éxito (Success)', light: '#05744E', dark: '#34D399' },
+    { variable: '--warning', key: 'warning', label: 'Advertencia (Warning)', light: '#895300', dark: '#FBBF24' },
+    { variable: '--danger', key: 'danger', label: 'Peligro (Danger)', light: '#B5223B', dark: '#FF626F' },
+    { variable: '--info', key: 'info', label: 'Información (Info)', light: '#204CBF', dark: '#89ABFF' },
+  ],
+};
+
+export function getContrastColor(hex: string): '#0B1019' | '#F5F7FA' {
+  const cleanHex = hex.replace('#', '');
+  const r = parseInt(cleanHex.substring(0, 2), 16) / 255;
+  const g = parseInt(cleanHex.substring(2, 4), 16) / 255;
+  const b = parseInt(cleanHex.substring(4, 6), 16) / 255;
+
+  const toLinear = (c: number) => (c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4));
+  const luminance = 0.2126 * toLinear(r) + 0.7152 * toLinear(g) + 0.0722 * toLinear(b);
+
+  return luminance > 0.36 ? '#0B1019' : '#F5F7FA';
+}
+
 export const tokens: TokenDefinition = {
   colors: {
     dark: {
-      bg: '#0B1019',
+      bg: '#000000',
       surface: '#111824',
       raised: '#192231',
       border: '#283344',
@@ -82,6 +185,12 @@ export const tokens: TokenDefinition = {
       info: '#204CBF',
     },
   },
+  scales: {
+    brand: brandScale,
+    dark: darkScale,
+  },
+  primaryColor: 'brand',
+  primaryShade: 6,
   brand: ['#0B1019', '#F4F1E9', '#2455E6', '#73DCFF'],
   font: 'Inter',
   wordmark: 'Poppins Bold',
@@ -100,7 +209,7 @@ export const brandSwatches = [
     token: 'brand.obsidian',
     hex: '#0B1019',
     foreground: '#F4F1E9',
-    usage: 'Fondo oscuro principal, casaca técnica y wordmark sobre Sillar.',
+    usage: 'Base oscura de marca (dark.8), texto en modo claro, casaca técnica y wordmark sobre Sillar.',
   },
   {
     name: 'Blanco Sillar',
@@ -197,6 +306,16 @@ export function generateRustTokensModule(): string {
     return `pub mod ${name} {\n${entries}\n}`;
   };
 
+  const formatScale = (constName: string, steps: ScaleStep[]) => {
+    const entries = steps
+      .map(
+        (s) =>
+          `        ${hexToRgbTuple(s.hex)}, // ${s.index}: ${s.hex}${s.badge ? ` (${s.badge})` : ''}`
+      )
+      .join('\n');
+    return `    pub const ${constName}: [[u8; 3]; 10] = [\n${entries}\n    ];`;
+  };
+
   return `//! Tinku Labs · Tinku Cobalt Design System
 //! Tokens oficiales para aplicaciones nativas de escritorio e IA en Rust + iced.
 
@@ -205,6 +324,13 @@ pub mod brand {
     pub const BLANCO_SILLAR: [u8; 3] = [244, 241, 233]; // #F4F1E9
     pub const AZUL_COBALTO: [u8; 3]  = [36, 85, 230];   // #2455E6
     pub const CIAN_GLACIAR: [u8; 3]  = [115, 220, 255]; // #73DCFF
+    pub const HOVER: [u8; 3]         = [53, 101, 237];  // #3565ED
+    pub const PRESSED: [u8; 3]       = [25, 62, 188];   // #193EBC
+    pub const PRIMARY_SHADE: usize   = 6;
+
+${formatScale('BRAND_SCALE', brandScale)}
+
+${formatScale('DARK_SCALE', darkScale)}
 }
 
 ${formatTheme('dark', tokens.colors.dark)}

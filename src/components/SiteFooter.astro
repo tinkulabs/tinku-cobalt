@@ -1,0 +1,206 @@
+---
+import { IconBrandGithub, IconBrandInstagram, IconBrandLinkedin, IconBrandYoutube } from '@tabler/icons-react';
+import TinkuLogo from './TinkuLogo.astro';
+import { topPlatforms } from '../data/navigation';
+
+interface Props {
+  hasSidebar?: boolean;
+}
+
+const { hasSidebar = false } = Astro.props;
+const company = 'https://tinkulabs.com';
+const groups = [
+  {
+    title: 'Sistema de diseño',
+    links: [...topPlatforms, { label: 'Identidad física', href: '/identidad#fisica' }],
+  },
+  {
+    title: 'Empresa',
+    links: [
+      { label: 'Sobre nosotros', href: `${company}/about-us` },
+      { label: 'Desarrollo de software e IA', href: `${company}/software-development` },
+      { label: 'Blog', href: `${company}/blog` },
+      { label: 'Contacto', href: `${company}/contact` },
+      { label: 'Trabaja con nosotros', href: `${company}/jobs` },
+    ],
+  },
+  {
+    title: 'Legal',
+    links: [
+      { label: 'Términos', href: `${company}/legal/terms` },
+      { label: 'Privacidad', href: `${company}/legal/privacy` },
+    ],
+  },
+];
+
+const socialLinks = [
+  { icon: IconBrandLinkedin, label: 'LinkedIn', href: 'https://www.linkedin.com/company/tinkulabs' },
+  { icon: IconBrandGithub, label: 'GitHub', href: 'https://github.com/tinkulabs' },
+  { icon: IconBrandInstagram, label: 'Instagram', href: 'https://instagram.com/tinkulabs' },
+  { icon: IconBrandYoutube, label: 'YouTube', href: 'https://youtube.com/tinkulabs' },
+];
+---
+
+<footer class:list={['site-footer', { 'site-footer-docs': hasSidebar }]}>
+  <div class:list={['footer-inner', hasSidebar ? 'docs-container' : 'landing-main']}>
+    <div data-scroll-reveal class="footer-top">
+      <div>
+        <a href={company} class="footer-brand">
+          <TinkuLogo variant="monochrome" class="size-9 shrink-0 object-contain" />
+          <span>Tinku Labs</span>
+        </a>
+        <p class="mt-5 max-w-[37ch] text-sm leading-relaxed">
+          Construimos software a medida, agentes de IA y soluciones de conectividad y seguridad para empresas.
+        </p>
+      </div>
+
+      <nav aria-label="Enlaces del pie de página" class="grid grid-cols-2 gap-6 sm:grid-cols-3 sm:gap-8">
+        {groups.map(({ title, links }) => (
+          <div>
+            <h2 class="!m-0 text-sm font-semibold text-ink sm:text-base">{title}</h2>
+            <ul class="mt-4 grid list-none gap-3 p-0">
+              {links.map(({ label, href }) => (
+                <li><a href={href} class="text-sm">{label}</a></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </nav>
+    </div>
+
+    <div class="footer-signature" aria-hidden="true">Tinku Labs</div>
+    <p class="footer-tagline">Software e inteligencia artificial <span>para tu empresa.</span></p>
+
+    <div class="footer-bottom flex flex-col gap-4 md:flex-row md:flex-wrap md:items-center md:justify-between">
+      <p class="!m-0 text-sm">© {new Date().getFullYear()} Tinku Labs E.I.R.L. Todos los derechos reservados.</p>
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <a href="tel:+51921225616" class="text-sm whitespace-nowrap">+51 921 225 616</a>
+        <div class="flex items-center">
+          {socialLinks.map(({ icon: SocialIcon, label, href }) => (
+            <a href={href} class="inline-grid size-10 place-items-center" aria-label={label} target="_blank" rel="noopener noreferrer">
+              <SocialIcon size={18} stroke={1.75} aria-hidden="true" />
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    {hasSidebar && (
+      <details class="mt-4 text-xs">
+        <summary class="cursor-pointer">Licencias: Inter (SIL OFL 1.1), Tabler Icons (MIT), Astro y Tailwind (MIT)</summary>
+        <p class="mt-2 text-xs">
+          Inter se distribuye bajo SIL Open Font License 1.1. Tabler Icons Outline (trazo 1,75) se distribuye bajo licencia MIT — conserva el aviso MIT al redistribuir SVG en ejecutables de Rust e iced.
+        </p>
+      </details>
+    )}
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: clamp(56px, 7vw, 96px);
+    padding-block: clamp(36px, 5vw, 68px) clamp(24px, 4vw, 52px);
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--muted);
+  }
+
+  .site-footer-docs {
+    margin-inline-start: var(--side);
+    padding-inline: clamp(20px, 4vw, 64px);
+  }
+
+  .site-footer a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 180ms ease;
+  }
+
+  .site-footer a:hover {
+    color: var(--accent);
+  }
+
+  .footer-inner {
+    container-type: inline-size;
+  }
+
+  .footer-top {
+    display: grid;
+    gap: clamp(28px, 5vw, 64px);
+  }
+
+  .site-footer .footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ink);
+    font-family: var(--font-brand);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+  }
+
+  .footer-signature {
+    margin-top: clamp(32px, 5.5cqw, 76px);
+    background: linear-gradient(174deg, var(--brand-2) 14%, var(--accent) 41%, var(--primary) 58%, var(--brand-1) 85%);
+    background-size: 100% 155%;
+    background-position: center 58%;
+    background-clip: text;
+    color: transparent;
+    font: 700 19.65cqw/1 var(--font-brand);
+    letter-spacing: -0.06em;
+    text-align: center;
+    white-space: nowrap;
+    mask-image: repeating-linear-gradient(0deg, transparent 0 1px, black 1px 4px);
+  }
+
+  .footer-tagline {
+    max-width: none;
+    margin: clamp(12px, 2cqw, 28px) 0 0;
+    color: var(--ink);
+    font-size: clamp(17px, 2.65cqw, 36px);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.045em;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .footer-tagline span {
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  .footer-bottom {
+    margin-top: clamp(24px, 3.2cqw, 44px);
+    padding-top: clamp(16px, 2cqw, 24px);
+    border-top: 1px solid var(--line);
+  }
+
+  @container (width >= 54rem) {
+    .footer-top {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    }
+  }
+
+  @media (width <= 960px) {
+    .site-footer-docs {
+      padding-inline: 18px;
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .footer-signature {
+        animation: footer-signature-pan linear both;
+        animation-timeline: view();
+        animation-range: entry;
+      }
+    }
+  }
+
+  @keyframes footer-signature-pan {
+    from { background-position: center 20%; }
+    to { background-position: center 58%; }
+  }
+</style>

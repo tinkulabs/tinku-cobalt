@@ -1,12 +1,13 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Icon from '../../components/Icon.astro';
-import LoopsArt from '../../components/LoopsArt.astro';
+import BearTopography from '../../components/BearTopography.astro';
+import { semanticTokenCount } from '../../data/tokens';
 ---
 
 <BaseLayout
-  title="Tinku Mobile · Tinku Cobalt · Próximamente"
-  description="Hoja de ruta de Tinku Mobile para iOS y Android dentro del sistema de diseño Tinku Cobalt de Tinku Labs."
+  title="Tinku Mobile · Tinku Cobalt · Especificación táctil y Hoja de ruta"
+  description="Reglas táctiles de una mano, paleta OLED Pure Black y hoja de ruta de Tinku Mobile para iOS y Android."
   activeSection="mobile"
   brandSub="Mobile · Roadmap"
   breadcrumbs={[{ name: 'Tinku Mobile', href: '/mobile' }]}
@@ -19,23 +20,27 @@ import LoopsArt from '../../components/LoopsArt.astro';
     </div>
 
     <section class="t-hero">
-      <LoopsArt />
+      <BearTopography variant="hero-compact" animated={true} />
       <div class="mb-3 flex items-center gap-2 flex-wrap">
         <span class="t-badge" style="background:rgba(255,255,255,0.14);border-color:rgba(255,255,255,0.3);color:#ffffff;">
-          Próximamente · Fase 3
+          Reglas base listas · Librería UI en Fase 3
         </span>
         <span class="t-badge" style="background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.2);color:#F4F1E9;">
-          iOS · Android · Diseño táctil
+          iOS · Android · Diseño táctil OLED
         </span>
       </div>
       <h1>Tinku Mobile</h1>
       <p>
-        La librería móvil llegará después de consolidar <strong>Tinku Desktop</strong> y <strong>Tinku Web</strong>.
-        Hereda los tokens <strong>Tinku Cobalt</strong> adaptados a ergonomía de una mano, áreas táctiles ≥ 44 px y
-        navegación inferior.
+        Comparte los {semanticTokenCount} tokens cromáticos de <strong>Tinku Cobalt · Pure Black</strong> (óptimo para
+        pantallas OLED en <code>#000000</code>), reemplazando las barras e inspectores de escritorio por objetivos
+        táctiles <code>≥ 44 pt / 48 dp</code>, navegación inferior y <em>bottom sheets</em>.
       </p>
       <div class="flex items-center gap-3 flex-wrap">
-        <a href="/identidad#mobile" class="t-btn sillar lg">
+        <a href="/mobile/llms.txt" target="_blank" rel="noopener" class="t-btn sillar lg">
+          <Icon name="terminal-2" size={16} />
+          /mobile/llms.txt para IA
+        </a>
+        <a href="/identidad#mobile" class="t-btn plain lg">
           <Icon name="paw" size={16} />
           Ver Identidad Mobile
         </a>
@@ -48,56 +53,44 @@ import LoopsArt from '../../components/LoopsArt.astro';
 
     <div class="t-cols my-8">
       <section class="t-box">
-        <h3>Lo que ya está definido hoy</h3>
-        <div class="t-spec">
-          <span>Identidad Mobile · Tinku Cobalt</span>
-          <a href="/identidad#mobile">Ver guía →</a>
-        </div>
-        <div class="t-spec">
-          <span>Íconos iOS y Android Adaptive</span>
-          <code>Sillar + Cobalto · Obsidiana Safe 66 %</code>
-        </div>
-        <div class="t-spec">
-          <span>Paleta Tinku Cobalt</span>
-          <code>#0B1019 · #F4F1E9 · #2455E6 · #73DCFF</code>
-        </div>
+        <h3>Ergonomía táctil (diferencia frente a Desktop y Web)</h3>
         <div class="t-spec">
           <span>Objetivo táctil mínimo</span>
-          <code>44 × 44 pt / 48 × 48 dp</code>
+          <code>44 × 44 pt (iOS) / 48 × 48 dp (Android)</code>
+        </div>
+        <div class="t-spec">
+          <span>Navegación principal</span>
+          <code>Bottom tab bar (3–5 destinos al alcance del pulgar)</code>
+        </div>
+        <div class="t-spec">
+          <span>Propiedades y herramientas</span>
+          <code>Bottom sheets arrastrables (nunca inspectores laterales)</code>
+        </div>
+        <div class="t-spec">
+          <span>Modo oscuro OLED</span>
+          <code>Fondo #000000 · Tarjeta #101010 · Elevada #191919</code>
         </div>
       </section>
 
       <section class="t-box">
-        <h3>Lo que llegará en Fase 3</h3>
+        <h3>Estado de entregables Mobile</h3>
         <div class="t-spec">
-          <span>Navegación por tabs inferiores</span>
-          <span class="t-badge">Planeado</span>
+          <span>Fuente cromática compartida</span>
+          <a href="/desktop/design-tokens.json" target="_blank" rel="noopener">design-tokens.json →</a>
         </div>
         <div class="t-spec">
-          <span>Bottom sheets y gestos de arrastre</span>
-          <span class="t-badge">Planeado</span>
+          <span>Especificación para agentes IA</span>
+          <a href="/mobile/llms.txt" target="_blank" rel="noopener">Activo (/mobile/llms.txt) →</a>
         </div>
         <div class="t-spec">
-          <span>Escáner OCR asistido por IA móvil</span>
-          <span class="t-badge">Planeado</span>
+          <span>Íconos adaptativos (Safe Zone 66 %)</span>
+          <a href="/identidad#mobile">Definidos en Identidad →</a>
         </div>
         <div class="t-spec">
-          <span>Patrones offline-first en móvil</span>
-          <span class="t-badge">Planeado</span>
+          <span>Componentes táctiles y escáner OCR IA</span>
+          <span class="t-badge">Fase 3</span>
         </div>
       </section>
     </div>
-
-    <footer class="site-footer">
-      <div class="flex items-center justify-between flex-wrap gap-3">
-        <small>Tinku Labs · Plataforma Mobile (Tinku Cobalt)</small>
-        <div class="flex items-center gap-4 text-xs">
-          <a href="/">Inicio</a>
-          <a href="/identidad#mobile">Identidad Mobile</a>
-          <a href="/desktop">Desktop</a>
-          <a href="/web">Web</a>
-        </div>
-      </div>
-    </footer>
   </main>
 </BaseLayout>

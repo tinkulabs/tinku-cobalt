@@ -69,7 +69,7 @@ export const desktopNavGroups: NavGroup[] = [
         href: '/desktop#color',
         sectionId: 'color',
         icon: 'palette',
-        tags: 'paleta hex tema obsidiana blanco sillar azul cobalto cian glaciar ia escala brand dark 0-9 tokens semanticos light',
+        tags: 'paleta hex tema pure black negro puro obsidiana blanco sillar azul cobalto cian glaciar ia escala brand dark neutral 0-9 tokens semanticos light wcag',
       },
       {
         label: 'Tipografía y medidas',
@@ -128,7 +128,7 @@ export const desktopNavGroups: NavGroup[] = [
         href: '/desktop#rust',
         sectionId: 'rust',
         icon: 'brand-rust',
-        tags: 'rust iced 0.14 cargo svg include_bytes tinku.rs escritorio nativo',
+        tags: 'rust iced 0.14 cargo svg include_bytes tinku.rs escritorio nativo ai implementation rules design-tokens.json ai-guidelines.md llms.txt',
       },
     ],
   },
@@ -221,6 +221,20 @@ export const searchItems: SearchItem[] = [
         tags: item.tags ?? '',
       }))
   ),
+  {
+    title: 'Agent Skills · tinkulabs-rust-skills',
+    section: 'Desktop · Desarrollo',
+    href: '/desktop#rust-skills',
+    icon: 'terminal-2',
+    tags: 'agent skills tinkulabs-rust-skills rust-project-structuring tinku-iced-ui codex claude opencode workspace crates barra 46px',
+  },
+  {
+    title: 'AI Implementation Rules · Rust e iced',
+    section: 'Desktop · Desarrollo',
+    href: '/desktop#ai-rules',
+    icon: 'shield-check',
+    tags: 'ai implementation rules reglas ia codex claude gemini cursor design-tokens.json ai-guidelines.md llms.txt colores prohibidos pure black',
+  },
   {
     title: 'Tinku Web · Hoja de ruta',
     section: 'Plataformas',

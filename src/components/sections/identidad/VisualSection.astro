@@ -1,8 +1,7 @@
 ---
-import { Image } from 'astro:assets';
+import BearTopography from '../../BearTopography.astro';
 import EncuentroMotion from '../../EncuentroMotion.astro';
 import Icon from '../../Icon.astro';
-import encuentro from '../../../assets/branding/09-encuentro.png';
 import { brandSwatches } from '../../../data/tokens';
 ---
 
@@ -92,33 +91,48 @@ import { brandSwatches } from '../../../data/tokens';
   </div>
 
   <div aria-labelledby="patron-resumen">
-    <h2 id="patron-resumen">Patrón gráfico · Encuentro</h2>
+    <h2 id="patron-resumen">Patrones gráficos · Relieve del Oso y Encuentro</h2>
+    <p class="!mt-0 mb-4">
+      Las 10 cotas topográficas transforman la silueta del oso de anteojos hasta formar la <strong>T</strong> central; en
+      formatos compactos y bandas horizontales las acompaña el motivo reducido de los anteojos.
+    </p>
     <div class="t-cols">
-      <figure>
-        <Image
-          class="t-plate"
-          src={encuentro}
-          width={640}
-          widths={[320, 480, 640, 960]}
-          sizes="(min-width: 1480px) 580px, (min-width: 741px) 50vw, 100vw"
-          format="webp"
-          quality={88}
-          loading="lazy"
-          decoding="async"
-          alt="Curvas Sillar sobre Cobalto que se unen como los anteojos del oso"
-        />
-        <figcaption class="mt-2 text-xs text-muted">Versión estática</figcaption>
+      <figure class="m-0">
+        <BearTopography variant="sample" scheme="cobalto" animated={false} />
+        <figcaption class="mt-2 text-xs text-muted">Relieve del oso · Versión estática</figcaption>
       </figure>
-      <figure>
-        <EncuentroMotion variant="sample" />
-        <figcaption class="mt-2 text-xs text-muted">Versión animada</figcaption>
+      <figure class="m-0">
+        <BearTopography variant="sample" scheme="cobalto" animated={true} />
+        <figcaption class="mt-2 text-xs text-muted">Relieve del oso · Versión animada (10 cotas)</figcaption>
       </figure>
     </div>
-    <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
-      <p class="!m-0">Las curvas se unen entre los dos ojos del oso. El motivo funciona en portadas, empaques y forros.</p>
-      <a href="#patron-encuentro" class="t-btn">
-        Ver variantes <Icon name="arrow-right" size={14} />
-      </a>
+
+    <div class="mt-5 p-4 rounded-2xl border border-line bg-surface">
+      <div class="flex items-center justify-between gap-2 flex-wrap mb-3">
+        <div>
+          <strong class="text-xs uppercase tracking-wider text-ink">Motivo complementario en escala reducida · Anteojos del oso</strong>
+          <p class="!m-0 text-xs text-muted">
+            Úsalo en espacios horizontales estrechos, tarjetas pequeñas, OpenGraph, etiquetas tejidas y pies de página PDF.
+          </p>
+        </div>
+        <a href="#patron-encuentro" class="t-btn text-xs">
+          Probar variantes de color <Icon name="arrow-right" size={14} />
+        </a>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-[760px]">
+        <figure class="m-0">
+          <EncuentroMotion variant="mini" scheme="cobalto" animated={true} />
+          <figcaption class="mt-1.5 text-[11px] text-muted">Cobalto + Sillar (animado)</figcaption>
+        </figure>
+        <figure class="m-0">
+          <EncuentroMotion variant="mini" scheme="obsidiana" animated={false} />
+          <figcaption class="mt-1.5 text-[11px] text-muted">Obsidiana + Glaciar IA</figcaption>
+        </figure>
+        <figure class="m-0">
+          <EncuentroMotion variant="mini" scheme="sillar" animated={false} />
+          <figcaption class="mt-1.5 text-[11px] text-muted">Sillar + Cobalto</figcaption>
+        </figure>
+      </div>
     </div>
   </div>
 
@@ -137,9 +151,10 @@ import { brandSwatches } from '../../../data/tokens';
           <span class="t-badge active">Activa</span>
         </div>
         <p>
-          Fondo oscuro <code>#000000</code> y superficies Obsidiana <code>#0B1019</code> / <code>#111824</code>, firma
-          por producto (<code>Tinku PDF</code>, <code>Tinku Encoder</code>, <code>Tinku Stream</code>), acciones en
-          Cobalto y herramientas de IA en Cian Glaciar.
+          Fondo negro puro <code>#000000</code> y superficies grises neutras <code>#0C0C0C</code> /
+          <code>#101010</code> / <code>#191919</code> (<strong>Tinku Pure Black</strong>), firma por producto
+          (<code>Tinku PDF</code>, <code>Tinku Encoder</code>, <code>Tinku Stream</code>), acciones en Cobalto e IA en
+          Cian Glaciar.
         </p>
       </div>
       <a href="#desktop" class="t-btn primary mt-4 full">

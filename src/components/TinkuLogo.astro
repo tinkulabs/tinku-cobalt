@@ -1,43 +1,51 @@
 ---
 import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import blackLogo from '../assets/logo_tinku_bear_black.png';
 import cobaltLogo from '../assets/logo_tinku_bear.png';
 import whiteLogo from '../assets/logo_tinku_bear_white.png';
 
 interface Props {
-  variant?: 'auto' | 'cobalt' | 'white' | 'sillar' | 'obsidian' | 'ai';
+  variant?: 'auto' | 'monochrome' | 'cobalt' | 'white' | 'sillar' | 'obsidian' | 'ai';
   class?: string;
   alt?: string;
 }
 
 const { variant = 'auto', class: className = 'w-8 h-8 object-contain', alt = '' } = Astro.props;
-const options = { width: 144, format: 'webp', quality: 90 } as const;
-const white = await getImage({ src: whiteLogo, ...options });
-const cobalt = await getImage({ src: cobaltLogo, ...options });
+
+function loadLogo(source: ImageMetadata) {
+  // Vite revalidates the original file when the logo is replaced during development.
+  if (import.meta.env.DEV) {
+    return {
+      src: source.src,
+      attributes: { width: source.width, height: source.height, loading: 'lazy', decoding: 'async' } as const,
+    };
+  }
+
+  return getImage({ src: source, width: 144, format: 'png' });
+}
+
+const followsTheme = variant === 'auto' || variant === 'monochrome';
+const lightLogo = variant === 'monochrome' ? blackLogo : cobaltLogo;
+const logo = await loadLogo(followsTheme || variant === 'cobalt' ? lightLogo : whiteLogo);
+const darkLogo = followsTheme ? await loadLogo(whiteLogo) : undefined;
 ---
 
-{variant === 'cobalt' && (
-  <img src={cobalt.src} {...cobalt.attributes} alt={alt} class={className} />
-)}
-
-{variant === 'white' && (
-  <img src={white.src} {...white.attributes} alt={alt} class={className} />
-)}
-
-{variant === 'auto' && (
-  <>
-    <img src={white.src} {...white.attributes} alt={alt} class={`logo-dark-only ${className}`} />
-    <img src={cobalt.src} {...cobalt.attributes} alt={alt} class={`logo-light-only ${className}`} />
-  </>
-)}
-
-{(variant === 'sillar' || variant === 'obsidian' || variant === 'ai') && (
+{variant === 'sillar' || variant === 'obsidian' || variant === 'ai' ? (
   <span
     role={alt ? 'img' : undefined}
     aria-label={alt || undefined}
     aria-hidden={alt ? undefined : 'true'}
     class={`tinku-bear-mask ${className}`}
-    style={`--tinku-bear-mask: url("${white.src}"); background-color:${
+    style={`--tinku-bear-mask: url("${logo.src}"); background-color:${
       variant === 'sillar' ? '#F4F1E9' : variant === 'obsidian' ? '#0B1019' : '#73DCFF'
     };`}
   />
+) : (
+  <>
+    {darkLogo && (
+      <img src={darkLogo.src} {...darkLogo.attributes} alt={alt} class:list={['logo-dark-only', className]} />
+    )}
+    <img src={logo.src} {...logo.attributes} alt={alt} class:list={[className, { 'logo-light-only': followsTheme }]} />
+  </>
 )}

@@ -1,6 +1,7 @@
 ---
 import Icon from '../../Icon.astro';
 import DensitySwitch from '../../DensitySwitch.astro';
+import TinkuLogo from '../../TinkuLogo.astro';
 ---
 
 <section id="componentes" data-spy-section="componentes" data-spy-label="Componentes" class="docs-spy-section">
@@ -8,8 +9,9 @@ import DensitySwitch from '../../DensitySwitch.astro';
     <div>
       <h2 class="t-section-title">Componentes</h2>
       <p>
-        Prueba los controles con el cursor o con teclado (<code>Tab</code> y <code>Enter</code>). Cambia la densidad para
-        verificar cómo se compactan barras y formularios.
+        Prueba los controles con el cursor o con teclado (<code>Tab</code> y <code>Enter</code>) en ambos temas. Todos
+        los estados (<code>normal</code>, <code>hover</code>, <code>pressed</code>, <code>selected</code>,
+        <code>disabled</code> y <code>focus</code>) consumen exclusivamente tokens semánticos.
       </p>
     </div>
     <DensitySwitch />
@@ -35,7 +37,11 @@ import DensitySwitch from '../../DensitySwitch.astro';
           <Icon name="trash" size={15} /> Quitar
         </button>
       </div>
-      <p>Una acción principal en Azul Cobalto por grupo de trabajo. El Cian Glaciar con destello identifica asistencia IA.</p>
+      <p>
+        Una sola acción principal en Azul Cobalto (<code>--primary</code>) por grupo de trabajo. El Cian Glaciar
+        (<code>--ai</code> sobre <code>--ai-surface</code> con borde <code>--ai-border</code>) identifica funciones de
+        IA.
+      </p>
       <hr />
       <h3>Alturas estándar</h3>
       <div class="flex items-center gap-3 flex-wrap mt-3">
@@ -53,18 +59,52 @@ import DensitySwitch from '../../DensitySwitch.astro';
     </div>
 
     <div class="t-box">
-      <h3>Estados del botón principal</h3>
-      <div class="flex items-center gap-3 flex-wrap my-4">
-        <button type="button" class="t-btn primary" data-demo-toast="Normal">Normal</button>
-        <button type="button" class="t-btn primary demohover" data-demo-toast="Cursor">Cursor</button>
-        <button type="button" class="t-btn primary demodown" data-demo-toast="Presionado">Presionado</button>
-        <button type="button" class="t-btn primary focused" data-demo-toast="Foco">Foco</button>
-        <button type="button" class="t-btn primary" disabled>Desactivado</button>
+      <h3>Estados de interacción</h3>
+      <div class="flex items-center gap-2.5 flex-wrap my-3">
+        <button type="button" class="t-btn primary" data-demo-toast="Primario · Normal">Normal</button>
+        <button type="button" class="t-btn primary demohover" data-demo-toast="Primario · Hover">Hover</button>
+        <button type="button" class="t-btn primary demodown" data-demo-toast="Primario · Pressed">Pressed</button>
+        <button type="button" class="t-btn primary focused" data-demo-toast="Primario · Focus">Focus</button>
+        <button type="button" class="t-btn primary" disabled>Disabled</button>
       </div>
-      <p>Halo de foco sutil de 2,5 px integrado al borde. El estado desactivado conserva siempre su etiqueta legible.</p>
+      <div class="flex items-center gap-2.5 flex-wrap my-3">
+        <button type="button" class="t-btn" data-demo-toast="Superficie · Normal">Superficie</button>
+        <button type="button" class="t-btn demohover" data-demo-toast="Superficie · Hover">Hover</button>
+        <button type="button" class="t-btn demodown" data-demo-toast="Superficie · Pressed">Pressed</button>
+        <button type="button" class="t-btn on" data-demo-toast="Superficie · Selected">Selected</button>
+        <button type="button" class="t-btn" disabled>Disabled</button>
+      </div>
+      <p>
+        Anillo de foco nítido en <code>--focus</code> sin resplandores azulados. Los controles desactivados emplean
+        <code>--disabled</code> sobre <code>--raised</code>.
+      </p>
+    </div>
+
+    <div class="t-box">
+      <h3>Navegación principal vs. Selección</h3>
+      <p class="!mt-0 mb-3">
+        La pestaña activa de navegación usa blanco en Dark (<code>#F5F7FA</code> / texto <code>#0B1019</code>) y
+        cobalto suave en Light (<code>#E4ECFF</code> / texto <code>#193EBC</code>), con transición deslizante fluida.
+      </p>
+      <div
+        class="inline-flex items-center gap-1 p-1 rounded-xl border border-line flex-wrap"
+        style="background: var(--toolbar);"
+        role="tablist"
+        aria-label="Navegación principal de ejemplo"
+      >
+        <button type="button" role="tab" aria-selected="true" class="t-btn nav-tab active" data-demo-nav>
+          <Icon name="file-text" size={15} /> Documentos
+        </button>
+        <button type="button" role="tab" aria-selected="false" class="t-btn nav-tab" data-demo-nav>
+          <Icon name="stack-2" size={15} /> Cola
+        </button>
+        <button type="button" role="tab" aria-selected="false" class="t-btn nav-tab" data-demo-nav>
+          <Icon name="adjustments-horizontal" size={15} /> Ajustes
+        </button>
+      </div>
       <hr />
-      <h3>Herramientas conmutables</h3>
-      <div class="flex items-center gap-3 flex-wrap mt-3">
+      <h3>Herramientas conmutables (<code>--selected</code>)</h3>
+      <div class="flex items-center gap-2.5 flex-wrap mt-3">
         <button type="button" class="t-btn on" aria-pressed="true" data-toggle-tool>
           <Icon name="photo" size={15} /> Imagen
         </button>
@@ -75,7 +115,7 @@ import DensitySwitch from '../../DensitySwitch.astro';
     </div>
 
     <div class="t-box">
-      <h3>Formulario</h3>
+      <h3>Formulario, progreso y avisos</h3>
       <label class="t-label">
         <span>Nombre del archivo</span>
         <input id="demo-filename" type="text" class="t-input w-full" value="Identidad" />
@@ -95,16 +135,12 @@ import DensitySwitch from '../../DensitySwitch.astro';
           <input type="checkbox" checked />
           <span>Incluir anotaciones</span>
         </label>
+        <label class="t-check pb-1.5">
+          <input type="checkbox" class="t-switch" role="switch" checked />
+          <span>Abrir al terminar</span>
+        </label>
       </div>
 
-      <label class="t-check">
-        <input type="checkbox" class="t-switch" role="switch" />
-        <span>Abrir al terminar</span>
-      </label>
-    </div>
-
-    <div class="t-box">
-      <h3>Progreso y mensajes</h3>
       <label class="t-label">
         <span class="flex justify-between">
           <span>Calidad</span>
@@ -113,16 +149,135 @@ import DensitySwitch from '../../DensitySwitch.astro';
         <input id="demo-quality" type="range" class="t-range" value="75" min="10" max="100" />
       </label>
 
-      <div class="t-notice my-4">
+      <div class="t-notice my-3">
         <Icon name="check" size={16} />
-        <span>Cambios guardados en este dispositivo.</span>
+        <span>Cambios guardados localmente en este dispositivo.</span>
       </div>
 
-      <p class="t-error mb-4">No se pudo abrir el archivo. Elige otro PDF.</p>
+      <div class="flex items-center justify-between gap-3 flex-wrap">
+        <p class="t-error !m-0">No se pudo abrir el archivo.</p>
+        <button type="button" class="t-btn" data-demo-toast="Cambios guardados · Ejemplo">
+          Mostrar aviso
+        </button>
+      </div>
+    </div>
+  </div>
 
-      <button type="button" class="t-btn" data-demo-toast="Cambios guardados · Ejemplo">
-        Mostrar aviso
-      </button>
+  <h2>Marco nativo de ventana (46 px) y estados locales</h2>
+  <p>
+    Patrones obligatorios de las aplicaciones nativas de Tinku Labs en Rust + <code>iced 0.14</code> (alineados con
+    <code>tinkulabs-rust-skills</code>): barra integrada de borde a borde y experiencia <em>offline-first</em> sin
+    cuenta obligatoria.
+  </p>
+
+  <!-- 46px Native Integrated Titlebar Preview -->
+  <div class="t-window my-4">
+    <div
+      class="flex items-center justify-between h-[46px] pl-3.5 pr-0 border-b border-line select-none overflow-x-auto"
+      style="background: var(--toolbar);"
+    >
+      <div class="flex items-center gap-2.5 pr-3 shrink-0">
+        <TinkuLogo variant="auto" class="w-6 h-6 object-contain" />
+        <strong class="font-brand font-bold text-sm tracking-tight">Tinku Demo</strong>
+        <span class="text-[11px] text-muted hidden sm:inline">· Zona de arrastre (46 px)</span>
+      </div>
+
+      <div class="flex items-center gap-1 ml-auto pr-2 shrink-0">
+        <button
+          type="button"
+          class="t-btn ghost !w-[34px] !h-[34px] !p-0"
+          title="Cambiar tema (34×34 px)"
+          data-demo-toast="Barra nativa · Alternar tema sin reiniciar estado"
+        >
+          <Icon name="sun" size={17} />
+        </button>
+        <button
+          type="button"
+          class="t-btn ghost focused !w-[34px] !h-[34px] !p-0"
+          title="Configuración · Foco explícito Tab (2 px)"
+          data-demo-toast="Foco explícito por teclado (Tab / Shift+Tab)"
+        >
+          <Icon name="settings" size={17} />
+        </button>
+        <button
+          type="button"
+          class="t-btn ghost !w-[34px] !h-[34px] !p-0"
+          title="Cuenta · Invitado (Plan Free)"
+          data-demo-toast="Sesión local: Invitado · Plan Free"
+        >
+          <Icon name="user" size={17} />
+        </button>
+      </div>
+
+      <div class="flex items-center h-full border-l border-line shrink-0" aria-label="Controles de ventana Windows">
+        <button
+          type="button"
+          class="t-btn ghost !rounded-none !w-[44px] !h-[46px] !p-0"
+          aria-label="Minimizar"
+          data-demo-toast="Windows · Minimizar (44×46 px)"
+        >
+          <Icon name="minus" size={14} />
+        </button>
+        <button
+          type="button"
+          class="t-btn ghost !rounded-none !w-[44px] !h-[46px] !p-0"
+          aria-label="Maximizar"
+          data-demo-toast="Windows · Maximizar / Restaurar (44×46 px)"
+        >
+          <span class="w-3 h-3 border-[1.6px] border-current rounded-[1px]" aria-hidden="true" />
+        </button>
+        <button
+          type="button"
+          class="t-btn ghost !rounded-none !w-[44px] !h-[46px] !p-0 hover:!bg-[var(--danger)] hover:!text-white"
+          aria-label="Cerrar"
+          data-demo-toast="Windows · Cerrar (44×46 px)"
+        >
+          <Icon name="x" size={15} />
+        </button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-line">
+      <!-- Empty State (Offline-first) -->
+      <div class="p-6 flex flex-col items-center justify-center text-center gap-2.5" style="background: var(--canvas);">
+        <div
+          class="w-full max-w-[320px] rounded-xl border border-dashed p-5 flex flex-col items-center gap-2"
+          style="border-color: var(--track); background: var(--surface);"
+        >
+          <span class="text-icon"><Icon name="folder-open" size={24} /></span>
+          <strong class="text-sm text-ink">Ningún documento abierto</strong>
+          <small class="text-xs text-muted">Procesamiento 100 % local · Funciona sin conexión</small>
+          <button type="button" class="t-btn primary mt-1.5" data-demo-toast="Selector nativo de archivos">
+            Elegir archivo
+          </button>
+        </div>
+      </div>
+
+      <!-- Local Cancellable Task & Guest Status -->
+      <div class="p-6 flex flex-col justify-between gap-4 bg-surface">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-semibold text-ink">Tarea local en segundo plano (Tokio)</span>
+            <code class="tabular-nums text-xs">64 % · 00:04</code>
+          </div>
+          <div class="w-full h-2 rounded-full overflow-hidden" style="background: var(--raised);">
+            <div class="h-full rounded-full" style="width: 64%; background: var(--primary);" />
+          </div>
+          <div class="flex items-center justify-between gap-2 mt-3">
+            <small class="text-xs text-muted">El hilo de interfaz permanece libre a 60 fps.</small>
+            <button type="button" class="t-btn !h-7 !text-xs" data-demo-toast="Tarea local cancelada">
+              Cancelar
+            </button>
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-line flex items-center justify-between gap-2 text-xs">
+          <span class="inline-flex items-center gap-1.5 text-muted">
+            <Icon name="user" size={14} /> Invitado · Plan Free (sin cuenta vinculada)
+          </span>
+          <code class="tabular-nums text-[11px] text-muted">v0.1.0</code>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -151,6 +306,17 @@ import DensitySwitch from '../../DensitySwitch.astro';
             '<h3>¿Quitar de la lista?</h3><p class="mt-2">El archivo original en disco se conservará intacto.</p>'
           );
         }
+      });
+    });
+
+    const navTabs = root.querySelectorAll<HTMLButtonElement>('[data-demo-nav]');
+    navTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        navTabs.forEach((other) => {
+          const active = other === tab;
+          other.classList.toggle('active', active);
+          other.setAttribute('aria-selected', String(active));
+        });
       });
     });
 

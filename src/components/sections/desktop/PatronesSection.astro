@@ -3,8 +3,13 @@ import Icon from '../../Icon.astro';
 import CodeBlock from '../../CodeBlock.astro';
 
 const quickRust = `mod tinku;
-let [r, g, b] = tinku::dark::PRIMARY;
-let fondo = iced::Color::from_rgb8(r, g, b);`;
+use tinku::{ThemeMode, palette};
+
+let t = palette(ThemeMode::Dark);
+let fondo_ventana = t.background; // #000000 Pure Black
+let barra = t.toolbar;            // #0C0C0C Neutral
+let panel = t.surface;            // #101010 Neutral
+let accion = t.primary;           // #2455E6 Azul Cobalto`;
 ---
 
 <section id="patrones" data-spy-section="patrones" data-spy-label="Encoder y Stream" class="docs-spy-section">
@@ -12,69 +17,148 @@ let fondo = iced::Color::from_rgb8(r, g, b);`;
     <div>
       <h2 class="t-section-title">Encoder y Stream</h2>
       <p>
-        La misma jerarquía visual para editar, convertir y transmitir. Los ejemplos interactivos usan datos de muestra
-        para validar alineación, controles en lote y estabilidad de audio.
+        La misma arquitectura cromática <strong>Tinku Pure Black</strong> aplicada a procesamiento multimedia y
+        transmisión en vivo: barras en <code>--toolbar</code>, paneles en <code>--surface</code>, navegación activa de
+        alto contraste y acciones principales en Azul Cobalto.
       </p>
     </div>
   </div>
 
   <div class="t-cols">
-    <div class="t-box">
-      <h3>Tinku Encoder · Cola</h3>
-      <div class="t-spec">
-        <span class="inline-flex items-center gap-2">
-          <Icon name="file-text" size={15} /> Arequipa.mov
-        </span>
-        <code class="tabular-nums">MP4 · 1080p</code>
+    <!-- Tinku Encoder Window Preview -->
+    <div class="t-window flex flex-col justify-between">
+      <div>
+        <div
+          class="flex items-center justify-between gap-2 px-4 py-2.5 border-b border-line"
+          style="background: var(--toolbar);"
+        >
+          <div class="flex items-center gap-2">
+            <strong class="text-sm whitespace-nowrap">Tinku Encoder</strong>
+            <div class="inline-flex items-center gap-1" role="tablist" aria-label="Vistas de Tinku Encoder">
+              <button type="button" role="tab" aria-selected="true" class="t-btn nav-tab active !h-7 !px-2.5 !text-xs" data-enc-nav>
+                Cola
+              </button>
+              <button type="button" role="tab" aria-selected="false" class="t-btn nav-tab !h-7 !px-2.5 !text-xs" data-enc-nav>
+                Ajustes
+              </button>
+            </div>
+          </div>
+          <span class="t-badge ai">
+            <Icon name="sparkles" size={12} /> Audio limpio IA
+          </span>
+        </div>
+
+        <div class="p-5">
+          <div class="t-spec">
+            <span class="inline-flex items-center gap-2">
+              <Icon name="video" size={15} /> Arequipa.mov
+            </span>
+            <code class="tabular-nums">MP4 · 1080p</code>
+          </div>
+          <div class="t-spec">
+            <span class="inline-flex items-center gap-2">
+              <Icon name="wave-sine" size={15} /> Entrevista.wav
+            </span>
+            <code class="tabular-nums">MP3 · 320 kb/s</code>
+          </div>
+
+          <div
+            class="mt-3 p-3 rounded-xl border flex items-center justify-between gap-3"
+            style="background: var(--ai-surface); border-color: var(--ai-border);"
+          >
+            <span class="inline-flex items-center gap-1.5 text-xs font-medium" style="color: var(--ai);">
+              <Icon name="sparkles" size={14} /> Reducción de ruido vocal (IA local)
+            </span>
+            <input type="checkbox" class="t-switch" role="switch" checked aria-label="Reducción de ruido vocal IA" />
+          </div>
+
+          <div class="mt-4 flex items-center gap-2.5 flex-wrap">
+            <button id="encoder-run-btn" type="button" class="t-btn primary">
+              <Icon name="player-play" size={15} /> Convertir 2 archivos
+            </button>
+            <button type="button" class="t-btn" id="encoder-clear-btn">
+              Limpiar terminados
+            </button>
+          </div>
+          <p class="mt-3 mb-0 text-xs">
+            Alinea formatos y bitrates a la derecha con cifras tabulares y reserva el Cian Glaciar exclusivamente para
+            filtros asistidos por IA.
+          </p>
+        </div>
       </div>
-      <div class="t-spec">
-        <span class="inline-flex items-center gap-2">
-          <Icon name="wave-sine" size={15} /> Entrevista.wav
-        </span>
-        <code class="tabular-nums">MP3 · 320 kb/s</code>
-      </div>
-      <div class="my-4">
-        <button id="encoder-run-btn" type="button" class="t-btn primary">
-          <Icon name="player-play" size={15} /> Convertir 2 archivos
-        </button>
-      </div>
-      <p>Alinea los formatos y bitrates a la derecha con cifras tabulares y agrupa las acciones por lote debajo de la lista.</p>
     </div>
 
-    <div class="t-box">
-      <h3>Tinku Stream · Controles</h3>
-      <div class="t-spec">
-        <span>Micrófono</span>
-        <label class="t-check">
-          <input id="stream-mic" class="t-switch" role="switch" type="checkbox" checked />
-          <span id="stream-mic-label">Activo</span>
-        </label>
+    <!-- Tinku Stream Window Preview -->
+    <div class="t-window flex flex-col justify-between">
+      <div>
+        <div
+          class="flex items-center justify-between gap-2 px-4 py-2.5 border-b border-line"
+          style="background: var(--toolbar);"
+        >
+          <div class="flex items-center gap-2">
+            <strong class="text-sm whitespace-nowrap">Tinku Stream</strong>
+            <div class="inline-flex items-center gap-1" role="tablist" aria-label="Vistas de Tinku Stream">
+              <button type="button" role="tab" aria-selected="true" class="t-btn nav-tab active !h-7 !px-2.5 !text-xs" data-stream-nav>
+                Escenas
+              </button>
+              <button type="button" role="tab" aria-selected="false" class="t-btn nav-tab !h-7 !px-2.5 !text-xs" data-stream-nav>
+                Salida
+              </button>
+            </div>
+          </div>
+          <span id="stream-live-badge" class="t-badge">En espera</span>
+        </div>
+
+        <div class="p-5">
+          <div
+            class="rounded-xl border border-line p-3.5 mb-3 flex items-center justify-between"
+            style="background: var(--canvas);"
+          >
+            <div class="flex items-center gap-2 text-xs">
+              <Icon name="device-desktop" size={16} />
+              <span id="stream-scene-preview" class="font-medium text-ink">Lienzo · Escritorio (60 fps)</span>
+            </div>
+            <span class="text-[11px] font-mono" style="color: var(--ai);">✦ Subtítulos IA</span>
+          </div>
+
+          <div class="t-spec">
+            <span>Micrófono</span>
+            <label class="t-check">
+              <input id="stream-mic" class="t-switch" role="switch" type="checkbox" checked />
+              <span id="stream-mic-label">Activo</span>
+            </label>
+          </div>
+          <div class="t-spec">
+            <span>Escena activa</span>
+            <select id="stream-scene-select" class="t-input" aria-label="Escena">
+              <option>Escritorio</option>
+              <option>Cámara</option>
+              <option>Pantalla + Cámara</option>
+            </select>
+          </div>
+
+          <div class="mt-4 flex items-center gap-2.5 flex-wrap">
+            <button id="stream-test-btn" type="button" class="t-btn primary" aria-pressed="false">
+              <Icon name="player-play" size={15} />
+              <span id="stream-test-label">Probar transmisión</span>
+            </button>
+          </div>
+          <p class="mt-3 mb-0 text-xs">
+            El monitor de vídeo descansa sobre <code>--canvas</code> (<code>#000000</code> en Dark) sin marcos azulados
+            para no alterar la percepción de color de la escena.
+          </p>
+        </div>
       </div>
-      <div class="t-spec">
-        <span>Escena</span>
-        <select class="t-input" aria-label="Escena">
-          <option>Escritorio</option>
-          <option>Cámara</option>
-          <option>Pantalla + Cámara</option>
-        </select>
-      </div>
-      <div class="my-4">
-        <button id="stream-test-btn" type="button" class="t-btn primary" aria-pressed="false">
-          <Icon name="player-play" size={15} />
-          <span id="stream-test-label">Probar transmisión</span>
-        </button>
-      </div>
-      <p>Conserva los controles de audio siempre visibles al cambiar de escena. La prueba es local y no emite contenido.</p>
     </div>
   </div>
 
-  <h2>Escalado DPI y tema en Rust e iced</h2>
+  <h2>Escalado DPI y cambio de tema en Rust e iced</h2>
   <p>
-    Los nombres de color describen la función del componente. Al cambiar el tema, actualiza la paleta y conserva el
-    documento, la página y la selección en el estado de la aplicación.
+    Los tokens describen la función semántica del componente. Al alternar entre Light y Dark, reemplaza únicamente la
+    paleta semántica conservando intactos el documento, la cola y el foco en el estado de la aplicación.
   </p>
   <div class="my-4">
-    <CodeBlock code={quickRust} label="Aplicación rápida de tokens en iced" />
+    <CodeBlock code={quickRust} label="Consumo semántico de tokens en iced" />
   </div>
   <div class="t-box">
     <p class="!mt-0">
@@ -95,19 +179,50 @@ let fondo = iced::Color::from_rgb8(r, g, b);`;
       window.tinku?.toast('Conversión simulada · 2 archivos en cola');
     });
 
+    document.getElementById('encoder-clear-btn')?.addEventListener('click', () => {
+      window.tinku?.toast('Cola actualizada');
+    });
+
+    const bindTabs = (selector: string) => {
+      const tabs = document.querySelectorAll<HTMLButtonElement>(selector);
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          tabs.forEach((other) => {
+            const active = other === tab;
+            other.classList.toggle('active', active);
+            other.setAttribute('aria-selected', String(active));
+          });
+        });
+      });
+    };
+
+    bindTabs('[data-enc-nav]');
+    bindTabs('[data-stream-nav]');
+
     const micInput = document.getElementById('stream-mic') as HTMLInputElement | null;
     const micLabel = document.getElementById('stream-mic-label');
     micInput?.addEventListener('change', () => {
       if (micLabel) micLabel.textContent = micInput.checked ? 'Activo' : 'Silenciado';
     });
 
+    const sceneSelect = document.getElementById('stream-scene-select') as HTMLSelectElement | null;
+    const scenePreview = document.getElementById('stream-scene-preview');
+    sceneSelect?.addEventListener('change', () => {
+      if (scenePreview) scenePreview.textContent = `Lienzo · ${sceneSelect.value} (60 fps)`;
+    });
+
     const streamBtn = document.getElementById('stream-test-btn');
     const streamLabel = document.getElementById('stream-test-label');
+    const streamBadge = document.getElementById('stream-live-badge');
     streamBtn?.addEventListener('click', () => {
       const active = streamBtn.classList.toggle('on');
       streamBtn.classList.toggle('primary', !active);
       streamBtn.setAttribute('aria-pressed', String(active));
       if (streamLabel) streamLabel.textContent = active ? 'Detener prueba' : 'Probar transmisión';
+      if (streamBadge) {
+        streamBadge.textContent = active ? 'Prueba activa' : 'En espera';
+        streamBadge.classList.toggle('active', active);
+      }
     });
   }
 

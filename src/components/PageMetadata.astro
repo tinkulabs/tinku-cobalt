@@ -77,7 +77,8 @@ const structuredData = canonical && websiteId && socialImage && {
 <meta name="description" content={description} />
 <meta name="author" content={organizationName} />
 <meta name="robots" content="index, follow, max-image-preview:large" />
-<meta name="theme-color" content="#0B1019" />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000" />
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F7F8FA" />
 {verification && <meta name="google-site-verification" content={verification} />}
 {canonical && <link rel="canonical" href={canonical} />}
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />

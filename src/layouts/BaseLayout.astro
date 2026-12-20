@@ -7,9 +7,9 @@ import '@fontsource/poppins/latin-600.css';
 import '@fontsource/poppins/latin-700.css';
 import '../styles/global.css';
 import { ClientRouter } from 'astro:transitions';
-import type { TransitionDirectionalAnimations } from 'astro';
 import Icon from '../components/Icon.astro';
 import PageMetadata from '../components/PageMetadata.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 import TinkuLogo from '../components/TinkuLogo.astro';
 import { topPlatforms, searchItems } from '../data/navigation';
 import { figmaUrl } from '../data/tokens';
@@ -31,28 +31,15 @@ const {
   hasSidebar = false,
   breadcrumbs,
 } = Astro.props;
-
-const pageEnter = { duration: 320, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fillMode: 'both' };
-const pageExit = { duration: 180, easing: 'ease-in', fillMode: 'both' };
-const pageTransition: TransitionDirectionalAnimations = {
-  forwards: {
-    old: { ...pageExit, name: 'tinku-page-out-left' },
-    new: { ...pageEnter, name: 'tinku-page-in-right' },
-  },
-  backwards: {
-    old: { ...pageExit, name: 'tinku-page-out-right' },
-    new: { ...pageEnter, name: 'tinku-page-in-left' },
-  },
-};
 ---
 
 <!doctype html>
-<html lang="es-PE" data-theme="dark" transition:name="root" transition:animate="none">
+<html lang="es-PE" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <PageMetadata title={title} description={description} breadcrumbs={breadcrumbs} />
-    <ClientRouter />
+    <ClientRouter fallback="swap" />
     <script is:inline>
       (function () {
         function applySavedPrefs(doc) {
@@ -78,7 +65,7 @@ const pageTransition: TransitionDirectionalAnimations = {
       }
     </script>
 
-    <header class="site-header" transition:name="site-header" transition:animate="none">
+    <header class="site-header">
       <div class="header-brand">
         {hasSidebar && (
           <button
@@ -92,7 +79,7 @@ const pageTransition: TransitionDirectionalAnimations = {
             <Icon name="menu" size={18} />
           </button>
         )}
-        <a href="/" class="brand-link">
+        <a href="/" class="brand-link" data-astro-prefetch="hover">
           <TinkuLogo
             variant="auto"
             class="brand-logo"
@@ -104,10 +91,13 @@ const pageTransition: TransitionDirectionalAnimations = {
         </a>
       </div>
 
-      <nav class="top-nav" aria-label="Navegación principal">
+      <nav class="top-nav" aria-label="Navegación principal" transition:persist="top-nav">
+        <span class="top-nav-indicator" aria-hidden="true"></span>
         {topPlatforms.map((platform) => (
           <a
             href={platform.href}
+            data-nav-id={platform.id}
+            data-astro-prefetch="load"
             aria-current={activeSection === platform.id ? 'page' : undefined}
           >
             {platform.label}
@@ -136,8 +126,11 @@ const pageTransition: TransitionDirectionalAnimations = {
       </div>
     </header>
 
-    <div transition:name="page-content" transition:animate={pageTransition}>
+    <slot name="sidebar" />
+
+    <div id="page-stage">
       <slot />
+      <SiteFooter hasSidebar={hasSidebar} />
     </div>
 
     <!-- Search Modal -->
@@ -182,12 +175,123 @@ const pageTransition: TransitionDirectionalAnimations = {
 
     <script>
       import type { SearchItem } from '../data/navigation';
+      import { initSiteMotion } from '../scripts/site-motion';
 
       let toastTimer: number | undefined;
+      let stopSiteMotion: (() => void) | undefined;
+      let entranceDirection: 'forward' | 'back' | undefined;
+
+      const ROUTE_ORDER = ['/', '/identidad', '/desktop', '/web', '/mobile'];
 
       function prefersReducedMotion() {
-        return document.body.classList.contains('reduced') ||
-          window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        return (
+          document.body.classList.contains('reduced') ||
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        );
+      }
+
+      function normalizeRoute(pathname: string): string {
+        const clean = pathname.replace(/\/$/, '') || '/';
+        for (const base of ROUTE_ORDER) {
+          if (base !== '/' && (clean === base || clean.startsWith(`${base}/`))) {
+            return base;
+          }
+        }
+        return '/';
+      }
+
+      function syncTopNavIndicator(animate: boolean, targetAnchor?: HTMLAnchorElement | null) {
+        const nav = document.querySelector<HTMLElement>('.top-nav');
+        if (!nav) return;
+
+        const links = Array.from(nav.querySelectorAll<HTMLAnchorElement>('a[href]'));
+        let activeLink = targetAnchor ?? null;
+
+        if (!activeLink) {
+          const currentBase = normalizeRoute(window.location.pathname);
+          activeLink =
+            links.find((a) => normalizeRoute(new URL(a.href, window.location.origin).pathname) === currentBase) ??
+            links.find((a) => a.hasAttribute('aria-current')) ??
+            null;
+        }
+
+        links.forEach((link) => {
+          if (link === activeLink) {
+            link.setAttribute('aria-current', 'page');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+
+        if (!activeLink) return;
+
+        const shouldAnimate = animate && !prefersReducedMotion() && nav.dataset.navReady === '1';
+        nav.dataset.navAnim = shouldAnimate ? '1' : '0';
+
+        nav.style.setProperty('--nav-x', `${activeLink.offsetLeft}px`);
+        nav.style.setProperty('--nav-w', `${activeLink.offsetWidth}px`);
+        nav.dataset.navReady = '1';
+      }
+
+      function initAnimatedTabGroups() {
+        const groups = document.querySelectorAll<HTMLElement>('.t-group, [role="tablist"]');
+        groups.forEach((group) => {
+          if (group.dataset.gliderBound === '1') return;
+          group.dataset.gliderBound = '1';
+          group.setAttribute('data-tablist-animated', '1');
+
+          let glider = group.querySelector<HTMLElement>(':scope > .t-tab-glider');
+          if (!glider) {
+            glider = document.createElement('span');
+            glider.className = 't-tab-glider';
+            glider.setAttribute('aria-hidden', 'true');
+            group.prepend(glider);
+          }
+
+          const findActiveTab = () =>
+            group.querySelector<HTMLElement>(
+              ':scope > button.active, :scope > a.active, :scope > [role="tab"][aria-selected="true"]'
+            );
+
+          const updateGlider = (animate: boolean) => {
+            if (!glider) return;
+            const active = findActiveTab();
+            if (!active || active.offsetWidth === 0) {
+              glider.style.opacity = '0';
+              return;
+            }
+            const allowAnim = animate && !prefersReducedMotion() && group.dataset.gliderReady === '1';
+            glider.style.transition = allowAnim
+              ? 'transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), width 0.22s cubic-bezier(0.22, 1, 0.36, 1), height 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.15s ease'
+              : 'none';
+            const computedRadius = getComputedStyle(active).borderRadius;
+            if (computedRadius) glider.style.borderRadius = computedRadius;
+            glider.style.opacity = '1';
+            glider.style.width = `${active.offsetWidth}px`;
+            glider.style.height = `${active.offsetHeight}px`;
+            glider.style.transform = `translate3d(${active.offsetLeft}px, ${active.offsetTop}px, 0)`;
+            group.dataset.gliderReady = '1';
+          };
+
+          const mo = new MutationObserver(() => updateGlider(true));
+          Array.from(group.children).forEach((child) => {
+            if (child !== glider) {
+              mo.observe(child, { attributes: true, attributeFilter: ['class', 'aria-selected'] });
+            }
+          });
+
+          const ro = new ResizeObserver(() => updateGlider(false));
+          ro.observe(group);
+
+          document.addEventListener(
+            'astro:before-swap',
+            () => {
+              mo.disconnect();
+              ro.disconnect();
+            },
+            { once: true }
+          );
+        });
       }
 
       function getBootstrap(): { searchItems: SearchItem[] } {
@@ -240,6 +344,7 @@ const pageTransition: TransitionDirectionalAnimations = {
         try {
           localStorage.setItem('tinkuTheme', next);
         } catch {}
+        syncTopNavIndicator(false);
         window.dispatchEvent(new CustomEvent('tinku:theme-change', { detail: { theme: next } }));
       }
 
@@ -288,16 +393,28 @@ const pageTransition: TransitionDirectionalAnimations = {
         input.focus();
       }
 
-      // Global utilities
       window.tinku = {
         toast: showToast,
         copy: copyText,
         openDialog: openInfoDialog,
       };
 
-      // Bind one-time global delegated listeners
       if (!window.__tinkuGlobalBound) {
         window.__tinkuGlobalBound = true;
+
+        // Instant optimistic sliding animation when clicking any top-nav tab (0ms latency)
+        document.addEventListener(
+          'click',
+          (e) => {
+            if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+            const target = e.target as HTMLElement | null;
+            const navLink = target?.closest<HTMLAnchorElement>('.top-nav a[href]');
+            if (navLink) {
+              syncTopNavIndicator(true, navLink);
+            }
+          },
+          true
+        );
 
         document.addEventListener('click', (e) => {
           const target = e.target as HTMLElement | null;
@@ -363,6 +480,8 @@ const pageTransition: TransitionDirectionalAnimations = {
           }
         });
 
+        window.addEventListener('resize', () => syncTopNavIndicator(false), { passive: true });
+
         window.addEventListener('keydown', (e) => {
           if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
             e.preventDefault();
@@ -373,11 +492,34 @@ const pageTransition: TransitionDirectionalAnimations = {
             document.getElementById('menu-toggle')?.setAttribute('aria-expanded', 'false');
           }
         });
+
+        document.addEventListener('astro:before-swap', ({ from, to, direction, viewTransition }) => {
+          stopSiteMotion?.();
+          stopSiteMotion = undefined;
+          entranceDirection = undefined;
+          if (from.pathname !== to.pathname && !to.hash && !prefersReducedMotion()) {
+            entranceDirection = direction === 'back' ? 'back' : 'forward';
+          }
+          // Skipping the browser snapshot also rejects its `ready` promise.
+          void viewTransition.ready.catch(() => {});
+          viewTransition.skipTransition();
+        });
+
+        document.addEventListener('astro:after-swap', () => {
+          syncTopNavIndicator(true);
+          if (entranceDirection && window.scrollY < 2) {
+            document.querySelector('#page-stage :is(.home-hero, .t-hero, .t-intro)')
+              ?.setAttribute('data-route-enter', entranceDirection);
+          }
+        });
       }
 
-      // Per-page SPA initialization via Astro ClientRouter
       document.addEventListener('astro:page-load', () => {
+        if (document.querySelector<HTMLElement>('.top-nav')?.dataset.navReady !== '1') {
+          syncTopNavIndicator(false);
+        }
         syncDensityUi();
+        initAnimatedTabGroups();
 
         const searchInput = document.getElementById('tinku-search-input') as HTMLInputElement | null;
         if (searchInput && !searchInput.dataset.bound) {
@@ -395,19 +537,9 @@ const pageTransition: TransitionDirectionalAnimations = {
           });
         }
 
-        // Direct visits use the stagger; navigation already animates the whole page.
-        if (!prefersReducedMotion() && !document.documentElement.hasAttribute('data-astro-transition')) {
-          const docsStagger = document.querySelectorAll('.docs-container > .t-intro, .docs-container > .t-hero, .docs-container > .t-cols, .docs-container > .t-cols-3, .docs-container > .t-tiles, .docs-container > .t-colors, .docs-container > .t-box, .docs-container > .overflow-auto');
-          docsStagger.forEach((element, index) => {
-            element.animate(
-              [
-                { opacity: 0, transform: 'translateY(14px)' },
-                { opacity: 1, transform: 'none' },
-              ],
-              { duration: 420, delay: index * 55, easing: 'ease-out', fill: 'backwards' }
-            );
-          });
-        }
+        const stage = document.getElementById('page-stage');
+        stopSiteMotion?.();
+        stopSiteMotion = stage ? initSiteMotion(stage) : undefined;
       });
     </script>
   </body>

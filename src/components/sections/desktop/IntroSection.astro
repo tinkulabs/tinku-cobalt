@@ -1,12 +1,13 @@
 ---
 import Icon from '../../Icon.astro';
-import LoopsArt from '../../LoopsArt.astro';
+import BearTopography from '../../BearTopography.astro';
+import EncuentroMotion from '../../EncuentroMotion.astro';
 import { tokens } from '../../../data/tokens';
 ---
 
 <section id="introduccion" data-spy-section="introduccion" data-spy-label="Introducción" class="docs-spy-section">
   <div class="t-hero">
-    <LoopsArt />
+    <BearTopography variant="hero-compact" animated={true} />
     <h1>Tinku Cobalt</h1>
     <p>
       Identidad visual y sistema de diseño de Tinku Labs para escritorio. Del oso bordado en una casaca a las
@@ -89,13 +90,18 @@ import { tokens } from '../../../data/tokens';
 
     <div class="t-box">
       <h3>Respuesta al interactuar</h3>
-      <div class="flex items-center gap-2.5 flex-wrap my-3">
-        <a href="#movimiento" class="t-btn on">
-          <Icon name="wave-sine" size={15} /> Probar movimiento
-        </a>
-        <a href="/identidad" class="t-btn">
-          <Icon name="paw" size={15} /> Identidad visual
-        </a>
+      <div class="flex items-center justify-between gap-3 flex-wrap my-3">
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <a href="#movimiento" class="t-btn on">
+            <Icon name="wave-sine" size={15} /> Probar movimiento
+          </a>
+          <a href="/identidad" class="t-btn">
+            <Icon name="paw" size={15} /> Identidad visual
+          </a>
+        </div>
+        <div class="hidden sm:block shrink-0">
+          <EncuentroMotion variant="watermark" animated={false} />
+        </div>
       </div>
       <p>
         Usa <strong>140 ms</strong> para cambios de estado y <strong>220 ms</strong> para la entrada de paneles. Respeta

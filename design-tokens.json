@@ -1,0 +1,272 @@
+{
+  "meta": {
+    "name": "Tinku Cobalt Desktop",
+    "variant": "Tinku Pure Black",
+    "version": "2.0.0",
+    "organization": "Tinku Labs",
+    "targetStack": "Rust + iced 0.14",
+    "primaryColor": "brand",
+    "primaryShade": 6,
+    "urls": {
+      "guide": "https://design.tinkulabs.com/desktop",
+      "tokens": "https://design.tinkulabs.com/desktop/design-tokens.json",
+      "aiGuidelines": "https://design.tinkulabs.com/desktop/AI-GUIDELINES.md",
+      "llms": "https://design.tinkulabs.com/desktop/llms.txt"
+    }
+  },
+  "base": [
+    {
+      "name": "Obsidian",
+      "variable": "--obsidian",
+      "key": "obsidian",
+      "hex": "#0B1019",
+      "rgb": [11, 16, 25],
+      "note": "Texto Light / Marca"
+    },
+    {
+      "name": "Pure Black",
+      "variable": "--pure-black",
+      "key": "pureBlack",
+      "hex": "#000000",
+      "rgb": [0, 0, 0],
+      "note": "Fondo principal Dark"
+    },
+    {
+      "name": "Sillar",
+      "variable": "--sillar",
+      "key": "sillar",
+      "hex": "#F4F1E9",
+      "rgb": [244, 241, 233],
+      "note": "Neutro cálido / Papel"
+    },
+    {
+      "name": "Glacier",
+      "variable": "--glacier",
+      "key": "glacier",
+      "hex": "#73DCFF",
+      "rgb": [115, 220, 255],
+      "note": "Acento IA / Cyan"
+    },
+    {
+      "name": "Primary (Cobalt)",
+      "variable": "--primary",
+      "key": "primary",
+      "hex": "#2455E6",
+      "rgb": [36, 85, 230],
+      "note": "Acción principal"
+    },
+    {
+      "name": "Hover",
+      "variable": "--hover",
+      "key": "hover",
+      "hex": "#3565ED",
+      "rgb": [53, 101, 237],
+      "note": "Estado hover primario"
+    },
+    {
+      "name": "Pressed",
+      "variable": "--pressed",
+      "key": "pressed",
+      "hex": "#193EBC",
+      "rgb": [25, 62, 188],
+      "note": "Estado activo primario"
+    }
+  ],
+  "scales": {
+    "brand": [
+      { "index": 0, "token": "brand.0", "hex": "#E4ECFF", "rgb": [228, 236, 255] },
+      { "index": 1, "token": "brand.1", "hex": "#C7D7FF", "rgb": [199, 215, 255] },
+      { "index": 2, "token": "brand.2", "hex": "#A8C1FF", "rgb": [168, 193, 255] },
+      { "index": 3, "token": "brand.3", "hex": "#89ABFF", "rgb": [137, 171, 255] },
+      { "index": 4, "token": "brand.4", "hex": "#5984FC", "rgb": [89, 132, 252] },
+      { "index": 5, "token": "brand.5", "hex": "#3565ED", "rgb": [53, 101, 237], "badge": "hover" },
+      { "index": 6, "token": "brand.6", "hex": "#2455E6", "rgb": [36, 85, 230], "badge": "primaryShade" },
+      { "index": 7, "token": "brand.7", "hex": "#193EBC", "rgb": [25, 62, 188], "badge": "pressed" },
+      { "index": 8, "token": "brand.8", "hex": "#162F88", "rgb": [22, 47, 136] },
+      { "index": 9, "token": "brand.9", "hex": "#192D59", "rgb": [25, 45, 89] }
+    ],
+    "dark": [
+      { "index": 0, "token": "dark.0", "hex": "#F5F7FA", "rgb": [245, 247, 250], "usage": "Texto principal" },
+      { "index": 1, "token": "dark.1", "hex": "#E4E4E7", "rgb": [228, 228, 231], "usage": "Texto de controles" },
+      { "index": 2, "token": "dark.2", "hex": "#A1A1AA", "rgb": [161, 161, 170], "usage": "Texto secundario" },
+      { "index": 3, "token": "dark.3", "hex": "#858585", "rgb": [133, 133, 133], "usage": "Controles auxiliares" },
+      { "index": 4, "token": "dark.4", "hex": "#525252", "rgb": [82, 82, 82], "usage": "Bordes destacados" },
+      { "index": 5, "token": "dark.5", "hex": "#292929", "rgb": [41, 41, 41], "usage": "Divisores" },
+      { "index": 6, "token": "dark.6", "hex": "#191919", "rgb": [25, 25, 25], "usage": "Superficies elevadas" },
+      { "index": 7, "token": "dark.7", "hex": "#101010", "rgb": [16, 16, 16], "usage": "Tarjetas y paneles" },
+      { "index": 8, "token": "dark.8", "hex": "#0C0C0C", "rgb": [12, 12, 12], "usage": "Barras de herramientas" },
+      { "index": 9, "token": "dark.9", "hex": "#000000", "rgb": [0, 0, 0], "usage": "Fondo principal", "badge": "pure-black" }
+    ]
+  },
+  "semantic": {
+    "surfaces": [
+      { "variable": "--background", "key": "background", "rustConst": "BACKGROUND", "label": "Fondo principal", "light": "#F7F8FA", "dark": "#000000" },
+      { "variable": "--surface", "key": "surface", "rustConst": "SURFACE", "label": "Superficie y tarjetas", "light": "#FFFFFF", "dark": "#101010" },
+      { "variable": "--raised", "key": "raised", "rustConst": "RAISED", "label": "Superficie elevada", "light": "#EEF1F6", "dark": "#191919" },
+      { "variable": "--toolbar", "key": "toolbar", "rustConst": "TOOLBAR", "label": "Barra de herramientas", "light": "#FFFFFF", "dark": "#0C0C0C" },
+      { "variable": "--sidebar", "key": "sidebar", "rustConst": "SIDEBAR", "label": "Panel lateral", "light": "#FFFFFF", "dark": "#101010" },
+      { "variable": "--canvas", "key": "canvas", "rustConst": "CANVAS", "label": "Lienzo de trabajo", "light": "#F7F8FA", "dark": "#000000" },
+      { "variable": "--line", "key": "line", "rustConst": "LINE", "label": "Bordes y divisores", "light": "#DCE2EB", "dark": "#292929" },
+      { "variable": "--line-strong", "key": "lineStrong", "rustConst": "LINE_STRONG", "label": "Bordes destacados", "light": "#C5CDD8", "dark": "#525252" },
+      { "variable": "--surface-hover", "key": "surfaceHover", "rustConst": "SURFACE_HOVER", "label": "Superficie en hover", "light": "#EEF1F6", "dark": "#202020" },
+      { "variable": "--surface-pressed", "key": "surfacePressed", "rustConst": "SURFACE_PRESSED", "label": "Superficie presionada", "light": "#E4E8EF", "dark": "#292929" }
+    ],
+    "textAndInteraction": [
+      { "variable": "--ink", "key": "ink", "rustConst": "INK", "label": "Texto principal", "light": "#0B1019", "dark": "#F5F7FA" },
+      { "variable": "--muted", "key": "muted", "rustConst": "MUTED", "label": "Texto secundario", "light": "#526176", "dark": "#A1A1AA" },
+      { "variable": "--icon", "key": "icon", "rustConst": "ICON", "label": "Iconografía de controles", "light": "#526176", "dark": "#E4E4E7" },
+      { "variable": "--accent", "key": "accent", "rustConst": "ACCENT", "label": "Texto de acento y enlaces", "light": "#193EBC", "dark": "#89ABFF" },
+      { "variable": "--selected", "key": "selected", "rustConst": "SELECTED", "label": "Fondo seleccionado", "light": "#E4ECFF", "dark": "#242424" },
+      { "variable": "--selected-ink", "key": "selectedInk", "rustConst": "SELECTED_INK", "label": "Texto sobre selección", "light": "#193EBC", "dark": "#89ABFF" },
+      { "variable": "--focus", "key": "focus", "rustConst": "FOCUS", "label": "Anillo de foco", "light": "#2455E6", "dark": "#89ABFF" },
+      { "variable": "--track", "key": "track", "rustConst": "TRACK", "label": "Rieles y controles auxiliares", "light": "#65758A", "dark": "#858585" },
+      { "variable": "--disabled", "key": "disabled", "rustConst": "DISABLED", "label": "Texto y controles desactivados", "light": "#8A94A3", "dark": "#636363" }
+    ],
+    "navigation": [
+      { "variable": "--nav-active", "key": "navActive", "rustConst": "NAV_ACTIVE", "label": "Pestaña de navegación activa", "light": "#E4ECFF", "dark": "#F5F7FA" },
+      { "variable": "--nav-active-ink", "key": "navActiveInk", "rustConst": "NAV_ACTIVE_INK", "label": "Texto de navegación activa", "light": "#193EBC", "dark": "#0B1019" },
+      { "variable": "--nav-hover", "key": "navHover", "rustConst": "NAV_HOVER", "label": "Navegación en hover", "light": "#EEF1F6", "dark": "#191919" },
+      { "variable": "--nav-ink", "key": "navInk", "rustConst": "NAV_INK", "label": "Texto de navegación inactiva", "light": "#526176", "dark": "#E4E4E7" }
+    ],
+    "primaryButtons": [
+      { "variable": "--primary", "key": "primary", "rustConst": "PRIMARY", "label": "Botón principal", "light": "#2455E6", "dark": "#2455E6" },
+      { "variable": "--primary-hover", "key": "primaryHover", "rustConst": "PRIMARY_HOVER", "label": "Botón principal en hover", "light": "#3565ED", "dark": "#3565ED" },
+      { "variable": "--primary-pressed", "key": "primaryPressed", "rustConst": "PRIMARY_PRESSED", "label": "Botón principal presionado", "light": "#193EBC", "dark": "#193EBC" },
+      { "variable": "--on-primary", "key": "onPrimary", "rustConst": "ON_PRIMARY", "label": "Texto sobre botón principal", "light": "#FFFFFF", "dark": "#FFFFFF" }
+    ],
+    "aiAndStatus": [
+      { "variable": "--ai", "key": "ai", "rustConst": "AI", "label": "Acento IA", "light": "#036A89", "dark": "#73DCFF" },
+      { "variable": "--ai-surface", "key": "aiSurface", "rustConst": "AI_SURFACE", "label": "Superficie IA", "light": "#E4F7FF", "dark": "#101010" },
+      { "variable": "--ai-border", "key": "aiBorder", "rustConst": "AI_BORDER", "label": "Borde contenedor IA", "light": "#B8E6F5", "dark": "#303030" },
+      { "variable": "--success", "key": "success", "rustConst": "SUCCESS", "label": "Éxito (Success)", "light": "#05744E", "dark": "#34D399" },
+      { "variable": "--warning", "key": "warning", "rustConst": "WARNING", "label": "Advertencia (Warning)", "light": "#895300", "dark": "#FBBF24" },
+      { "variable": "--danger", "key": "danger", "rustConst": "DANGER", "label": "Peligro (Danger)", "light": "#B5223B", "dark": "#FF626F" },
+      { "variable": "--info", "key": "info", "rustConst": "INFO", "label": "Información (Info)", "light": "#204CBF", "dark": "#89ABFF" }
+    ]
+  },
+  "themes": {
+    "light": {
+      "background": "#F7F8FA",
+      "surface": "#FFFFFF",
+      "raised": "#EEF1F6",
+      "toolbar": "#FFFFFF",
+      "sidebar": "#FFFFFF",
+      "canvas": "#F7F8FA",
+      "line": "#DCE2EB",
+      "lineStrong": "#C5CDD8",
+      "surfaceHover": "#EEF1F6",
+      "surfacePressed": "#E4E8EF",
+      "ink": "#0B1019",
+      "muted": "#526176",
+      "icon": "#526176",
+      "accent": "#193EBC",
+      "selected": "#E4ECFF",
+      "selectedInk": "#193EBC",
+      "focus": "#2455E6",
+      "track": "#65758A",
+      "disabled": "#8A94A3",
+      "navActive": "#E4ECFF",
+      "navActiveInk": "#193EBC",
+      "navHover": "#EEF1F6",
+      "navInk": "#526176",
+      "primary": "#2455E6",
+      "primaryHover": "#3565ED",
+      "primaryPressed": "#193EBC",
+      "onPrimary": "#FFFFFF",
+      "ai": "#036A89",
+      "aiSurface": "#E4F7FF",
+      "aiBorder": "#B8E6F5",
+      "success": "#05744E",
+      "warning": "#895300",
+      "danger": "#B5223B",
+      "info": "#204CBF"
+    },
+    "dark": {
+      "background": "#000000",
+      "surface": "#101010",
+      "raised": "#191919",
+      "toolbar": "#0C0C0C",
+      "sidebar": "#101010",
+      "canvas": "#000000",
+      "line": "#292929",
+      "lineStrong": "#525252",
+      "surfaceHover": "#202020",
+      "surfacePressed": "#292929",
+      "ink": "#F5F7FA",
+      "muted": "#A1A1AA",
+      "icon": "#E4E4E7",
+      "accent": "#89ABFF",
+      "selected": "#242424",
+      "selectedInk": "#89ABFF",
+      "focus": "#89ABFF",
+      "track": "#858585",
+      "disabled": "#636363",
+      "navActive": "#F5F7FA",
+      "navActiveInk": "#0B1019",
+      "navHover": "#191919",
+      "navInk": "#E4E4E7",
+      "primary": "#2455E6",
+      "primaryHover": "#3565ED",
+      "primaryPressed": "#193EBC",
+      "onPrimary": "#FFFFFF",
+      "ai": "#73DCFF",
+      "aiSurface": "#101010",
+      "aiBorder": "#303030",
+      "success": "#34D399",
+      "warning": "#FBBF24",
+      "danger": "#FF626F",
+      "info": "#89ABFF"
+    }
+  },
+  "aiRules": {
+    "mandatory": [
+      "Utilizar exclusivamente tokens semánticos en los componentes.",
+      "Centralizar todos los colores en el módulo de tema.",
+      "Prohibir colores HEX escritos directamente en las vistas.",
+      "Utilizar negro puro #000000 como fondo principal del modo Dark.",
+      "Utilizar grises neutros para todas las superficies oscuras.",
+      "Reservar el azul cobalto (#2455E6) para acciones principales.",
+      "Reservar el cian glaciar (#73DCFF / #036A89) para inteligencia artificial.",
+      "Utilizar blanco (#F5F7FA con texto #0B1019) para la navegación activa en Dark y cobalto suave (#E4ECFF con texto #193EBC) en Light.",
+      "Mantener el color original de los documentos PDF en ambos temas.",
+      "Evitar degradados, resplandores y transparencias azuladas."
+    ],
+    "forbiddenDarkSurfaceColors": [
+      { "hex": "#111824", "reason": "Antiguo fondo azulado" },
+      { "hex": "#192231", "reason": "Antigua superficie elevada" },
+      { "hex": "#283344", "reason": "Antiguo borde azulado" },
+      { "hex": "#192D59", "reason": "Antigua selección azulada" },
+      { "hex": "#0B1019", "reason": "Obsidian como fondo general" },
+      { "hex": "#102936", "reason": "Antigua superficie de IA" }
+    ]
+  },
+  "typography": {
+    "uiFont": "Inter",
+    "fallbackWindows": "Segoe UI",
+    "brandWordmarkFont": "Poppins Bold",
+    "numericFeature": "tabular-nums",
+    "scale": [
+      { "name": "Metadatos", "size": 12, "lineHeight": 16, "weight": 400 },
+      { "name": "Barra de herramientas", "size": 13, "lineHeight": 18, "weight": 500 },
+      { "name": "Texto de lectura", "size": 14, "lineHeight": 20, "weight": 400 },
+      { "name": "Título de panel", "size": 16, "lineHeight": 22, "weight": 600 },
+      { "name": "Sección", "size": 20, "lineHeight": 26, "weight": 600 },
+      { "name": "Título de vista", "size": 28, "lineHeight": 34, "weight": 700 }
+    ]
+  },
+  "geometry": {
+    "space": [4, 8, 12, 16, 24, 32],
+    "radius": [6, 8, 12, 16],
+    "controlHeights": [28, 34, 40],
+    "iconSizes": [16, 20, 24],
+    "iconStroke": 1.75,
+    "iconSet": "Tabler Icons Outline"
+  },
+  "motion": {
+    "buttonPressMs": 140,
+    "toastMs": 180,
+    "panelEnterMs": 220,
+    "easing": "cubic-bezier(0.2, 0, 0, 1)",
+    "respectReducedMotion": true
+  }
+}

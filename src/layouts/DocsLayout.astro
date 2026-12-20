@@ -43,7 +43,8 @@ const breadcrumbs = [
   hasSidebar={true}
   breadcrumbs={breadcrumbs}
 >
-  <aside id="docs-sidebar" class="docs-sidebar" aria-label="Navegación lateral" transition:name="docs-sidebar" transition:animate="none">
+  <aside slot="sidebar" id="docs-sidebar" class="docs-sidebar" aria-label="Navegación lateral">
+    <span id="docs-sidebar-pill" class="docs-sidebar-pill" aria-hidden="true"></span>
     {navGroups.map((group, groupIdx) => (
       <div>
         <strong>{group.title}</strong>
@@ -63,11 +64,8 @@ const breadcrumbs = [
               <span class="flex-1 truncate">{item.label}</span>
               {item.badge && (
                 <span
-                  class={`text-[10px] px-1.5 py-0.5 rounded-full font-semibold ${
-                    item.badge === 'Activa'
-                      ? 'bg-[var(--selected)] text-[var(--accent)]'
-                      : 'bg-[var(--raised)] text-[var(--muted)]'
-                  }`}
+                  class="sidebar-badge"
+                  data-badge-kind={item.badge === 'Activa' ? 'active' : 'neutral'}
                 >
                   {item.badge}
                 </span>
@@ -99,25 +97,6 @@ const breadcrumbs = [
       </div>
 
       <slot />
-
-      <footer class="site-footer">
-        <div class="flex items-center justify-between flex-wrap gap-3">
-          <small>Tinku Labs · Sistema de diseño multiplataforma (Desktop · Web · Mobile)</small>
-          <div class="flex items-center gap-4 text-xs">
-            <a href="/">Inicio</a>
-            <a href="/identidad">Identidad</a>
-            <a href="/desktop">Desktop</a>
-            <a href="/web">Web</a>
-            <a href="/mobile">Mobile</a>
-          </div>
-        </div>
-        <details class="mt-4 text-xs">
-          <summary class="cursor-pointer">Licencias: Inter (SIL OFL 1.1), Tabler Icons (MIT), Astro y Tailwind (MIT)</summary>
-          <p class="mt-2 text-xs">
-            Inter se distribuye bajo SIL Open Font License 1.1. Tabler Icons Outline (trazo 1,75) se distribuye bajo licencia MIT — conserva el aviso MIT al redistribuir SVG en ejecutables de Rust e iced.
-          </p>
-        </details>
-      </footer>
     </div>
   </main>
 
@@ -128,6 +107,7 @@ const breadcrumbs = [
       if (!sections.length || !links.length) return;
 
       const sidebar = document.getElementById('docs-sidebar');
+      const sidebarPill = document.getElementById('docs-sidebar-pill');
       const breadcrumbCurrent = document.getElementById('docs-breadcrumb-current');
 
       let activeId = '';
@@ -137,14 +117,28 @@ const breadcrumbs = [
 
       const normPath = (p: string) => p.replace(/\/$/, '') || '/';
 
-      function setActive(id: string) {
+      function syncSidebarPill(activeLink: HTMLAnchorElement | null, animate: boolean) {
+        if (!sidebar || !sidebarPill || !activeLink || activeLink.offsetHeight === 0) return;
+        const reduced =
+          document.body.classList.contains('reduced') ||
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const shouldAnim = animate && !reduced && sidebar.dataset.pillReady === '1';
+        sidebar.dataset.pillAnim = shouldAnim ? '1' : '0';
+        sidebarPill.style.height = `${activeLink.offsetHeight}px`;
+        sidebarPill.style.transform = `translate3d(0, ${activeLink.offsetTop}px, 0)`;
+        sidebar.dataset.pillReady = '1';
+      }
+
+      function setActive(id: string, animate = true) {
         if (!id || id === activeId) return;
         activeId = id;
+        let matchedLink: HTMLAnchorElement | null = null;
 
         links.forEach((link) => {
           const match = link.dataset.spyLink === id;
           link.classList.toggle('active', match);
           if (match) {
+            matchedLink = link;
             link.setAttribute('aria-current', 'location');
             if (sidebar) {
               const sRect = sidebar.getBoundingClientRect();
@@ -157,6 +151,8 @@ const breadcrumbs = [
             link.removeAttribute('aria-current');
           }
         });
+
+        syncSidebarPill(matchedLink, animate);
 
         const sec = sections.find((s) => s.dataset.spySection === id);
         if (breadcrumbCurrent && sec?.dataset.spyLabel) {
@@ -282,11 +278,20 @@ const breadcrumbs = [
         scrollToHash(window.location.hash, false);
       } else {
         computeActiveFromScroll();
+        const currentActive = links.find((l) => l.classList.contains('active')) ?? null;
+        syncSidebarPill(currentActive, false);
       }
+
+      const sidebarRo = new ResizeObserver(() => {
+        const currentActive = links.find((l) => l.classList.contains('active')) ?? null;
+        syncSidebarPill(currentActive, false);
+      });
+      if (sidebar) sidebarRo.observe(sidebar);
 
       document.addEventListener(
         'astro:before-swap',
         () => {
+          sidebarRo.disconnect();
           window.removeEventListener('scroll', onScroll);
           window.removeEventListener('resize', onScroll);
           window.removeEventListener('wheel', releaseManualLock);

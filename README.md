@@ -1,10 +1,13 @@
 # Tinku Labs · Sistema de Diseño Multiplataforma
 
-Landing y documentación oficial del sistema de diseño de **Tinku Labs**, construido con **Astro**, **Tailwind CSS v4** y animaciones web, gestionado con **pnpm**.
+Landing y documentación oficial del sistema de diseño **Tinku Cobalt** de **Tinku Labs**, construido con **Astro**, **Tailwind CSS v4** y animaciones web, gestionado con **pnpm**.
 
-## Arquitectura multiplataforma
+## Arquitectura multiplataforma y variante Tinku Pure Black
 
-El sistema comparte un núcleo común de marca (identidad **Tinku Cobalt**, oso de anteojos, paleta `#2455E6` / `#0B1019` / `#F4F1E9` / `#73DCFF` con escalas `brand` y `dark` 0–9, Inter y Tabler Outline 1,75) y separa claramente la identidad y especificación técnica para tres plataformas:
+El sistema conserva la identidad **Tinku Cobalt** (oso de anteojos, `#2455E6` Azul Cobalto con `primaryShade: 6`, `#0B1019` Obsidiana corporativa, `#F4F1E9` Blanco Sillar, `#73DCFF` Cian Glaciar para IA, escala `brand` 0–9 intacta, tipografía Inter + Poppins Bold e iconografía Tabler Outline 1,75) e incorpora en escritorio la variante **Tinku Pure Black**:
+
+- **Modo Dark (`Tinku Pure Black`):** Fondo principal y lienzo en `#000000` (`--pure-black` / `dark.9`) y escala `dark` 0–9 de grises neutros puros (`#0C0C0C` barras, `#101010` paneles, `#191919` superficies elevadas, `#292929` divisores), sin tonalidades azuladas.
+- **Modo Light:** Conserva las superficies claras y utiliza cobalto suave para la navegación activa (`--nav-active: #E4ECFF`, `--nav-active-ink: #193EBC`), mientras en Dark emplea alto contraste neutro (`--nav-active: #F5F7FA`, `--nav-active-ink: #0B1019`).
 
 | Plataforma | Estado | Stack objetivo | Rutas |
 | :--- | :--- | :--- | :--- |
@@ -12,20 +15,31 @@ El sistema comparte un núcleo común de marca (identidad **Tinku Cobalt**, oso 
 | **Web** | Próximamente | Astro + Tailwind / React | `/web`, `/identidad/web` |
 | **Mobile** | Próximamente | iOS y Android (táctil) | `/mobile`, `/identidad/mobile` |
 
+## Fuente única de verdad y archivos para IA
+
+Toda la documentación, vistas de ejemplo y el generador `src/tinku.rs` consumen [`design-tokens.json`](./design-tokens.json). Al compilar, se publican junto a la guía:
+
+- `/desktop/design-tokens.json` — Paleta base, escalas `brand` y `dark` (0–9), 34 tokens semánticos Light/Dark y reglas para IA.
+- `/desktop/AI-GUIDELINES.md` — Guía técnica en Markdown ([`AI-GUIDELINES.md`](./AI-GUIDELINES.md)) para agentes de IA en Rust + `iced 0.14`.
+- `/desktop/llms.txt` y `/llms.txt` — Índices compactos de especificación para LLMs.
+
 ## Estructura principal
 
 ```text
-src/
-├── components/        # Icon, CodeBlock, LoopsArt, DensitySwitch
-├── data/              # tokens.ts (JSON + generador tinku.rs), icons.ts, navigation.ts
-├── layouts/           # BaseLayout.astro, DocsLayout.astro
-├── pages/
-│   ├── index.astro              # Landing multiplataforma
-│   ├── identidad/               # Identidad separada: núcleo, desktop, web y mobile
-│   ├── desktop/                 # Documentación completa + prototipo Tinku PDF + Rust/iced
-│   ├── web/index.astro          # Hoja de ruta Web
-│   └── mobile/index.astro       # Hoja de ruta Mobile
-└── styles/global.css
+├── design-tokens.json # Fuente única de verdad de paleta y tokens semánticos
+├── AI-GUIDELINES.md   # Reglas obligatorias de implementación para agentes IA
+└── src/
+    ├── components/    # Icon, CodeBlock, LoopsArt, DensitySwitch, secciones
+    ├── data/          # tokens.ts (derivado de design-tokens.json + tinku.rs), icons.ts, navigation.ts
+    ├── layouts/       # BaseLayout.astro, DocsLayout.astro
+    ├── pages/
+    │   ├── index.astro              # Landing multiplataforma
+    │   ├── llms.txt.ts              # Índice raíz para LLMs
+    │   ├── identidad/               # Identidad separada: núcleo, desktop, web y mobile
+    │   ├── desktop/                 # Guía completa + design-tokens.json + AI-GUIDELINES.md + llms.txt
+    │   ├── web/index.astro          # Hoja de ruta Web
+    │   └── mobile/index.astro       # Hoja de ruta Mobile
+    └── styles/global.css
 ```
 
 ## Comandos con pnpm
@@ -39,10 +53,6 @@ pnpm build      # Genera build estático en dist/
 pnpm preview    # Previsualiza el build de producción
 ```
 
-Las fotos originales están en `src/assets/`. Astro genera WebP responsivos para la galería y la portada; la vista ampliada carga su propia imagen solo cuando se abre.
-
 ## Publicación e indexación
 
-El dominio de producción de la guía es `https://design.tinkulabs.com`. Puedes sustituirlo con `SITE_URL` en el entorno de compilación si la guía se publica en otro dominio. Si verificas Search Console mediante etiqueta HTML, añade el valor de `content` como `PUBLIC_GOOGLE_SITE_VERIFICATION`.
-
-`pnpm build` genera las URL canónicas, las tarjetas para redes, los datos estructurados y `/sitemap-index.xml`. Tras conectar el subdominio al hosting y publicar el sitio, envía `https://design.tinkulabs.com/sitemap-index.xml` en Google Search Console.
+El dominio de producción de la guía es `https://design.tinkulabs.com`. Puedes sustituirlo con `SITE_URL` en el entorno de compilación si la guía se publica en otro dominio.

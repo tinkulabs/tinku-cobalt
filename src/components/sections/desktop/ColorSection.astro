@@ -6,26 +6,79 @@ import {
   darkScale,
   semanticGroups,
   getContrastColor,
+  getContrastRatio,
+  tokens,
 } from '../../../data/tokens';
 
 const semanticSections = [
   {
     id: 'superficies',
-    title: 'Superficies y Estructura',
-    gridClass: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4',
+    title: 'Superficies y estructura',
+    gridClass: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3',
     tokens: semanticGroups.surfaces,
   },
   {
     id: 'texto',
-    title: 'Texto e Interacción',
+    title: 'Texto e interacción',
     gridClass: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3',
-    tokens: semanticGroups.text,
+    tokens: semanticGroups.textAndInteraction,
+  },
+  {
+    id: 'navegacion',
+    title: 'Navegación principal',
+    gridClass: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4',
+    tokens: semanticGroups.navigation,
+  },
+  {
+    id: 'botones',
+    title: 'Botones principales',
+    gridClass: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4',
+    tokens: semanticGroups.primaryButtons,
   },
   {
     id: 'estado',
-    title: 'Semántica e IA',
+    title: 'Inteligencia artificial y estados',
     gridClass: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3',
-    tokens: semanticGroups.status,
+    tokens: semanticGroups.aiAndStatus,
+  },
+];
+
+const wcagChecks = [
+  {
+    pair: '--ink sobre --background',
+    lightRatio: getContrastRatio(tokens.colors.light.ink, tokens.colors.light.background),
+    darkRatio: getContrastRatio(tokens.colors.dark.ink, tokens.colors.dark.background),
+    min: 4.5,
+  },
+  {
+    pair: '--muted sobre --surface',
+    lightRatio: getContrastRatio(tokens.colors.light.muted, tokens.colors.light.surface),
+    darkRatio: getContrastRatio(tokens.colors.dark.muted, tokens.colors.dark.surface),
+    min: 4.5,
+  },
+  {
+    pair: '--nav-active-ink sobre --nav-active',
+    lightRatio: getContrastRatio(tokens.colors.light.navActiveInk, tokens.colors.light.navActive),
+    darkRatio: getContrastRatio(tokens.colors.dark.navActiveInk, tokens.colors.dark.navActive),
+    min: 4.5,
+  },
+  {
+    pair: '--selected-ink sobre --selected',
+    lightRatio: getContrastRatio(tokens.colors.light.selectedInk, tokens.colors.light.selected),
+    darkRatio: getContrastRatio(tokens.colors.dark.selectedInk, tokens.colors.dark.selected),
+    min: 4.5,
+  },
+  {
+    pair: '--on-primary sobre --primary',
+    lightRatio: getContrastRatio(tokens.colors.light.onPrimary, tokens.colors.light.primary),
+    darkRatio: getContrastRatio(tokens.colors.dark.onPrimary, tokens.colors.dark.primary),
+    min: 4.5,
+  },
+  {
+    pair: '--ai sobre --ai-surface',
+    lightRatio: getContrastRatio(tokens.colors.light.ai, tokens.colors.light.aiSurface),
+    darkRatio: getContrastRatio(tokens.colors.dark.ai, tokens.colors.dark.aiSurface),
+    min: 4.5,
   },
 ];
 ---
@@ -33,25 +86,34 @@ const semanticSections = [
 <section id="color" data-spy-section="color" data-spy-label="Color y contraste" class="docs-spy-section">
   <div class="t-intro">
     <div>
+      <div class="mb-2 flex items-center gap-2 flex-wrap">
+        <span class="t-badge active">Variante Tinku Pure Black</span>
+        <span class="t-badge">WCAG AA verificado</span>
+      </div>
       <h2 class="t-section-title">Color y contraste</h2>
       <p>
-        Haz clic en cualquier muestra para copiar su código HEX. Usa el botón de tema en la barra superior para probar
-        cómo responden las superficies y los tokens activos en Modo Oscuro y Modo Claro.
+        Haz clic en cualquier muestra para copiar su código HEX. Usa el botón de tema en la barra superior para
+        comprobar cómo responden las superficies neutras de <strong>Tinku Pure Black</strong> en Modo Oscuro y la
+        jerarquía clara en Modo Claro.
       </p>
     </div>
-    <div class="inline-flex items-center gap-2 text-xs text-muted px-3 py-1.5 rounded-lg border border-border bg-raised">
+    <div class="inline-flex items-center gap-2 text-xs text-muted px-3 py-1.5 rounded-lg border border-line bg-raised">
       <span class="w-2.5 h-2.5 rounded-full bg-primary shrink-0" />
       <span>
-        primaryColor: <strong class="text-ink">brand</strong> (shade 6)
+        primaryColor: <strong class="text-ink">brand</strong> (primaryShade: 6)
       </span>
     </div>
   </div>
 
   <div aria-labelledby="base-colors-heading">
-    <h2 id="base-colors-heading">Variables Base (Globales)</h2>
-    <p class="!mt-0 mb-4">Constantes cromáticas independientes del esquema de color activo.</p>
+    <h2 id="base-colors-heading">Variables Base Globales</h2>
+    <p class="!mt-0 mb-4">
+      Colores corporativos de Tinku Labs junto con <code>--pure-black</code> (<code>#000000</code>). Obsidiana
+      (<code>#0B1019</code>) se conserva para el texto principal del modo Light y aplicaciones de marca; nunca como
+      fondo general del modo Dark.
+    </p>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
       {baseColors.map((c) => {
         const textColor = getContrastColor(c.hex);
         return (
@@ -60,7 +122,7 @@ const semanticSections = [
             data-copy-value={c.hex}
             aria-label={`Copiar ${c.name}: ${c.hex}`}
             class="palette-swatch p-4 sm:p-5 flex flex-col justify-between min-h-[124px] text-left rounded-xl border cursor-pointer"
-            style={`background-color: ${c.hex}; color: ${textColor}; border-color: rgba(128,128,128,0.22);`}
+            style={`background-color: ${c.hex}; color: ${textColor}; border-color: rgba(128,128,128,0.26);`}
           >
             <div class="flex items-start justify-between gap-2 w-full">
               <div>
@@ -87,7 +149,8 @@ const semanticSections = [
   <div aria-labelledby="brand-scale-heading">
     <h2 id="brand-scale-heading">Escala Brand (0–9)</h2>
     <p class="!mt-0 mb-4">
-      Tonos principales de marca. Índice <code>6</code> definido como <code>primaryShade</code>.
+      Escala oficial de Azul Cobalto. El índice <code>6</code> (<code>#2455E6</code>) actúa como
+      <code>primaryShade</code> para acciones principales.
     </p>
 
     <div class="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-10 gap-2.5">
@@ -100,7 +163,7 @@ const semanticSections = [
             title={`Copiar ${item.hex}`}
             aria-label={`Copiar brand.${item.index}: ${item.hex}`}
             class="palette-swatch p-3 flex flex-col justify-between min-h-[114px] text-left rounded-xl border cursor-pointer"
-            style={`background-color: ${item.hex}; color: ${textColor}; border-color: rgba(128,128,128,0.22);`}
+            style={`background-color: ${item.hex}; color: ${textColor}; border-color: rgba(128,128,128,0.24);`}
           >
             <div class="w-full">
               <div class="font-brand font-bold text-sm leading-tight">brand.{item.index}</div>
@@ -121,8 +184,11 @@ const semanticSections = [
   </div>
 
   <div aria-labelledby="dark-scale-heading">
-    <h2 id="dark-scale-heading">Escala Dark (0–9)</h2>
-    <p class="!mt-0 mb-4">Escala neutra fría para fondos, superficies, bordes y tipografía.</p>
+    <h2 id="dark-scale-heading">Escala Dark (0–9) · Neutral</h2>
+    <p class="!mt-0 mb-4">
+      Escala de grises neutros puros que elimina cualquier tonalidad azulada de la estructura de la aplicación en modo
+      oscuro.
+    </p>
 
     <div class="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-10 gap-2.5">
       {darkScale.map((item) => {
@@ -131,23 +197,18 @@ const semanticSections = [
           <button
             type="button"
             data-copy-value={item.hex}
-            title={`Copiar ${item.hex}`}
+            title={`${item.token}: ${item.hex}${item.usage ? ` · ${item.usage}` : ''}`}
             aria-label={`Copiar dark.${item.index}: ${item.hex}`}
-            class="palette-swatch p-3 flex flex-col justify-between min-h-[114px] text-left rounded-xl border cursor-pointer"
-            style={`background-color: ${item.hex}; color: ${textColor}; border-color: rgba(128,128,128,0.22);`}
+            class="palette-swatch p-3 flex flex-col justify-between min-h-[128px] text-left rounded-xl border cursor-pointer"
+            style={`background-color: ${item.hex}; color: ${textColor}; border-color: rgba(128,128,128,0.26);`}
           >
             <div class="w-full">
               <div class="font-brand font-bold text-sm leading-tight">dark.{item.index}</div>
-              {item.badge && (
-                <span
-                  class="inline-block text-[10px] font-semibold px-1.5 py-0.5 rounded mt-1.5 truncate max-w-full"
-                  style={`background-color: color-mix(in srgb, ${textColor} 16%, transparent);`}
-                >
-                  {item.badge}
-                </span>
+              {item.usage && (
+                <div class="text-[10px] leading-snug opacity-80 mt-1">{item.usage}</div>
               )}
             </div>
-            <div class="font-mono text-xs font-semibold opacity-90 pt-3">{item.hex}</div>
+            <div class="font-mono text-xs font-semibold opacity-95 pt-3">{item.hex}</div>
           </button>
         );
       })}
@@ -155,13 +216,14 @@ const semanticSections = [
   </div>
 
   <div aria-labelledby="semantic-tokens-heading">
-    <h2 id="semantic-tokens-heading">Tokens Semánticos (Light vs Dark)</h2>
+    <h2 id="semantic-tokens-heading">Tokens Semánticos Definitivos (Light vs Dark)</h2>
     <p class="!mt-0 mb-5">
-      Comparativa lado a lado de cada variable CSS en Modo Claro y Modo Oscuro. Haz clic en cualquiera de las dos
-      mitades para copiar su valor HEX.
+      Especificación completa de tokens semánticos que toda implementación e IA debe consumir desde
+      <a href="/desktop/design-tokens.json" target="_blank" rel="noopener"><code>design-tokens.json</code></a>. Haz clic
+      en cualquiera de las dos mitades para copiar su valor HEX.
     </p>
 
-    <div class="space-y-7">
+    <div class="space-y-8">
       {semanticSections.map((group) => (
         <div class="space-y-3">
           <h3 class="!text-xs font-semibold uppercase tracking-wider text-muted">{group.title}</h3>
@@ -170,8 +232,8 @@ const semanticSections = [
               const lightInk = getContrastColor(t.light);
               const darkInk = getContrastColor(t.dark);
               return (
-                <div class="rounded-xl border border-border bg-surface overflow-hidden flex flex-col">
-                  <div class="px-3.5 py-2.5 border-b border-border flex items-center justify-between gap-2">
+                <div class="rounded-xl border border-line bg-surface overflow-hidden flex flex-col">
+                  <div class="px-3.5 py-2.5 border-b border-line flex items-center justify-between gap-2">
                     <code class="font-mono text-xs font-semibold !text-ink">{t.variable}</code>
                     <span class="text-xs text-muted truncate">{t.label}</span>
                   </div>
@@ -191,7 +253,7 @@ const semanticSections = [
                       data-copy-value={t.dark}
                       aria-label={`Copiar ${t.variable} Dark: ${t.dark}`}
                       class="p-3.5 text-left flex flex-col justify-between min-h-[76px] transition-opacity hover:opacity-90 cursor-pointer border-0 border-l"
-                      style={`background-color: ${t.dark}; color: ${darkInk}; border-color: rgba(128,128,128,0.22);`}
+                      style={`background-color: ${t.dark}; color: ${darkInk}; border-color: rgba(128,128,128,0.26);`}
                     >
                       <span class="text-[10px] font-semibold uppercase tracking-wider opacity-75">Dark</span>
                       <span class="font-mono text-xs font-semibold pt-2">{t.dark}</span>
@@ -206,7 +268,7 @@ const semanticSections = [
     </div>
   </div>
 
-  <h2>Estados y uso del color</h2>
+  <h2>Estados, IA y validación de contraste WCAG AA</h2>
   <div class="t-cols">
     <div class="t-box space-y-4">
       <div class="flex items-center justify-between gap-2">
@@ -215,29 +277,29 @@ const semanticSections = [
       </div>
       <div class="flex flex-wrap items-center gap-2">
         <span
-          class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-semibold border"
-          style="color: var(--success); border-color: color-mix(in srgb, var(--success) 35%, transparent); background-color: color-mix(in srgb, var(--success) 12%, transparent);"
+          class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-semibold border bg-surface"
+          style="color: var(--success); border-color: var(--line-strong);"
         >
           <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--success);" />
           Éxito (Success)
         </span>
         <span
-          class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-semibold border"
-          style="color: var(--warning); border-color: color-mix(in srgb, var(--warning) 35%, transparent); background-color: color-mix(in srgb, var(--warning) 12%, transparent);"
+          class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-semibold border bg-surface"
+          style="color: var(--warning); border-color: var(--line-strong);"
         >
           <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--warning);" />
           Advertencia (Warning)
         </span>
         <span
-          class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-semibold border"
-          style="color: var(--danger); border-color: color-mix(in srgb, var(--danger) 35%, transparent); background-color: color-mix(in srgb, var(--danger) 12%, transparent);"
+          class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-semibold border bg-surface"
+          style="color: var(--danger); border-color: var(--line-strong);"
         >
           <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--danger);" />
           Peligro (Danger)
         </span>
         <span
-          class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-semibold border"
-          style="color: var(--info); border-color: color-mix(in srgb, var(--info) 35%, transparent); background-color: color-mix(in srgb, var(--info) 12%, transparent);"
+          class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-semibold border bg-surface"
+          style="color: var(--info); border-color: var(--line-strong);"
         >
           <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--info);" />
           Información (Info)
@@ -246,36 +308,58 @@ const semanticSections = [
 
       <div
         class="p-4 rounded-xl border space-y-1.5"
-        style="background-color: var(--ai-surface); border-color: color-mix(in srgb, var(--ai) 30%, transparent);"
+        style="background-color: var(--ai-surface); border-color: var(--ai-border);"
       >
-        <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
           <span class="inline-flex items-center gap-1.5 text-sm font-semibold" style="color: var(--ai);">
             <Icon name="sparkles" size={16} />
             Asistencia IA Destacada
           </span>
-          <span class="text-xs font-mono" style="color: var(--ai);">--ai / --ai-surface</span>
+          <span class="text-xs font-mono" style="color: var(--ai);">--ai / --ai-surface / --ai-border</span>
         </div>
         <p class="!m-0 text-xs leading-relaxed !text-ink">
-          Usa <code>--ai-surface</code> para el contenedor y <code>--ai</code> para acentos e iconografía manteniendo
-          contraste limpio en ambos temas.
+          En modo Dark, el contenedor de IA utiliza gris neutro <code>#101010</code> (<code>--ai-surface</code>) con
+          borde <code>#303030</code> (<code>--ai-border</code>) y acento Cian Glaciar <code>#73DCFF</code>
+          (<code>--ai</code>), sin fondos azulados ni resplandores.
+        </p>
+      </div>
+
+      <div class="pt-2">
+        <h3 class="!mb-2">Jerarquía Pure Black</h3>
+        <p class="!mt-0 text-xs leading-relaxed">
+          El fondo principal y el lienzo en Dark son <strong><code>#000000</code> (<code>dark.9</code>)</strong>, las
+          barras de herramientas usan <strong><code>#0C0C0C</code> (<code>dark.8</code>)</strong>, los paneles y
+          tarjetas <strong><code>#101010</code> (<code>dark.7</code>)</strong> y las superficies elevadas
+          <strong><code>#191919</code> (<code>dark.6</code>)</strong>. La navegación activa usa blanco
+          (<code>#F5F7FA</code> / texto <code>#0B1019</code>) en Dark y cobalto suave (<code>#E4ECFF</code> / texto
+          <code>#193EBC</code>) en Light.
         </p>
       </div>
     </div>
 
-    <div class="t-box flex flex-col justify-between">
+    <div class="t-box">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <h3 class="!mb-0">Ratios de contraste WCAG AA</h3>
+        <span class="t-badge">Mínimo 4.5:1</span>
+      </div>
+      <p class="!mt-0 mb-3 text-xs">
+        Valores calculados automáticamente desde <code>design-tokens.json</code> para texto e interacción en ambos
+        temas.
+      </p>
       <div>
-        <h3>Jerarquía cromática</h3>
-        <p class="!mt-0">
-          En modo oscuro el fondo principal es <strong><code>#000000</code> (<code>dark.9</code>)</strong>, con paneles
-          sobre <strong><code>#111824</code> (<code>dark.7</code>)</strong> y contenedores elevados en
-          <strong><code>#192231</code> (<code>dark.6</code>)</strong>, reservando <strong>Obsidiana (<code>#0B1019</code>,
-          <code>dark.8</code>)</strong> como base oscura de marca y tinta principal en modo claro.
-        </p>
-        <p>
-          Usa <strong>Azul Cobalto (<code>#2455E6</code>, <code>brand.6</code>)</strong> con texto blanco para acciones
-          primarias, <strong>Cian Glaciar (<code>#73DCFF</code> / <code>#036A89</code>)</strong> para funciones de
-          Inteligencia Artificial y reserva <code>--danger</code> para errores y acciones destructivas.
-        </p>
+        {wcagChecks.map((item) => (
+          <div class="t-spec text-xs">
+            <code class="!text-ink">{item.pair}</code>
+            <div class="flex items-center gap-2 tabular-nums font-mono">
+              <span class="px-2 py-0.5 rounded bg-raised text-ink" title="Contraste en modo Light">
+                ☀️ {item.lightRatio.toFixed(2)}:1
+              </span>
+              <span class="px-2 py-0.5 rounded bg-raised text-ink" title="Contraste en modo Dark">
+                🌙 {item.darkRatio.toFixed(2)}:1
+              </span>
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   </div>
@@ -288,7 +372,7 @@ const semanticSections = [
 
   .palette-swatch:hover {
     transform: translateY(-2px);
-    box-shadow: 0 10px 22px -8px rgba(11, 16, 25, 0.32);
+    box-shadow: 0 10px 22px -8px rgba(0, 0, 0, 0.36);
   }
 
   .palette-swatch:active {

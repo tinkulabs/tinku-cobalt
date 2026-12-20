@@ -8,8 +8,9 @@ import DensitySwitch from '../../DensitySwitch.astro';
     <div>
       <h2 class="t-section-title">Tinku PDF</h2>
       <p>
-        Prototipo interactivo de escritorio · Prueba las herramientas, inserta y arrastra una imagen sobre cualquier
-        página, ajusta el zoom y alterna la densidad.
+        Prototipo interactivo de escritorio sobre <strong>Tinku Pure Black</strong> · Barras en <code>--toolbar</code>,
+        paneles en <code>--sidebar</code>, lienzo en <code>--canvas</code> y páginas PDF que conservan siempre su color
+        original en ambos temas.
       </p>
     </div>
     <DensitySwitch />
@@ -18,7 +19,15 @@ import DensitySwitch from '../../DensitySwitch.astro';
   <div class="overflow-auto">
     <div class="t-window pdf-window">
       <div class="pdf-bar">
-        <strong class="whitespace-nowrap mr-2">Tinku PDF</strong>
+        <strong class="whitespace-nowrap mr-1">Tinku PDF</strong>
+        <div class="inline-flex items-center gap-1" role="tablist" aria-label="Vistas de Tinku PDF">
+          <button type="button" role="tab" aria-selected="true" class="t-btn nav-tab active" data-pdf-view="editor">
+            Editor
+          </button>
+          <button type="button" role="tab" aria-selected="false" class="t-btn nav-tab" data-pdf-view="lotes">
+            Lotes
+          </button>
+        </div>
         <span class="pdf-file">
           <Icon name="file-text" size={14} /> Identidad.pdf
         </span>
@@ -79,17 +88,18 @@ import DensitySwitch from '../../DensitySwitch.astro';
 
   <div class="t-cols mt-4">
     <div>
-      <h2>Acción y asistencia IA</h2>
+      <h2>Acción, selección y asistencia IA</h2>
       <p>
-        El Azul Cobalto (<code>#2455E6</code>) identifica la acción principal del panel. La selección cobalto distingue la
-        herramienta activa y el Cian Glaciar (<code>#73DCFF</code>) destaca al Asistente IA.
+        El Azul Cobalto (<code>--primary</code>, <code>#2455E6</code>) identifica la acción principal del panel. La
+        herramienta activa emplea <code>--selected</code> / <code>--selected-ink</code> y el Asistente IA destaca en
+        Cian Glaciar (<code>--ai</code> sobre <code>--ai-surface</code> con borde <code>--ai-border</code>).
       </p>
     </div>
     <div>
-      <h2>Espacio de trabajo</h2>
+      <h2>Fidelidad documental en ambos temas</h2>
       <p>
-        La navegación de páginas queda a la izquierda. El inspector derecho cambia según la herramienta. El zoom permanece
-        flotando junto al documento.
+        En modo Dark el lienzo cae a negro puro (<code>--canvas: #000000</code>), las barras usan <code>#0C0C0C</code> y
+        los paneles laterales <code>#101010</code>, mientras las hojas PDF mantienen intacto su papel original.
       </p>
     </div>
   </div>
@@ -104,7 +114,8 @@ import DensitySwitch from '../../DensitySwitch.astro';
     align-items: center;
     gap: 6px;
     padding: 9px 14px;
-    border-bottom: 1px solid var(--border);
+    background: var(--toolbar);
+    border-bottom: 1px solid var(--line);
     overflow-x: auto;
     scrollbar-width: thin;
   }
@@ -116,6 +127,7 @@ import DensitySwitch from '../../DensitySwitch.astro';
     border-radius: 7px;
     font-size: 13px;
     background: var(--raised);
+    border: 1px solid var(--line);
     color: var(--ink);
     white-space: nowrap;
   }
@@ -123,12 +135,12 @@ import DensitySwitch from '../../DensitySwitch.astro';
     height: 22px;
     width: 1px;
     flex: none;
-    background: var(--border);
+    background: var(--line);
     margin: 0 4px;
   }
   .pdf-layout {
     display: grid;
-    grid-template-columns: 148px minmax(0, 1fr) 256px;
+    grid-template-columns: 148px minmax(0, 1fr) 264px;
     height: clamp(465px, 56vh, 640px);
   }
   .pdf-pages,
@@ -136,35 +148,43 @@ import DensitySwitch from '../../DensitySwitch.astro';
     overflow: auto;
     padding: 15px;
     font-size: 13px;
+    background: var(--sidebar);
   }
   .pdf-pages {
-    border-right: 1px solid var(--border);
+    border-right: 1px solid var(--line);
   }
   .pdf-inspector {
-    border-left: 1px solid var(--border);
+    border-left: 1px solid var(--line);
   }
   .pdf-pages button.thumb-btn {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 6px;
-    padding: 6px;
-    margin: 10px auto;
+    padding: 8px;
+    margin: 8px auto;
     background: transparent;
-    border: 0;
+    border: 1px solid transparent;
+    border-radius: 10px;
     color: var(--muted);
     cursor: pointer;
+    transition: background-color 0.14s, color 0.14s;
+  }
+  .pdf-pages button.thumb-btn:hover {
+    background: var(--surface-hover);
+    color: var(--ink);
   }
   .pdf-pages button.thumb-btn.active {
-    color: var(--accent);
+    background: var(--selected);
+    color: var(--selected-ink);
   }
   .pdf-pages button.thumb-btn.active .pdf-sheet {
-    outline: 1.5px solid color-mix(in srgb, var(--focus) 65%, transparent);
-    outline-offset: 3px;
+    outline: 1.5px solid var(--focus);
+    outline-offset: 2px;
   }
   .pdf-stage {
     position: relative;
-    background: var(--raised);
+    background: var(--canvas);
     min-width: 0;
   }
   .pdf-viewport {
@@ -174,6 +194,7 @@ import DensitySwitch from '../../DensitySwitch.astro';
     display: flex;
     padding: 26px 24px 68px;
   }
+  /* Los documentos PDF conservan siempre su papel original en ambos temas */
   .pdf-sheet {
     container-type: inline-size;
     background: #F4F1E9;
@@ -184,7 +205,8 @@ import DensitySwitch from '../../DensitySwitch.astro';
     position: relative;
     text-align: left;
     flex: none;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(11, 16, 25, 0.14);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
   }
   .pdf-viewport .pdf-sheet {
     margin: auto;
@@ -241,7 +263,7 @@ import DensitySwitch from '../../DensitySwitch.astro';
     bottom: 14px;
     left: 50%;
     transform: translateX(-50%);
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.32);
   }
   .pdf-drop {
     display: grid;
@@ -250,8 +272,22 @@ import DensitySwitch from '../../DensitySwitch.astro';
     gap: 8px;
     padding: 20px 10px;
     border: 1px dashed var(--track);
+    background: var(--surface);
     border-radius: 12px;
     margin: 14px 0;
+  }
+  .pdf-ai-card {
+    padding: 12px;
+    border-radius: 10px;
+    background: var(--ai-surface);
+    border: 1px solid var(--ai-border);
+    margin: 12px 0;
+  }
+  .pdf-ai-title {
+    color: var(--ai);
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 6px;
   }
   @media (max-width: 900px) {
     .pdf-window {
@@ -266,7 +302,7 @@ import DensitySwitch from '../../DensitySwitch.astro';
       align-items: center;
       gap: 10px;
       border-right: 0;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--line);
     }
     .pdf-pages button.thumb-btn {
       margin: 0;
@@ -280,7 +316,7 @@ import DensitySwitch from '../../DensitySwitch.astro';
     }
     .pdf-inspector {
       border-left: 0;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid var(--line);
     }
   }
 </style>
@@ -299,7 +335,7 @@ import DensitySwitch from '../../DensitySwitch.astro';
       '',
       'El panel agrupa la familia, el tamaño y la alineación del texto.',
       'Permite elegir el idioma y el intervalo de páginas antes de reconocer el texto.',
-      'Las consultas se muestran junto al documento, sin cubrir la página.',
+      'Las consultas se muestran junto al documento sobre --ai-surface sin cubrir la página.',
     ];
 
     let page = 0;
@@ -319,6 +355,20 @@ import DensitySwitch from '../../DensitySwitch.astro';
     const prevBtn = document.getElementById('pdf-prev') as HTMLButtonElement | null;
     const nextBtn = document.getElementById('pdf-next') as HTMLButtonElement | null;
     const percentBtn = document.getElementById('pdf-zoom-reset');
+    const viewTabs = document.querySelectorAll<HTMLButtonElement>('[data-pdf-view]');
+
+    viewTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        viewTabs.forEach((other) => {
+          const active = other === tab;
+          other.classList.toggle('active', active);
+          other.setAttribute('aria-selected', String(active));
+        });
+        if (tab.dataset.pdfView === 'lotes') {
+          window.tinku?.toast('Vista Lotes · Pestaña activa con --nav-active');
+        }
+      });
+    });
 
     function paperHtml(i: number) {
       const imgTag = images[i]
@@ -387,6 +437,18 @@ import DensitySwitch from '../../DensitySwitch.astro';
       if (viewportEl) {
         viewportEl.innerHTML = paperHtml(page);
         applyZoom(0);
+        const reduced =
+          document.body.classList.contains('reduced') ||
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!reduced) {
+          viewportEl.firstElementChild?.animate(
+            [
+              { opacity: 0.72, transform: 'scale(0.985)' },
+              { opacity: 1, transform: 'scale(1)' },
+            ],
+            { duration: 160, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+          );
+        }
       }
 
       const inserted = images[page];
@@ -456,6 +518,46 @@ import DensitySwitch from '../../DensitySwitch.astro';
             images[page] = null;
             renderStage();
           });
+        } else if (tool === 4) {
+          inspectorEl.innerHTML = `
+            <h3 class="mb-1">${toolNames[tool]}</h3>
+            <small>Página ${page + 1} · Local</small>
+            <div class="pdf-ai-card">
+              <div class="pdf-ai-title">✦ Resumen IA de página 0${page + 1}</div>
+              <p class="text-xs !m-0 !text-ink">Identifica estructura tipográfica, contraste WCAG AA y jerarquía de marca sin modificar el PDF.</p>
+            </div>
+            <button type="button" class="t-btn primary full mb-2" id="pdf-ai-run">Resumir documento</button>
+            <button type="button" class="t-btn full" id="pdf-goto-image">Volver a Imagen</button>
+          `;
+          document.getElementById('pdf-ai-run')?.addEventListener('click', () => {
+            window.tinku?.toast('Resumen IA generado localmente');
+          });
+          document.getElementById('pdf-goto-image')?.addEventListener('click', () => {
+            tool = 1;
+            renderStage();
+          });
+        } else if (tool === 3) {
+          inspectorEl.innerHTML = `
+            <h3 class="mb-1">${toolNames[tool]}</h3>
+            <small>Páginas 01–03</small>
+            <hr>
+            <label class="t-label mb-3">
+              <span>Idioma de reconocimiento</span>
+              <select class="t-input w-full">
+                <option>Español</option>
+                <option>Inglés</option>
+              </select>
+            </label>
+            <button type="button" class="t-btn primary full mb-2" id="pdf-ocr-run">Ejecutar OCR</button>
+            <button type="button" class="t-btn full" id="pdf-goto-image">Ir a Imagen</button>
+          `;
+          document.getElementById('pdf-ocr-run')?.addEventListener('click', () => {
+            window.tinku?.toast('Reconocimiento OCR simulado · Páginas 01–03');
+          });
+          document.getElementById('pdf-goto-image')?.addEventListener('click', () => {
+            tool = 1;
+            renderStage();
+          });
         } else {
           const hint = tool === 0 && !inserted ? 'Elige Imagen para añadir un archivo de prueba.' : toolHints[tool];
           inspectorEl.innerHTML = `
@@ -463,7 +565,6 @@ import DensitySwitch from '../../DensitySwitch.astro';
             <small>Página ${page + 1}</small>
             <hr>
             <p class="text-xs mb-3">${hint}</p>
-            ${tool > 1 ? '<small class="block mb-4">Vista de diseño. Esta función se ejecuta en el binario nativo en Rust.</small>' : ''}
             <button type="button" class="t-btn full" id="pdf-goto-image">Ir a Imagen</button>
           `;
           document.getElementById('pdf-goto-image')?.addEventListener('click', () => {
@@ -551,5 +652,26 @@ import DensitySwitch from '../../DensitySwitch.astro';
     renderStage();
   }
 
-  document.addEventListener('astro:page-load', initPdfSection);
+  document.addEventListener('astro:page-load', () => {
+    const demo = document.querySelector('.pdf-window');
+    if (!demo) return;
+
+    const pending = new AbortController();
+    function startDemo() {
+      if (pending.signal.aborted) return;
+      pending.abort();
+      initPdfSection();
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some(({ isIntersecting }) => isIntersecting)) startDemo();
+    }, { rootMargin: '280px 0px' });
+    observer.observe(demo);
+    pending.signal.addEventListener('abort', () => observer.disconnect(), { once: true });
+
+    const options = { capture: true, signal: pending.signal };
+    demo.addEventListener('focusin', startDemo, options);
+    demo.addEventListener('click', startDemo, options);
+    document.addEventListener('astro:before-swap', () => pending.abort(), { once: true, signal: pending.signal });
+  });
 </script>

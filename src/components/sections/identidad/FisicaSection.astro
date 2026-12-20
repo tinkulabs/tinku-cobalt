@@ -1,6 +1,6 @@
 ---
-import { getImage } from 'astro:assets';
 import BrandPhoto from '../../BrandPhoto.astro';
+import BearTopography, { type BearScheme } from '../../BearTopography.astro';
 import Icon from '../../Icon.astro';
 import PhysicalGallery from '../../PhysicalGallery';
 import vaso from '../../../assets/branding/01-vaso.png';
@@ -11,7 +11,6 @@ import polera from '../../../assets/branding/05-polera.png';
 import bolsa from '../../../assets/branding/06-bolsa.png';
 import casacaModelo from '../../../assets/branding/07-casaca-modelo.png';
 import poloModelo from '../../../assets/branding/08-polo-modelo.png';
-import encuentro from '../../../assets/branding/09-encuentro.png';
 import chaquetaIngeniera from '../../../assets/branding/Ingeniera andina con chaqueta Tinku Labs.png';
 import parkaIngeniera from '../../../assets/branding/Ingeniera andina con parka naranja reflectante.png';
 import chaquetaIngeniero from '../../../assets/branding/Ingeniero peruano con chaqueta softshell Tinku Labs.png';
@@ -85,11 +84,17 @@ const workwearItems = [
   },
 ];
 
-const cobalto = await getImage({ src: encuentro, width: 1200, format: 'webp', quality: 88 });
-const patternVariants = [
-  { name: 'Cobalto', src: cobalto.src },
-  { name: 'Obsidiana', src: '/images/encuentro/obsidiana.svg' },
-  { name: 'Sillar', src: '/images/encuentro/sillar.svg' },
+const patternVariants: Array<{ name: string; scheme: BearScheme; svgHref: string }> = [
+  { name: 'Cobalto', scheme: 'cobalto', svgHref: '/images/oso-topografico/cobalto.svg' },
+  { name: 'Obsidiana', scheme: 'obsidiana', svgHref: '/images/oso-topografico/obsidiana.svg' },
+  { name: 'Pure Black', scheme: 'pure-black', svgHref: '/images/oso-topografico/pure-black.svg' },
+  { name: 'Sillar', scheme: 'sillar', svgHref: '/images/oso-topografico/sillar.svg' },
+];
+
+const miniLoopsVariants = [
+  { name: 'Anteojos · Cobalto', src: '/images/encuentro/cobalto.svg' },
+  { name: 'Anteojos · Obsidiana', src: '/images/encuentro/obsidiana.svg' },
+  { name: 'Anteojos · Sillar', src: '/images/encuentro/sillar.svg' },
 ];
 ---
 
@@ -107,13 +112,13 @@ const patternVariants = [
     </a>
   </div>
 
-  <PhysicalGallery client:load>
+  <PhysicalGallery client:visible={{ rootMargin: '560px' }}>
     <div aria-labelledby="coleccion">
-      <h2 id="coleccion">Colección Tinku Cobalt</h2>
+      <h2 id="coleccion" data-scroll-reveal>Colección Tinku Cobalt</h2>
       <p>Selecciona una pieza para verla en grande.</p>
       <div class="grid grid-cols-1 gap-4 mt-4 sm:grid-cols-2 xl:grid-cols-3">
         {physicalItems.map((item) => (
-          <article class="relative flex flex-col overflow-hidden rounded-2xl border border-border bg-surface">
+          <article data-scroll-reveal class="relative flex flex-col overflow-hidden rounded-2xl border border-border bg-surface">
             <BrandPhoto
               image={item.image}
               alt={item.alt}
@@ -134,11 +139,11 @@ const patternVariants = [
     </div>
 
     <div aria-labelledby="ropa-de-trabajo">
-      <h2 id="ropa-de-trabajo">Ropa de trabajo</h2>
+      <h2 id="ropa-de-trabajo" data-scroll-reveal>Ropa de trabajo</h2>
       <p>La firma de Tinku Labs aplicada a chaquetas técnicas y parkas reflectantes.</p>
       <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {workwearItems.map(({ image, name, alt }) => (
-          <article class="relative overflow-hidden rounded-2xl border border-border bg-surface">
+          <article data-scroll-reveal class="relative overflow-hidden rounded-2xl border border-border bg-surface">
             <BrandPhoto
               {image}
               {alt}
@@ -212,34 +217,76 @@ const patternVariants = [
     </div>
   </PhysicalGallery>
 
-  <h2 id="patron-encuentro">Variantes del patrón · Encuentro</h2>
+  <h2 id="patron-encuentro">Variantes cromáticas · Relieve del Oso y Anteojos</h2>
   <p>
-    Las líneas rodean los anteojos y se juntan en el centro. Úsalas a gran escala en forros, empaques o portadas. Mantén
-    el bordado del pecho libre de líneas finas.
+    Las 10 líneas concéntricas parten de la cabeza del oso y convergen en los anteojos en forma de <strong>T</strong>.
+    Úsalas a gran escala en portadas, forros o empaques, y reserva el bordado del pecho libre de trazos finos.
   </p>
 
-  <img
-    id="encuentro-stage"
-    class="t-plate my-5 shadow-xl"
-    src={patternVariants[0].src}
-    width={cobalto.attributes.width}
-    height={cobalto.attributes.height}
-    alt="Curvas topográficas Encuentro unidas en el centro"
-    loading="lazy"
-    decoding="async"
-  />
+  <div data-scroll-reveal class="my-5 shadow-xl rounded-2xl overflow-hidden">
+    <BearTopography id="encuentro-stage" variant="stage" scheme="cobalto" animated={true} />
+  </div>
 
-  <div class="t-group" role="group" aria-label="Variante del patrón Encuentro">
-    {patternVariants.map(({ name, src }, index) => (
-      <button
-        type="button"
-        class:list={['t-btn', { active: index === 0 }]}
-        data-pattern-variant={src}
-        aria-pressed={index === 0 ? 'true' : 'false'}
+  <div class="flex items-center justify-between gap-4 flex-wrap mb-5">
+    <div class="t-group" role="group" aria-label="Variante cromática del relieve del oso">
+      {patternVariants.map(({ name, scheme, svgHref }, index) => (
+        <button
+          type="button"
+          class:list={['t-btn', { active: index === 0 }]}
+          data-pattern-scheme={scheme}
+          data-pattern-href={svgHref}
+          aria-pressed={index === 0 ? 'true' : 'false'}
+        >
+          {name}
+        </button>
+      ))}
+    </div>
+
+    <div class="flex items-center gap-4 flex-wrap">
+      <label class="t-check text-xs">
+        <input id="bear-stage-anim-toggle" type="checkbox" class="t-switch" role="switch" checked />
+        <span>Animar cotas</span>
+      </label>
+      <a
+        id="bear-stage-download"
+        href={patternVariants[0].svgHref}
+        target="_blank"
+        rel="noopener"
+        class="t-btn text-xs"
       >
-        {name}
-      </button>
-    ))}
+        Abrir SVG <Icon name="arrow-up-right" size={14} />
+      </a>
+    </div>
+  </div>
+
+  <div class="t-box mb-6">
+    <div class="flex items-center justify-between gap-2 flex-wrap mb-3">
+      <h3 class="!m-0 text-sm">Variante reducida · Ojos del oso (bandas, tazas y etiquetas)</h3>
+      <small class="text-xs text-muted">SVG horizontales compactos</small>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-[680px]">
+      {miniLoopsVariants.map((item) => (
+        <a
+          href={item.src}
+          target="_blank"
+          rel="noopener"
+          class="group block no-underline rounded-xl overflow-hidden border border-line bg-raised p-2 hover:border-line-strong transition-colors"
+        >
+          <img
+            src={item.src}
+            width="1000"
+            height="600"
+            alt={item.name}
+            loading="lazy"
+            class="w-full h-auto rounded-lg block"
+          />
+          <div class="mt-1.5 px-1 flex items-center justify-between text-[11px] text-muted group-hover:text-ink">
+            <span>{item.name}</span>
+            <Icon name="arrow-up-right" size={12} />
+          </div>
+        </a>
+      ))}
+    </div>
   </div>
 
   <h2>Antes de producir</h2>
@@ -280,22 +327,32 @@ const patternVariants = [
 
 <script>
   function initPhysicalIdentity() {
-    const stage = document.querySelector<HTMLImageElement>('#encuentro-stage');
+    const stage = document.querySelector<HTMLElement>('#encuentro-stage');
     if (!stage) return;
 
-    const buttons = document.querySelectorAll<HTMLButtonElement>('[data-pattern-variant]');
+    const downloadLink = document.querySelector<HTMLAnchorElement>('#bear-stage-download');
+    const animToggle = document.querySelector<HTMLInputElement>('#bear-stage-anim-toggle');
+    const buttons = document.querySelectorAll<HTMLButtonElement>('[data-pattern-scheme]');
+
     buttons.forEach((button) => {
       button.addEventListener('click', () => {
-        const src = button.dataset.patternVariant;
-        if (!src) return;
+        const scheme = button.dataset.patternScheme;
+        if (!scheme) return;
 
-        stage.src = src;
+        stage.dataset.bearScheme = scheme;
+        if (downloadLink && button.dataset.patternHref) {
+          downloadLink.href = button.dataset.patternHref;
+        }
         buttons.forEach((variant) => {
           const selected = variant === button;
           variant.classList.toggle('active', selected);
           variant.setAttribute('aria-pressed', String(selected));
         });
       });
+    });
+
+    animToggle?.addEventListener('change', () => {
+      stage.dataset.bearAnimated = animToggle.checked ? 'true' : 'false';
     });
   }
 

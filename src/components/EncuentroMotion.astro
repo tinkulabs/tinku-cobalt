@@ -2,21 +2,32 @@
 import { encuentroPaths } from '../data/tokens';
 
 interface Props {
-  variant?: 'hero' | 'sample';
+  variant?: 'hero' | 'sample' | 'mini' | 'watermark';
+  scheme?: 'cobalto' | 'obsidiana' | 'sillar';
+  animated?: boolean;
 }
 
-const { variant = 'hero' } = Astro.props;
+const {
+  variant = 'hero',
+  scheme = 'cobalto',
+  animated = true,
+} = Astro.props;
 ---
 
-<div class:list={['encuentro-motion', variant]} aria-hidden="true">
+<div
+  class:list={['encuentro-motion', variant]}
+  data-encuentro-scheme={scheme}
+  data-encuentro-animated={animated ? 'true' : 'false'}
+  aria-hidden="true"
+>
   <svg
     width="1000"
     height="600"
     viewBox="-24 -24 1048 648"
-    preserveAspectRatio="xMaxYMax meet"
+    preserveAspectRatio={variant === 'hero' ? 'xMaxYMax meet' : 'xMidYMid meet'}
     fill="none"
-    stroke="#F4F1E9"
-    stroke-width="3"
+    stroke="currentColor"
+    stroke-width={variant === 'mini' || variant === 'watermark' ? '4' : '3'}
   >
     {encuentroPaths.map((path, index) => (
       <path d={path} style={`--wave-delay: ${index * 220}ms;`} />
@@ -28,26 +39,60 @@ const { variant = 'hero' } = Astro.props;
   .encuentro-motion {
     display: flex;
     align-items: center;
+    justify-content: center;
     pointer-events: none;
+  }
+
+  .encuentro-motion[data-encuentro-scheme="cobalto"] {
+    --enc-bg: #2455E6;
+    --enc-stroke: #F4F1E9;
+  }
+
+  .encuentro-motion[data-encuentro-scheme="obsidiana"] {
+    --enc-bg: #0B1019;
+    --enc-stroke: #73DCFF;
+  }
+
+  .encuentro-motion[data-encuentro-scheme="sillar"] {
+    --enc-bg: #F4F1E9;
+    --enc-stroke: #2455E6;
   }
 
   .hero {
     position: absolute;
     inset: 0 0 0 auto;
     width: 58%;
+    color: #F4F1E9;
     mask-image: linear-gradient(90deg, transparent, #000 38%);
     opacity: 0.75;
   }
 
-  .sample {
-    aspect-ratio: 1619 / 971;
+  .sample,
+  .mini {
+    aspect-ratio: 16 / 10;
+    width: 100%;
     overflow: hidden;
-    border: 1px solid var(--border);
+    border: 1px solid var(--line);
     border-radius: 16px;
-    background: #2455E6;
+    background: var(--enc-bg);
+    color: var(--enc-stroke);
   }
 
-  .sample svg {
+  .mini {
+    border-radius: 12px;
+  }
+
+  .watermark {
+    width: 128px;
+    height: 76px;
+    color: var(--accent);
+    opacity: 0.32;
+  }
+
+  .sample svg,
+  .mini svg,
+  .watermark svg {
+    width: 100%;
     height: 100%;
   }
 
@@ -60,19 +105,21 @@ const { variant = 'hero' } = Astro.props;
   path {
     transform-origin: center;
     transform-box: view-box;
-    stroke-opacity: 0.72;
+    stroke-opacity: 0.78;
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    path {
+    .encuentro-motion[data-encuentro-animated="true"][data-motion-visible] path {
       animation: encuentro-wave 6s ease-in-out var(--wave-delay) infinite;
     }
   }
 
   @keyframes encuentro-wave {
-    0%, 72%, 100% {
+    0%,
+    72%,
+    100% {
       transform: scale(1);
-      stroke-opacity: 0.62;
+      stroke-opacity: 0.58;
     }
 
     28% {
@@ -82,7 +129,7 @@ const { variant = 'hero' } = Astro.props;
 
     52% {
       transform: scale(0.995, 0.98);
-      stroke-opacity: 0.48;
+      stroke-opacity: 0.44;
     }
   }
 

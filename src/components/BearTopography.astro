@@ -1,0 +1,166 @@
+---
+import { bearTopographyPaths } from '../data/tokens';
+
+export type BearScheme = 'cobalto' | 'obsidiana' | 'pure-black' | 'sillar';
+
+interface Props {
+  variant?: 'hero' | 'hero-compact' | 'sample' | 'stage';
+  scheme?: BearScheme;
+  animated?: boolean;
+  id?: string;
+}
+
+const {
+  variant = 'hero',
+  scheme = 'cobalto',
+  animated = true,
+  id,
+} = Astro.props;
+
+const isPlate = variant === 'sample' || variant === 'stage';
+const viewBox = isPlate ? '-215 -34 940 568' : '0 0 510 500';
+---
+
+<div
+  id={id}
+  class:list={['bear-topo', variant]}
+  data-bear-scheme={scheme}
+  data-bear-animated={animated ? 'true' : 'false'}
+  aria-hidden={isPlate ? undefined : 'true'}
+>
+  <svg
+    viewBox={viewBox}
+    preserveAspectRatio={isPlate ? 'xMidYMid meet' : 'xMaxYMid meet'}
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.65"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    {bearTopographyPaths.map((path, index) => (
+      <path d={path} pathLength={variant === 'hero' ? 1 : undefined} style={`animation-delay: ${-(index * 0.4).toFixed(1)}s;`} />
+    ))}
+  </svg>
+</div>
+
+<style>
+  .bear-topo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    transition: background-color 0.24s ease, color 0.24s ease, border-color 0.24s ease;
+  }
+
+  .bear-topo[data-bear-scheme="cobalto"] {
+    --topo-bg: #2455E6;
+    --topo-stroke: #F4F1E9;
+  }
+
+  .bear-topo[data-bear-scheme="obsidiana"] {
+    --topo-bg: #0B1019;
+    --topo-stroke: #73DCFF;
+  }
+
+  .bear-topo[data-bear-scheme="pure-black"] {
+    --topo-bg: #000000;
+    --topo-stroke: #F5F7FA;
+  }
+
+  .bear-topo[data-bear-scheme="sillar"] {
+    --topo-bg: #F4F1E9;
+    --topo-stroke: #2455E6;
+  }
+
+  /* Main Landing Hero */
+  .hero {
+    color: var(--topo-stroke);
+    opacity: 0.82;
+  }
+
+  .hero svg {
+    width: 100%;
+    height: auto;
+  }
+
+  /* Subpage .t-hero Banners (/desktop, /web, /mobile) */
+  .hero-compact {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 48%;
+    height: 100%;
+    z-index: -1;
+    justify-content: flex-end;
+    padding-right: clamp(10px, 2.2vw, 32px);
+    color: #F4F1E9;
+    mask-image: linear-gradient(90deg, transparent 0%, #000 30%);
+    opacity: 0.72;
+  }
+
+  .hero-compact svg {
+    width: auto;
+    height: 106%;
+    max-width: 100%;
+  }
+
+  /* Side-by-side Sample & Full Interactive Stage */
+  .sample,
+  .stage {
+    aspect-ratio: 16 / 10;
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background-color: var(--topo-bg);
+    color: var(--topo-stroke);
+  }
+
+  .stage {
+    aspect-ratio: 16 / 9;
+  }
+
+  .sample svg,
+  .stage svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  path {
+    transform-origin: 255px 258px;
+    transform-box: view-box;
+    stroke-opacity: 0.86;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .bear-topo[data-bear-animated="true"][data-motion-visible] path {
+      animation: bear-topo-pulse 4s ease-in-out infinite;
+    }
+  }
+
+  @keyframes bear-topo-pulse {
+    0%,
+    100% {
+      transform: scale(1);
+      stroke-opacity: 0.42;
+    }
+    45% {
+      transform: scale(1.024);
+      stroke-opacity: 1;
+    }
+    72% {
+      transform: scale(0.992);
+      stroke-opacity: 0.56;
+    }
+  }
+
+  @media (max-width: 740px) {
+    .hero-compact {
+      width: 100%;
+      height: 168px;
+      top: auto;
+      justify-content: center;
+      padding-right: 0;
+      mask-image: linear-gradient(transparent, #000 28%);
+    }
+  }
+</style>

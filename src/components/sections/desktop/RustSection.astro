@@ -2,15 +2,41 @@
 import Icon from '../../Icon.astro';
 import CodeBlock from '../../CodeBlock.astro';
 import {
+  aiMandatoryRules,
+  forbiddenDarkSurfaceColors,
   generateRustTokensModule,
   rustSvgSnippet,
   rustUsageSnippet,
 } from '../../../data/tokens';
 
 const cargoSnippet = `[dependencies]
-iced = { version = "0.14", features = ["svg"] }`;
+iced = { version = "0.14", features = ["svg", "tokio"] }`;
+
+const skillsInstallSnippet = `git clone https://github.com/tinkulabs/tinkulabs-rust-skills.git
+Set-Location tinkulabs-rust-skills
+$skills = Join-Path $HOME '.agents/skills'
+New-Item -ItemType Directory -Force -Path $skills | Out-Null
+Copy-Item -LiteralPath 'skills/rust-project-structuring' -Destination (Join-Path $skills 'rust-project-structuring') -Recurse -Force
+Copy-Item -LiteralPath 'skills/tinku-iced-ui' -Destination (Join-Path $skills 'tinku-iced-ui') -Recurse -Force`;
 
 const rustTokensSource = generateRustTokensModule();
+
+const aiAgentPrompt = `Implementa la interfaz en Rust + iced 0.14 siguiendo estrictamente el sistema de diseño Tinku Cobalt Desktop (variante Tinku Pure Black).
+
+Fuentes de verdad obligatorias:
+- https://design.tinkulabs.com/desktop/design-tokens.json
+- https://design.tinkulabs.com/desktop/tinku.rs
+- https://design.tinkulabs.com/desktop/AI-GUIDELINES.md
+- https://design.tinkulabs.com/desktop/llms.txt
+- Agent Skills: https://github.com/tinkulabs/tinkulabs-rust-skills (rust-project-structuring y tinku-iced-ui)
+
+Reglas innegociables:
+1. Centraliza todos los colores en crates/desktop/src/theme.rs o tinku.rs y consume únicamente tokens semánticos mediante SemanticPalette.
+2. Prohibido escribir colores HEX hardcodeados en vistas o componentes, ni usar colores predeterminados de iced cuando exista un token de Tinku.
+3. En modo Dark, usa #000000 para --background y --canvas, y grises neutros puros (#0C0C0C toolbar, #101010 surface/sidebar, #191919 raised, #292929 line). Prohibido usar #0D1117, #111824, #161B22, #192231, #283344, #192D59, #102936 o #0B1019 en superficies oscuras generales.
+4. Reserva #2455E6 (--primary) para acciones principales y #73DCFF / #036A89 (--ai) para funciones de IA.
+5. Usa --nav-active / --nav-active-ink para navegación activa (blanco #F5F7FA con texto #0B1019 en Dark; cobalto suave #E4ECFF con texto #193EBC en Light).
+6. Mantén la barra superior integrada de 46 px, el recorrido explícito de foco por teclado (Tab / Shift+Tab / Enter / Esc), el color original de documentos PDF en ambos temas y cero degradados o sombras azuladas.`;
 ---
 
 <section id="rust" data-spy-section="rust" data-spy-label="Rust e iced" class="docs-spy-section">
@@ -18,45 +44,240 @@ const rustTokensSource = generateRustTokensModule();
     <div>
       <h2 class="t-section-title">Rust e iced</h2>
       <p>
-        Usa SVG locales y constantes RGB tipadas para mantener tus apps de escritorio disponibles sin conexión, con
-        arranque instantáneo y sin ejecutar Node ni un navegador incrustado.
+        Arquitectura nativa en <strong>Rust + iced 0.14</strong> con arranque instantáneo, ejecución local sin red,
+        skills oficiales para agentes y paleta tipada derivada de <code>design-tokens.json</code>.
       </p>
+    </div>
+    <div class="flex items-center gap-2 flex-wrap">
+      <a href="#rust-skills" class="t-btn">
+        <Icon name="terminal-2" size={15} /> Agent Skills
+      </a>
+      <a href="#ai-rules" class="t-btn">
+        <Icon name="shield-check" size={15} /> AI Implementation Rules
+      </a>
     </div>
   </div>
 
-  <h2>1. Activa el soporte SVG en Cargo.toml</h2>
+  <!-- AGENT SKILLS INTEGRATION -->
+  <div id="rust-skills" class="scroll-mt-24 mb-8">
+    <div class="flex items-center justify-between gap-3 flex-wrap mb-2">
+      <h2 class="!m-0">1. Agent Skills oficiales (<code>tinkulabs-rust-skills</code>)</h2>
+      <a
+        href="https://github.com/tinkulabs/tinkulabs-rust-skills"
+        target="_blank"
+        rel="noopener"
+        class="t-btn text-xs"
+      >
+        <Icon name="code" size={14} /> GitHub · tinkulabs-rust-skills
+        <Icon name="arrow-up-right" size={14} />
+      </a>
+    </div>
+    <p>
+      Paquetes ligeros y de bajo consumo de tokens compatibles con <strong>Codex</strong>, <strong>Claude Code</strong>,
+      <strong>OpenCode</strong>, <strong>Cursor</strong> y <strong>Antigravity</strong> bajo
+      <code>~/.agents/skills/</code>:
+    </p>
+
+    <div class="t-cols my-4">
+      <div class="t-box">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <code class="text-xs font-semibold !text-ink">$rust-project-structuring</code>
+          <span class="t-badge active">Inicialización</span>
+        </div>
+        <p class="!m-0 text-xs leading-relaxed">
+          Genera el Cargo Workspace de 3 crates (<code>crates/desktop</code> con Iced 0.14,
+          <code>crates/engine</code> de dominio puro sin UI y <code>crates/platform</code> para rutas/TOML/logs), barra
+          integrada de <code>46 px</code> en Windows, modo invitado offline y test automático de contraste WCAG AA.
+        </p>
+      </div>
+
+      <div class="t-box">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <code class="text-xs font-semibold !text-ink">$tinku-iced-ui</code>
+          <span class="t-badge ai">Interfaz · Pure Black</span>
+        </div>
+        <p class="!m-0 text-xs leading-relaxed">
+          Guía concreta para diseñar nuevas pantallas, barras de herramientas, inspectores, estados vacíos/progreso y
+          paneles de IA consumiendo los 34 tokens semánticos y coordinando el foco explícito por teclado
+          (<code>Tab</code> / <code>Shift+Tab</code> / <code>Esc</code>).
+        </p>
+      </div>
+    </div>
+
+    <CodeBlock code={skillsInstallSnippet} label="Instalación en ~/.agents/skills (PowerShell)" />
+  </div>
+
+  <h2>2. Dependencias base en Cargo.toml</h2>
   <p>
-    Ejemplo para <code>iced 0.14</code>. Si ya tienes otras características habilitadas (como <code>tokio</code> o
-    <code>canvas</code>), agrega <code>"svg"</code> a tu lista existente.
+    Habilita <code>"svg"</code> para iconografía vectorial local y <code>"tokio"</code> para ejecutar lectura de
+    archivos, OCR o codificación fuera del hilo de interfaz.
   </p>
   <div class="mt-3">
     <CodeBlock code={cargoSnippet} label="Cargo.toml" />
   </div>
 
-  <h2>2. Inserta iconos SVG locales en el ejecutable</h2>
+  <h2>3. Iconos SVG locales sin asignaciones por frame</h2>
   <p>
-    Copia el código SVG desde <a href="#iconos">Iconografía</a> y guárdalo en la carpeta <code>assets/</code>
-    junto a <code>src/</code>. Al reemplazar <code>currentColor</code> antes de crear el <code>Handle</code>, el trazo se adapta
-    automáticamente a modo oscuro o claro.
+    Copia los SVG desde <a href="#iconos">Iconografía</a> (o el oso oficial desde
+    <a href="/images/tinku-bear.svg" target="_blank" rel="noopener"><code>/images/tinku-bear.svg</code></a>) en
+    <code>assets/</code>. Usa <code>LazyLock&lt;svg::Handle&gt;</code> y aplica el token semántico <code>icon</code>
+    mediante <code>svg::Style</code> sin clonar cadenas en cada fotograma.
   </p>
   <div class="mt-3">
-    <CodeBlock code={rustSvgSnippet} label="src/icons.rs" />
+    <CodeBlock code={rustSvgSnippet} label="crates/desktop/src/icons.rs" />
   </div>
 
-  <h2>3. Aplica el módulo de tokens tinku.rs</h2>
+  <h2>4. Estiliza componentes con tokens semánticos</h2>
   <p>
-    Copia <code>tinku.rs</code> dentro de <code>src/</code> y declara <code>mod tinku;</code>. Usa
-    <code>tinku::dark::PRIMARY</code> o <code>tinku::light::PRIMARY</code> según el tema activo en el estado de tu
-    aplicación.
+    Consume siempre <code>tinku::palette(mode)</code> para botones principales, pestañas de navegación activa (blanco en
+    Dark / cobalto suave en Light), superficies neutras y paneles de Inteligencia Artificial.
   </p>
   <div class="mt-3">
-    <CodeBlock code={rustUsageSnippet} label="src/theme.rs" />
+    <CodeBlock code={rustUsageSnippet} label="crates/desktop/src/theme.rs" />
   </div>
 
-  <h2>Código completo de tinku.rs</h2>
-  <p>Generado directamente desde la misma fuente de tokens que esta documentación.</p>
+  <h2>5. Módulo completo tinku.rs (con test WCAG AA)</h2>
+  <p>
+    Generado desde <a href="/desktop/design-tokens.json" target="_blank" rel="noopener"><code>design-tokens.json</code></a>
+    y disponible para descarga directa en
+    <a href="/desktop/tinku.rs" target="_blank" rel="noopener"><code>/desktop/tinku.rs</code></a>. Incluye verificación
+    unitaria con <code>Color::relative_contrast</code> para validar contraste en <code>cargo test</code>.
+  </p>
   <div class="mt-3">
-    <CodeBlock code={rustTokensSource} label="src/tinku.rs" />
+    <CodeBlock code={rustTokensSource} label="crates/desktop/src/tinku.rs" />
+  </div>
+
+  <!-- AI IMPLEMENTATION RULES -->
+  <div id="ai-rules" class="mt-12 pt-8 border-t border-line scroll-mt-24">
+    <div class="flex items-start justify-between gap-4 flex-wrap mb-4">
+      <div>
+        <div class="mb-2 flex items-center gap-2 flex-wrap">
+          <span class="t-badge active">Especificación para Agentes IA</span>
+          <span class="t-badge">Codex · Claude · Gemini · OpenCode · Cursor</span>
+        </div>
+        <h2 class="!m-0 text-2xl font-brand font-bold tracking-tight">AI Implementation Rules</h2>
+        <p class="mt-2">
+          Reglas obligatorias y artefactos crudos legibles por máquina para implementar ambos temas en
+          <strong>Rust + iced</strong> sin interpretar ni inventar colores.
+        </p>
+      </div>
+    </div>
+
+    <!-- Machine-readable source links (4 endpoints) -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 my-5">
+      <a
+        href="/desktop/design-tokens.json"
+        target="_blank"
+        rel="noopener"
+        class="t-box !p-4 no-underline hover:border-line-strong transition-colors flex flex-col justify-between gap-2"
+      >
+        <div class="flex items-center justify-between gap-2">
+          <span class="inline-flex items-center gap-2 font-mono text-xs font-semibold text-ink">
+            <Icon name="file-code" size={16} /> design-tokens.json
+          </span>
+          <Icon name="arrow-up-right" size={14} />
+        </div>
+        <p class="!m-0 text-xs">
+          Fuente única JSON con variables base, escalas 0–9 y los 34 tokens Light/Dark.
+        </p>
+      </a>
+
+      <a
+        href="/desktop/tinku.rs"
+        target="_blank"
+        rel="noopener"
+        class="t-box !p-4 no-underline hover:border-line-strong transition-colors flex flex-col justify-between gap-2"
+      >
+        <div class="flex items-center justify-between gap-2">
+          <span class="inline-flex items-center gap-2 font-mono text-xs font-semibold text-ink">
+            <Icon name="brand-rust" size={16} /> tinku.rs
+          </span>
+          <Icon name="arrow-up-right" size={14} />
+        </div>
+        <p class="!m-0 text-xs">
+          Módulo Rust crudo con <code>SemanticPalette</code> y test unitario WCAG AA para <code>curl</code>.
+        </p>
+      </a>
+
+      <a
+        href="/desktop/AI-GUIDELINES.md"
+        target="_blank"
+        rel="noopener"
+        class="t-box !p-4 no-underline hover:border-line-strong transition-colors flex flex-col justify-between gap-2"
+      >
+        <div class="flex items-center justify-between gap-2">
+          <span class="inline-flex items-center gap-2 font-mono text-xs font-semibold text-ink">
+            <Icon name="shield-check" size={16} /> AI-GUIDELINES.md
+          </span>
+          <Icon name="arrow-up-right" size={14} />
+        </div>
+        <p class="!m-0 text-xs">
+          Contrato técnico en Markdown con estados de widgets, barra de 46 px y colores prohibidos.
+        </p>
+      </a>
+
+      <a
+        href="/desktop/llms.txt"
+        target="_blank"
+        rel="noopener"
+        class="t-box !p-4 no-underline hover:border-line-strong transition-colors flex flex-col justify-between gap-2"
+      >
+        <div class="flex items-center justify-between gap-2">
+          <span class="inline-flex items-center gap-2 font-mono text-xs font-semibold text-ink">
+            <Icon name="terminal-2" size={16} /> llms.txt
+          </span>
+          <Icon name="arrow-up-right" size={14} />
+        </div>
+        <p class="!m-0 text-xs">
+          Índice ultracompacto para LLMs con tokens, reglas y enlaces multiplataforma.
+        </p>
+      </a>
+    </div>
+
+    <div class="t-cols mt-5">
+      <div class="t-box">
+        <h3>Reglas obligatorias de implementación</h3>
+        <ul class="space-y-2.5 list-none p-0 m-0 text-[13px] text-ink">
+          {aiMandatoryRules.map((rule) => (
+            <li class="flex items-start gap-2.5">
+              <span class="mt-0.5 shrink-0" style="color: var(--success);">
+                <Icon name="check" size={15} />
+              </span>
+              <span>{rule}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="t-box flex flex-col justify-between">
+        <div>
+          <h3>Colores prohibidos en superficies Dark</h3>
+          <p class="!mt-0 mb-3 text-xs">
+            Estos valores pueden conservarse en variables corporativas o en la escala <code>brand</code> cuando
+            corresponda, pero quedan estrictamente excluidos de las superficies generales del modo Dark:
+          </p>
+          <div>
+            {forbiddenDarkSurfaceColors.map((item) => (
+              <div class="t-spec text-xs">
+                <span class="inline-flex items-center gap-2.5">
+                  <span
+                    class="w-4 h-4 rounded border border-line shrink-0"
+                    style={`background-color: ${item.hex};`}
+                    aria-hidden="true"
+                  />
+                  <code class="font-mono font-semibold !text-danger">{item.hex}</code>
+                </span>
+                <span class="text-muted text-right">{item.reason}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-5">
+      <CodeBlock code={aiAgentPrompt} label="Prompt de referencia para agentes IA (Rust + iced)" />
+    </div>
   </div>
 
   <div class="t-box mt-6">

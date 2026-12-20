@@ -8,6 +8,9 @@ const site = process.env.SITE_URL?.trim() || 'https://design.tinkulabs.com';
 export default defineConfig({
   site,
   trailingSlash: 'never',
+  prefetch: {
+    prefetchAll: false,
+  },
   redirects: {
     '/identidad/fisica': '/identidad#fisica',
     '/identidad/desktop': '/identidad#desktop',
@@ -21,6 +24,7 @@ export default defineConfig({
     '/desktop/pdf': '/desktop#pdf',
     '/desktop/patrones': '/desktop#patrones',
     '/desktop/rust': '/desktop#rust',
+    '/desktop/ai-rules': '/desktop#ai-rules',
   },
   integrations: [react(), sitemap()],
   vite: {

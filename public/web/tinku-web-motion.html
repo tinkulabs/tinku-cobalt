@@ -1,0 +1,816 @@
+<!doctype html>
+<html lang="es" data-theme="dark" data-profile="landing">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Movimiento y narrativa · Tinku Web</title>
+  <meta name="description" content="Referencia interactiva para el sistema Tinku Web: portada de tres escenas, contornos, capítulos y parallax.">
+  <link rel="stylesheet" href="./landing.css">
+  <noscript><style>.travel { display:none }</style></noscript>
+  <script>
+    const root = document.documentElement;
+    const preview = new URLSearchParams(location.search).has('preview');
+    if (preview) root.classList.add('preview');
+    try {
+      root.dataset.theme = localStorage.getItem('tinkuTheme') === 'light' ? 'light' : 'dark';
+    } catch {}
+  </script>
+  <style>
+    :root {
+      --wrap:min(87%,1320px); --header:84px; --ease:cubic-bezier(.22,1,.36,1);
+      --sans:Inter,system-ui,sans-serif; --brand:"Space Grotesk",var(--sans);
+      --title:500; --display:var(--sans); --tracking:-.06em; --leading:1.02;
+    }
+    [data-profile=web] {
+      --wrap:min(87%,1260px); --brand:Poppins,var(--sans); --display:var(--brand);
+      --title:700; --tracking:-.04em; --leading:1.06;
+    }
+    * { box-sizing:border-box }
+    body,h1,h2,h3,p,ol { margin:0; padding:0 }
+    body { background:var(--background); color:var(--ink); font:400 1rem/1.58 var(--sans) }
+    [hidden] { display:none!important }
+    a,button,select { color:inherit; text-decoration:none; font:inherit; cursor:pointer }
+    button,select { background:none; padding:0; border:0 }
+    :focus-visible { outline:2px solid var(--focus); outline-offset:3px }
+    .wrap { width:var(--wrap); margin-inline:auto }
+    .row { display:flex; align-items:center; gap:1rem; justify-content:space-between }
+    .button {
+      display:inline-flex; align-items:center; justify-content:center; gap:.65rem;
+      min-height:44px; padding:.55rem 1.15rem; border-radius:.8rem;
+      background:var(--primary); color:var(--on-primary); font-size:.94rem; font-weight:600;
+      transition:background-color .18s;
+    }
+    .button:hover { background:var(--primary-hover) }
+    .button:active { background:var(--primary-pressed) }
+    .button span { display:inline-block; transition:transform .3s var(--ease) }
+    .button:is(:hover,:focus-visible) span { transform:rotate(45deg) }
+    .bar { position:fixed; inset:0 0 auto; z-index:5; background:color-mix(in srgb,var(--background) var(--bar,100%),transparent); border-bottom:1px solid color-mix(in srgb,var(--line) var(--bar,100%),transparent) }
+    .bar .wrap { height:var(--header); font-size:.875rem; font-weight:500 }
+    .wordmark { font:700 1.32rem var(--brand); letter-spacing:-.045em; white-space:nowrap }
+    .wordmark small { font:500 .84rem var(--sans); color:var(--muted); letter-spacing:0; margin-left:.7rem }
+    .tools { display:flex; align-items:center; gap:clamp(.7rem,2vw,2rem) }
+    .tools > * { display:inline-flex; align-items:center; min-height:44px; gap:.45rem }
+    .tools button:hover,.tools a:hover,footer a:hover { color:var(--accent) }
+    .tools select { height:38px; border:1px solid var(--line-strong); border-radius:.65rem; padding:0 .55rem; background:var(--surface) }
+    .tools input { accent-color:var(--primary); width:1rem; height:1rem }
+    .tools label { cursor:pointer; white-space:nowrap }
+    .compact { display:none }
+    .label { font-size:.85rem; font-weight:600; display:flex; align-items:center; gap:.65rem; color:var(--accent) }
+    .label::before { content:""; width:1.5rem; height:1px; background:currentColor }
+    h1,h2,.bridge { font-family:var(--display); font-weight:var(--title); line-height:var(--leading); letter-spacing:var(--tracking); text-wrap:balance }
+    h1 { font-size:clamp(3rem,min(6vw,10svh),5.75rem) }
+    h2 { font-size:clamp(2.45rem,4.4vw,4.5rem) }
+    h1 span,h2 span { color:var(--accent) }
+    p { color:var(--muted); text-wrap:pretty; max-width:29rem }
+    .hero { --paper:var(--background); --art:var(--ink); background:var(--paper); position:relative }
+    [data-theme=light] .hero { --art:var(--primary) }
+    [data-profile=web] .hero {
+      --paper:var(--primary); --ink:var(--on-primary); --art:var(--on-primary);
+      --muted:var(--sillar); --accent:var(--sillar); --focus:var(--sillar); color:var(--ink)
+    }
+    [data-profile=web] .hero .button { background:var(--sillar); color:var(--obsidian) }
+    [data-profile=web] .hero .button:hover { background:var(--on-primary) }
+    .frame { position:relative; isolation:isolate; overflow:clip; min-height:100svh; display:grid; align-items:center; padding:calc(var(--header) + 2rem) 0 5rem }
+    .intro { position:relative; z-index:1; width:fit-content }
+    .intro .label { margin-bottom:1.35rem }
+    .intro p { margin:1.45rem 0 1.9rem; font-size:clamp(1rem,1.25vw,1.2rem); max-width:min(39vw,29rem) }
+    .chapter p { margin:1.45rem 0 1.9rem; font-size:clamp(1.05rem,1.4vw,1.3rem); line-height:1.6; max-width:34rem }
+    .bridge,.question { display:none }
+    .controls { display:none; position:absolute; left:0; right:0; bottom:1.5rem; z-index:2; font-size:.86rem; font-weight:500 }
+    .controls button,.controls a { min-height:44px; display:inline-flex; gap:.55rem; align-items:center; color:var(--muted) }
+    .controls button:is([aria-current],:hover),.controls a:hover { color:var(--ink) }
+    .controls button { font-variant-numeric:tabular-nums; transition:color .2s; justify-content:center; min-width:44px }
+    .controls nav { display:flex; gap:.75rem }
+    .hero nav button { font:normal .8rem ui-monospace,monospace }
+    .hero nav button::after { content:""; width:1rem; background:currentColor; height:1px; transition:width .45s }
+    .hero nav button[aria-current]::after { width:3.8rem }
+    .readout { font:500 .76rem ui-monospace,monospace; font-variant-numeric:tabular-nums; color:var(--muted) }
+    .orbit,.travel { position:absolute; inset:0; width:100%; height:100%; pointer-events:none }
+    .travel { width:var(--wrap); margin:auto; color:var(--art) }
+    .figure { position:absolute; left:75.5%; top:50%; width:min(52%,74svh); translate:-50% -50%; pointer-events:auto }
+    .drawing { display:block; width:100%; opacity:.55; overflow:visible }
+    [data-theme=light] .drawing { opacity:.62 }
+    .drawing path { transform-origin: center }
+    .hero .drawing { pointer-events:none }
+    .hero.static .figure { pointer-events:none }
+    #profundidad { scroll-margin-top:var(--header) }
+    .pinned { height:325svh }
+    .pinned .frame,.chapters.pinned .stage { position:sticky; top:0; height:100svh }
+    .pinned .controls { display:flex }
+    .pinned :is(.bridge,.question) { position:absolute; inset:50% 0 auto; translate:0 -50%; margin:auto; text-align:center }
+    .pinned .bridge { display:flex; justify-content:space-between; font-size:clamp(2.5rem,4.4vw,5rem) }
+    .pinned .question { display:block }
+    .question h2 { font-size:clamp(3rem,5.5vw,5.5rem); margin:0 0 8svh }
+    .sample { min-height:1.6rem; margin:1.25rem auto 0; max-width:none; font-size:.94rem }
+    .chapters { position:relative; border-top:1px solid var(--line) }
+    .chapter { padding:4rem 0; border-bottom:1px solid var(--line) }
+    .chapter h2 { font-size:clamp(2.65rem,min(5.8vw,10svh),5.6rem); line-height:1.03; margin-top:1.15rem }
+    .chapter h2 span { display:block }
+    .chapter-art { display:none; grid-area:1/2; justify-self:end; width:min(100%,76svh,100svh - 11rem); color:var(--ink) }
+    [data-theme=light] .chapter-art { color:var(--primary) }
+    .chapters.pinned { height:300svh }
+    .pinned .stage { display:grid; grid-template-columns:49fr 50fr; gap:1%; align-content:center; align-items:center; padding:6rem 0 5rem }
+    .pinned .chapter-art { display:block }
+    .pinned .chapter {
+      grid-area:1/1; padding:0; border:0; transition:opacity .42s ease .16s,translate .56s var(--ease) .12s;
+    }
+    .pinned .chapter[inert] { opacity:0; translate:0 2.5rem; transition:opacity .16s ease,translate .26s ease }
+    .pinned .chapter.past { translate:0 -2.5rem }
+    .stage button[aria-current] { text-decoration:underline; text-underline-offset:.4em; color:var(--accent) }
+    .stage .controls { border-top:1px solid var(--line); padding-top:.5rem }
+    .section { padding-block:clamp(4.25rem,7.5vw,8rem); border-top:1px solid var(--line); position:relative; overflow:clip }
+    .section h2 { margin:1.2rem 0; line-height:1.05; max-width:17ch }
+    .section .wrap { position:relative; z-index:1 }
+    .steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.15rem; list-style:none; margin-top:clamp(2rem,4vw,4rem); font-variant-numeric:tabular-nums }
+    .steps li { border-top:1px solid var(--line-strong); padding:1.75rem 1.25rem 1rem 0 }
+    .steps strong { display:block; font:400 clamp(3rem,5vw,5rem)/1 var(--sans); letter-spacing:-.075em; color:var(--accent); margin-bottom:2.5rem }
+    h3 { font:700 clamp(1.35rem,1.8vw,1.75rem)/1.15 var(--brand); letter-spacing:-.045em; margin-bottom:.8rem }
+    /* ParallaxSection de la home: el halo nace fuera del borde de la sección. */
+    [data-ambient] {
+      --halo-left:radial-gradient(ellipse at 0% 50%, rgba(66,87,245,.22) 0%, rgba(55,54,255,.08) 42%, transparent 72%);
+      --halo-right:radial-gradient(ellipse at 100% 50%, rgba(99,102,241,.18) 0%, transparent 70%);
+    }
+    [data-ambient=indigo] {
+      --halo-left:radial-gradient(ellipse at 0% 50%, rgba(91,66,255,.24) 0%, rgba(55,54,255,.1) 40%, transparent 72%);
+      --halo-right:radial-gradient(ellipse at 100% 50%, rgba(82,104,255,.2) 0%, rgba(56,189,248,.08) 45%, transparent 72%);
+    }
+    [data-ambient=subtle] {
+      --halo-left:radial-gradient(ellipse at 0% 50%, rgba(82,104,255,.16) 0%, transparent 70%);
+    }
+    .planes { position:absolute; inset:0; pointer-events:none; opacity:0; color:var(--line) }
+    .planes > div { position:absolute; aspect-ratio:1 }
+    .planes > :first-child { width:36rem; top:8%; left:-6rem }
+    .planes > :last-child { width:34rem; top:24%; right:-6rem }
+    [data-profile=landing] .planes > :first-child { background:var(--halo-left); filter:blur(75px) }
+    [data-profile=landing] .planes > :last-child { background:var(--halo-right); filter:blur(80px) }
+    .planes svg { display:none; width:100%; opacity:.55 }
+    [data-profile=web] .planes svg { display:block }
+    .static .planes { display:none }
+    .resources a { position:relative; min-height:5rem; border-top:1px solid var(--line); font-size:clamp(1.1rem,2vw,1.6rem); transition:color 250ms }
+    .resources a::after { content:""; position:absolute; inset:auto 0 0; height:1px; background:currentColor; transform:scaleX(0); transform-origin:left; transition:transform 550ms var(--ease) }
+    .resources a:is(:hover,:focus-visible)::after { transform:scaleX(1) }
+    .resources a span { transition:transform 350ms var(--ease) }
+    .resources a:is(:hover,:focus-visible) span { transform:rotate(45deg) }
+    .resources a:is(:hover,:focus-visible) { color:var(--accent) }
+    .panel { padding:clamp(2rem,5vw,5rem); border-radius:1.6rem; background:var(--surface); border:1px solid var(--line); transition:border-color .26s }
+    .panel:is(:hover,:focus-within) { border-color:var(--line-strong) }
+    .panel .button { flex-shrink:0 }
+    footer { font-size:.85rem; padding:1.5rem 0; color:var(--muted) }
+    footer a:hover { text-decoration:underline; text-underline-offset:4px }
+    .static .frame { min-height:auto }
+    .hero:not(.pinned) .travel,.hero:not(.pinned) .figure { position:static; translate:none; margin:1rem auto 0 }
+    .hero:not(.pinned) .figure { width:min(80%,20rem) }
+    .hero:not(.pinned) .intro { margin:auto }
+    .hero:not(.pinned) .intro p { max-width:29rem }
+    .hero:not(.pinned) .frame { min-height:auto }
+    .chapters:not(.pinned) { scroll-margin-top:var(--header) }
+    .chapter .drawing { margin:2rem auto 0; width:min(80%,16rem) }
+    .pinned .chapter .drawing { display:none }
+    .static .bridge,.static .question { display:block; text-align:center; margin:2rem auto 0 }
+    .static .bridge span + span::before { content:" " }
+    .static .question h2 { margin-bottom:1rem }
+    .static .sample { display:none }
+    .static .orbit { display:none }
+    .static .chapter:first-child { padding-top:calc(var(--header) + 2rem) }
+    .static *, .static *::after { transition:none!important }
+    @media (max-width:1070px) {
+      :root { --header:72px }
+    }
+    @media (max-width:1024px) {
+      .panel { flex-direction:column; align-items:flex-start }
+    }
+    @media (max-width:900px) {
+      .wordmark small,.stage button span,.tools .prefix { display:none }
+      .pinned .stage { grid-template-columns:1fr; gap:4svh; padding:5rem 0 4.5rem }
+      .chapter-art { grid-area:2/1; width:min(95%,36svh,26rem); justify-self:center }
+      .chapter h2 { font-size:clamp(2rem,min(9.25vw,6svh),4rem); margin:.7rem 0 }
+      .chapter p { font-size:1rem; margin:.75rem 0 1rem; max-width:34rem }
+    }
+    @media (max-width:900px) and (max-height:760px) {
+      .pinned .stage { gap:2svh }
+      .chapter-art { width:min(95%,29svh) }
+    }
+    @media (max-width:800px) {
+      .frame { align-items:start; padding-top:calc(var(--header) + 3svh) }
+      .intro p { font-size:.96rem; margin:1rem 0; line-height:1.45; max-width:25rem }
+      .intro .label { margin-bottom:.8rem }
+      .figure { left:50%; top:76%; width:min(92%,clamp(26svh,100svh - 34rem,33svh)) }
+      .pinned .bridge { flex-direction:column; gap:23svh; font-size:min(9vw,6svh) }
+      .controls { bottom:.65rem }
+      .controls nav { gap:0 }
+      .controls button { gap:.25rem }
+      .hero .readout { display:none }
+      .question h2 { font-size:min(11vw,7svh) }
+      .steps strong { margin-bottom:1rem }
+      .section .row:not(.panel) { flex-wrap:wrap }
+    }
+    @media (max-width:760px) {
+      :root,[data-profile=web] { --wrap:calc(100% - 2.5rem) }
+      .steps { grid-template-columns:1fr }
+      .tools { font-size:.8rem }
+      .tools .guide,.wordmark small { display:none }
+    }
+    @media (max-width:650px) {
+      .hero.pinned { height:275svh }
+      h1 { font-size:clamp(2.7rem,min(12.4vw,7.5svh),4.75rem) }
+      .hero nav button::after { width:0 }
+      .hero nav button[aria-current]::after { width:1.2rem }
+      .wordmark { font-size:1rem }
+      .tools select { padding:0 .25rem }
+      .tools { gap:.6rem }
+      .tools label { gap:.25rem }
+      .tools .long { display:none }
+      .compact { display:inline }
+      #theme { width:38px; justify-content:center; font-size:1.2rem }
+      .label,.controls { font-size:.78rem }
+      .stage nav { gap:0 }
+      .stage .readout { display:none }
+      .section h2 { font-size:clamp(2rem,9vw,3rem) }
+    }
+    @media (max-width:800px) and (max-height:810px) {
+      h1 { font-size:max(2rem,min(11vw,6.2svh)) }
+      .intro p { font-size:.9rem }
+    }
+    @media (max-width:380px) {
+      .tools { gap:.25rem; font-size:.75rem }
+      .wordmark { font-size:.86rem }
+      .tools select { width:4.6rem }
+    }
+    @media (max-height:629px) and (orientation:landscape) {
+      .hero:not(.pinned) .frame { padding-top:calc(var(--header) + 1rem) }
+      .hero:not(.pinned) .intro { width:100%; display:grid; grid-template-columns:1fr 1fr; column-gap:4vw; align-items:center }
+      .hero:not(.pinned) h1 { grid-row:1/3; font-size:clamp(2rem,5.6vw,4rem) }
+      .hero:not(.pinned) .label { display:none }
+      .hero:not(.pinned) .intro p { margin:0; align-self:end }
+      .hero:not(.pinned) .button { margin-top:1rem; justify-self:start; align-self:start }
+    }
+    /* En la documentación, el deslizador reemplaza al scroll interno. */
+    #progress { display:none }
+    .preview :is(.bar,main > :not(.hero),footer,.controls > a) { display:none }
+    .preview .hero { height:100svh }
+    .preview .frame { align-items:center; padding:0 0 3.5rem }
+    .preview h1 { font-size:min(6.1vw,11svh) }
+    .preview .intro p { max-width:38vw; font-size:.9rem; line-height:1.5; margin:1rem 0 }
+    .preview .intro .label { margin-bottom:.8rem }
+    .preview .bridge { flex-direction:row; gap:0; font-size:4.4vw }
+    .preview .question h2 { font-size:min(7vw,11svh) }
+    .preview .controls { bottom:.6rem; gap:1rem }
+    .preview #progress { display:block; min-width:0; flex:1; max-width:24rem; height:44px; margin:0; cursor:pointer; accent-color:var(--primary) }
+    .preview .controls nav { gap:.25rem }
+    .preview .hero nav button[aria-current]::after { width:2rem }
+    @media (max-width:560px) {
+      .preview .frame { align-items:start; padding-top:1.5rem }
+      .preview h1 { font-size:min(9.2vw,8svh) }
+      .preview .intro p,.preview .intro .label { display:none }
+      .preview .intro .button { margin-top:1rem; font-size:.84rem }
+      .preview .bridge { flex-direction:column; gap:30svh; font-size:8vw }
+      .preview .question h2 { font-size:10vw }
+      .preview .hero nav button[aria-current]::after { width:1rem }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      *, *::after { transition:none!important; animation:none!important }
+      .preview #progress { display:none }
+      .preview .controls { justify-content:center }
+    }
+    @media print {
+      .bar,.controls,.orbit,.travel,.chapter-art,.planes,.readout,#replay,.sample { display:none!important }
+      .hero .bridge,.hero .question { position:static; display:block; opacity:1!important; translate:none; transform:none!important }
+      .hero .button { opacity:1!important }
+      .pinned,.frame,.stage,.chapter,.section { display:block!important; height:auto!important; min-height:0!important; position:static!important; padding:1rem 0!important }
+      .intro,.chapter,.steps,.panel,.section * { opacity:1!important; translate:none!important; transform:none!important; break-inside:avoid }
+      .section .planes { display:none!important }
+      body,.hero,.panel,h1,h2,h3,p,span,a,.label { background:Canvas!important; color:CanvasText!important }
+    }
+  </style>
+</head>
+<body class="static">
+  <header class="bar">
+    <div class="wrap row">
+      <a class="wordmark" href="#portada">Tinku Labs<small>Movimiento / Web</small></a>
+      <div class="tools" hidden>
+        <label><span class="prefix">Perfil</span>
+          <select aria-label="Perfil visual" id="profile">
+            <option value="landing">Landing</option>
+            <option value="web">Web</option>
+          </select>
+        </label>
+        <button id="theme" type="button" aria-label="Modo claro"><span class="long">Modo claro</span><span class="compact" aria-hidden="true">☀</span></button>
+        <label><input id="reduce" type="checkbox" aria-label="Sin movimiento"> <span>Sin <span class="long">movimiento</span><span class="compact">anim.</span></span></label>
+        <a class="guide" href="#profundidad">Destellos ↓</a>
+        <a class="guide" href="./TINKU-WEB-MOTION.md">Guía ↗</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <!-- 01 · El contenido base funciona aun sin ejecutar el motor de movimiento. -->
+    <section id="portada" class="hero" aria-labelledby="title">
+      <div class="frame">
+        <canvas aria-hidden="true" class="orbit"></canvas>
+        <div class="wrap">
+          <div class="intro">
+            <div class="label">Tinku Web · Guía interactiva</div>
+            <h1 id="title">Una idea<br><span>en constante</span><br>movimiento.</h1>
+            <p>Una figura acompaña la promesa, se transforma y deja libre el centro para la acción.</p>
+            <a class="button" href="#flujo">Ver ejemplo de producto <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="bridge wrap"><span>De una idea</span><span>a un producto.</span></div>
+          <div class="question wrap">
+            <h2>¿Qué quieres<br><span>construir?</span></h2>
+            <a class="button" href="#flujo">Explorar el flujo <span aria-hidden="true">↗</span></a>
+            <p class="sample" aria-hidden="true"></p>
+          </div>
+        </div>
+        <div class="travel" aria-hidden="true">
+          <div class="figure">
+            <svg class="drawing" viewBox="0 0 510 500" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></svg>
+          </div>
+        </div>
+        <div class="controls wrap row">
+          <a href="#flujo">↓ Saltar portada</a>
+          <input type="range" id="progress" aria-label="Progreso de la portada" min="0" max="100" value="0">
+          <span class="readout" aria-hidden="true"></span>
+          <nav aria-label="Escenas de portada">
+            <button aria-label="Promesa">01</button>
+            <button aria-label="Transformación">02</button>
+            <button aria-label="Acción">03</button>
+          </nav>
+        </div>
+      </div>
+    </section>
+    <!-- 02 · Ejemplo de producto ficticio: el texto cambia por índice y el arte por progreso continuo. -->
+    <section id="flujo" class="chapters" aria-label="Ejemplo de flujo de facturación">
+      <div class="stage wrap">
+        <article class="chapter">
+          <div class="label">Ejemplo · Facturas · 01 / 03</div>
+          <h2>Reúne <span>tus facturas.</span></h2>
+          <p>Importa los documentos que llegan por correo o desde una carpeta y revísalos en una sola bandeja.</p>
+          <a href="#profundidad" class="button">Ver cómo se anima <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="chapter">
+          <div class="label">Ejemplo · Facturas · 02 / 03</div>
+          <h2>Revisa <span>cada dato.</span></h2>
+          <p>Compara el importe, la fecha y el proveedor con el documento original antes de aprobarlo.</p>
+          <a href="#profundidad" class="button">Ver cómo se anima <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="chapter">
+          <div class="label">Ejemplo · Facturas · 03 / 03</div>
+          <h2>Exporta <span>el registro.</span></h2>
+          <p>Descarga las facturas aprobadas en una hoja de cálculo para compartirla con contabilidad.</p>
+          <a href="#profundidad" class="button">Ver cómo se anima <span aria-hidden="true">↗</span></a>
+        </article>
+        <div class="chapter-art" aria-hidden="true">
+          <svg class="drawing" viewBox="0 0 510 500" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></svg>
+        </div>
+        <div class="controls row">
+          <nav aria-label="Capacidades del producto">
+            <button aria-label="Importar">01 <span>Importar</span></button>
+            <button aria-label="Revisar">02 <span>Revisar</span></button>
+            <button aria-label="Exportar">03 <span>Exportar</span></button>
+          </nav>
+          <span class="readout" aria-hidden="true"></span>
+          <a href="#profundidad">Siguiente ↓</a>
+        </div>
+      </div>
+    </section>
+    <!-- 03 · Secciones en flujo natural: no usan el progreso de la portada. -->
+    <section class="section" id="profundidad" data-ambient="indigo" aria-labelledby="depth-title">
+      <div class="planes" aria-hidden="true"><div></div><div></div></div>
+      <div class="wrap">
+        <div class="row">
+          <div class="reveal">
+            <div class="label">Anatomía del movimiento</div>
+            <h2 id="depth-title">Tres planos.<br><span>Una lectura.</span></h2>
+            <p>En el perfil Landing, observa los destellos laterales mientras desplazas la página. Cambia a Web para comparar los contornos.</p>
+          </div>
+          <button class="button" id="replay" hidden>Repetir entrada ↻</button>
+        </div>
+        <div id="measure">
+          <ol class="steps">
+            <li><strong>01</strong><h3>Destellos laterales</h3><p>El halo índigo de la izquierda baja de −16% a 24%. El azul de la derecha sube de 22% a −18%.</p></li>
+            <li><strong>02</strong><h3>Profundidad</h3><p>El grupo se desplaza de +22 a −22 px. En el centro del recorrido coincide con su posición original.</p></li>
+            <li><strong>03</strong><h3>Entrada</h3><p>Cada paso aparece desde 20 px más abajo en 580 ms. El siguiente empieza 100 ms después.</p></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+    <section class="section resources" data-ambient="subtle" aria-labelledby="resources-title">
+      <div class="planes" aria-hidden="true"><div></div><div></div></div>
+      <div class="wrap">
+        <div class="label">Destellos · Variante suave</div>
+        <h2 id="resources-title">Guías y <span>recursos.</span></h2>
+        <a class="row" href="./TINKU-WEB-MOTION.md">Movimiento y narrativa de producto <span aria-hidden="true">↗</span></a>
+        <a class="row" href="/web">Sistema de diseño Web <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="guide-title">
+      <div class="wrap">
+        <div class="panel row">
+          <div>
+            <div class="label">Para tu próximo producto</div>
+            <h2 id="guide-title">Lleva la guía<br>a tu <span>proyecto.</span></h2>
+            <p>Incluye un prompt, parámetros en JSON y la adaptación a diapositivas y PDF.</p>
+          </div>
+          <a class="button" href="./TINKU-WEB-MOTION.md" download>Descargar Markdown <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap row">
+    <a href="/web">Sistema Tinku Web ↗</a>
+    <a href="#portada">Volver arriba ↑</a>
+  </footer>
+  <script>
+    const $ = selector => document.querySelector(selector);
+    const $$ = selector => [...document.querySelectorAll(selector)];
+    const slider = $('#progress');
+    const hero = $('.hero'), frame = $('.frame'), story = $('.chapters'), stage = $('.stage');
+    const intro = $('.intro'), bridge = $('.bridge'), question = $('.question'), figure = $('.figure');
+    const chapters = $$('.chapter'), heroNav = $$('.hero nav button'), storyNav = $$('.stage nav button');
+    const reduce = $('#reduce'), preference = matchMedia('(prefers-reduced-motion: reduce)');
+    const clamp = t => Math.min(1, Math.max(0, t));
+    const unit = (t,a,b) => clamp((t-a)/(b-a));
+    const mix = (a,b,t) => a+(b-a)*t;
+    const smooth = t => t*t*(3-2*t);
+    const ramp = (t,a,b) => smooth(unit(t,a,b));
+    const tau = 2*Math.PI;
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const make = (parent,name) => parent.appendChild(document.createElementNS(svgNS,name));
+    const visible = rect => rect.bottom>0 && rect.top<innerHeight;
+    const pinned = (rect,height) => clamp(-rect.top/Math.max(1,rect.height-height));
+    const crossing = rect => clamp((innerHeight-rect.top)/(innerHeight+rect.height));
+    const shiftY = (el,y) => el.style.transform=`translateY(${y}px)`;
+
+    // 1. Contornos: los pares de curvas conservan inicio, sentido y cantidad de segmentos.
+    const outer = [[239,89,223,91,208,96],[195,60,165,36,125,36],[74,36,33,80,33,131],
+      [33,156,43,179,60,195],[42,235,25,270,25,300],[25,320,31,338,43,355],
+      [56,374,71,394,85,410],[93,420,101,428,109,436],[115,442,121,447,128,451],
+      [135,455,143,459,151,461],[162,464,175,464,191,464],[212,464,233,464,255,464]];
+    const inner = [[246,202,237,202,228,202],[215,182,194,169,169,169],[151,169,134,176,121,189],
+      [113,197,107,207,103,218],[95,242,100,269,115,288],[124,299,136,308,150,312],
+      [161,315,172,315,183,313],[191,311,199,308,206,304],[212,300,217,306,217,316],
+      [217,336,207,358,202,375],[197,393,207,407,225,407],[235,407,245,407,255,407]];
+    function bear(i) {
+      const t=i/9, top=89+113*t;
+      const half=outer.map((row,k)=>row.map((v,j)=>mix(v,inner[k][j],t)));
+      const mirror=half.map(([a,b,c,d],k)=>{
+        const [x,y]=k?half[k-1].slice(4):[255,top];
+        return [510-c,d,510-a,b,510-x,y];
+      }).reverse();
+      return [255,top,...half.flat(),...mirror.flat()];
+    }
+    function cubic(points) {
+      const n=points.length, result=[...points[0]];
+      points.forEach(([x,y],i)=>{
+        const [px,py]=points[(i+n-1)%n], [nx,ny]=points[(i+1)%n], [fx,fy]=points[(i+2)%n];
+        result.push(x+(nx-px)/6,y+(ny-py)/6,nx-(fx-x)/6,ny-(fy-y)/6,nx,ny);
+      });
+      return result;
+    }
+    function circle(i) {
+      const r=(10-i)*22.5;
+      return cubic(Array.from({length:24},(_,k)=>[255-r*Math.sin(tau*k/24),250-r*Math.cos(tau*k/24)]));
+    }
+    const symbols=[
+      [[0,-211],[-157,-211],[-157,211],[157,211],[157,-101],[47,-211]],
+      [[60,-52],[-44,53],[-150,-54],[-211,7],[-44,175],[218,-87],[157,-148]],
+      [[0,-216],[-70,-216],[-70,24],[-160,-65],[-218,-7],[0,210],[218,-7],[160,-65],[70,24],[70,-216]]
+    ];
+    function outline(vertices,i) {
+      const edges=vertices.map(([x,y],k)=>{
+        const [a,b]=vertices[(k+1)%vertices.length];
+        return Math.hypot(x-a,y-b);
+      });
+      const perimeter=edges.reduce((a,b)=>a+b), scale=1-i*.054;
+      return cubic(Array.from({length:48},(_,k)=>{
+        let dist=k*perimeter/48, j=0;
+        while(dist>edges[j]) dist-=edges[j++];
+        return vertices[j].map((v,c)=>[255,250][c]+scale*mix(v,vertices[(j+1)%vertices.length][c],dist/edges[j]));
+      }));
+    }
+    function contours(svg,count,shapes) {
+      const paths=Array.from({length:count},(_,i)=>({path:make(svg,'path'),states:shapes(i)}));
+      return progress => paths.forEach(({path,states},i)=>{
+        const step=Math.min(states.length-2,Math.max(0,Math.floor(progress)));
+        const t=ramp(progress-step,.08+i*.018,.76+i*.018);
+        const key=step+t;
+        if(path.key===key) return;
+        path.key=key;
+        const coords=states[step].map((x,k)=>mix(x,states[step+1][k],t).toFixed(2));
+        path.setAttribute('d',`M${coords[0]} ${coords[1]} C${coords.slice(2).join(' ')}Z`);
+      });
+    }
+    const drawBear=contours($('.figure svg'),10,i=>[bear(i),circle(i)]);
+    const drawProduct=contours($('.chapter-art svg'),12,i=>symbols.map(shape=>outline(shape,i)));
+    function staticIllustrations() {
+      chapters.forEach((chapter,i)=>{
+        if(chapter.querySelector('svg')) return;
+        drawProduct(i);
+        const svg=$('.chapter-art svg').cloneNode(true);
+        svg.setAttribute('aria-hidden','true');
+        chapter.append(svg);
+      });
+    }
+    const ambient=$$('[data-ambient]').map(section=>({
+      section, planes:section.querySelector('.planes')
+    }));
+    $$('.planes > div').forEach((plane,k)=>{
+      const svg=make(plane,'svg');
+      svg.setAttribute('viewBox','0 0 540 540');
+      svg.setAttribute('fill','none');
+      svg.setAttribute('stroke','currentColor');
+      for(let i=0;i<15;i++) {
+        const ring=make(svg,'circle');
+        ring.setAttribute('cx',k%2?540:0);
+        ring.setAttribute('cy',270);
+        ring.setAttribute('r',100+18*i);
+      }
+    });
+
+    // 2. Campo orbital. Se dibuja solo cuando cambia el progreso o el tema.
+    const canvas=$('.orbit'), ctx=canvas.getContext('2d');
+    const stars=Array.from({length:400},()=>[Math.random(),Math.random(),Math.random()**4+.28]);
+    const base=.6*22.5/510/.098;
+    const expansion=p=>mix(base,1,ramp(p,.2,.4));
+    let W,H,artColor;
+    function resizeField() {
+      if(!ctx) return;
+      const ratio=Math.min(devicePixelRatio,2);
+      W=canvas.clientWidth; H=canvas.clientHeight;
+      canvas.width=W*ratio; canvas.height=H*ratio;
+      ctx.setTransform(ratio,0,0,ratio,0,0);
+      artColor=getComputedStyle($('.travel')).color;
+    }
+    function orbit(p) {
+      if(!ctx || !W || !H) return;
+      ctx.clearRect(0,0,W,H);
+      ctx.fillStyle=ctx.strokeStyle=artColor;
+      for(const [x,y,s] of stars) {
+        ctx.globalAlpha=.3*s;
+        ctx.fillRect(x*W,((y+1-p*s*.12)%1)*H,s,s);
+      }
+      const appear=ramp(p,.2,.28);
+      if(!appear) return;
+      const tilt=ramp(p,.4,.69), u=Math.min(W,H)*expansion(p);
+      function ring(i) {
+        const rx=u*(.098*i+tilt*.005*i*i);
+        return [rx,rx*(1-.65*tilt),H/2+tilt*H*(.48*Math.exp(-.26*i)-.06)];
+      }
+      ctx.lineWidth=.9;
+      for(let i=1;i<=18;i++) {
+        const [rx,ry,y]=ring(i);
+        ctx.globalAlpha=appear*(.31-.014*i);
+        ctx.beginPath(); ctx.ellipse(W/2,y,rx,ry,0,0,tau); ctx.stroke();
+      }
+      if(tilt>0) {
+        const points=Array.from({length:72},(_,i)=>ring((i+1)/4));
+        ctx.globalAlpha=.115*tilt; ctx.beginPath();
+        for(let i=0;i<36;i++) {
+          const a=i*tau/36;
+          ctx.moveTo(W/2,ring(0)[2]);
+          for(const [rx,ry,y] of points) ctx.lineTo(W/2+rx*Math.cos(a),y+ry*Math.sin(a));
+        }
+        ctx.stroke();
+      }
+      ctx.globalAlpha=appear*(1-ramp(p,.43,.55));
+      ctx.beginPath(); ctx.arc(W/2,H/2,4,0,tau); ctx.fill();
+    }
+
+    // 3. Progreso, resortes y navegación. Ninguna escena intercepta el scroll.
+    function spring(k,d,m=1) {
+      let x=0,v=0;
+      return (target,dt)=>{
+        if(!dt) { x=target; v=0; }
+        for(let time=dt;time>0;time-=1/240) {
+          const h=Math.min(time,1/240);
+          v+=((target-x)*k-d*v)*h/m;
+          x+=v*h;
+        }
+        if(Math.abs(target-x)<.0001 && Math.abs(v)<.001) { x=target; v=0; }
+        else schedule();
+        return x;
+      };
+    }
+    const smoothHero=spring(160,28,.7), smoothProduct=spring(160,27,.7);
+    let pending=0, last=0, reset=true, narrow=false;
+    function schedule() {
+      if(!pending) pending=requestAnimationFrame(update);
+    }
+    function mark(nav,index) {
+      nav.forEach((button,i)=>{
+        if(i===index) button.setAttribute('aria-current','step');
+        else button.removeAttribute('aria-current');
+      });
+    }
+    function show(el,alpha,nav) {
+      el.style.opacity=alpha;
+      const hidden=alpha<.08;
+      if(hidden && el.contains(document.activeElement)) nav.focus({preventScroll:true});
+      el.inert=hidden;
+    }
+    const example='Ejemplo: quiero organizar mis facturas.';
+    function portada(p,active) {
+      if(!active) {
+        for(const el of [intro,bridge,question,...$$('.hero .button'),figure]) {
+          el.removeAttribute('style');
+          el.inert=false;
+        }
+        drawBear(0);
+        return;
+      }
+      const scene=p<.18?0:p<.55?1:2, shift=unit(p,.025,.2);
+      mark(heroNav,scene);
+      show(intro,1-unit(p,.025,.14),heroNav[scene]);
+      shiftY(intro,-45*unit(p,0,.2));
+      const introAction=$('.intro .button');
+      introAction.style.opacity=1-unit(p,.04,.16);
+      show(bridge,unit(p,.17,.28)*(1-unit(p,.43,.55)),heroNav[scene]);
+      bridge.style.letterSpacing=mix(-.075,-.035,unit(p,.18,.55))+'em';
+      show(question,unit(p,.55,.67),heroNav[scene]);
+      shiftY(question,36*(1-unit(p,.55,.7)));
+      show($('.question .button'),unit(p,.56,.70),heroNav[scene]);
+      $('.sample').textContent=reduce.checked ? '' : example.slice(0,Math.round(example.length*unit(p,.7,.97)));
+      drawBear(unit(p,.015,.2));
+      figure.style.left=(narrow?50:75.5-25.5*shift)+'%';
+      figure.style.top=(narrow?50+(preview?16:26)*(1-shift):50)+'%';
+      const start=narrow?(preview?'34svh':'min(92%,clamp(26svh,100svh - 34rem,33svh))'):'min(52%,74svh)';
+      figure.style.width=`calc(${start} * ${1-shift} + min(60vw,60svh) * ${shift})`;
+      figure.style.transform=`scale(${expansion(Math.min(p,.28))/base})`;
+      figure.style.opacity=1-unit(p,.2,.28);
+      figure.style.pointerEvents=scene===0?'auto':'none';
+      $('.hero .readout').textContent=`${['Promesa','Transformación','Acción'][scene]} · ${Math.round(p*100)}%`;
+      orbit(p);
+    }
+    function product(q,value,active) {
+      const index=Math.round(q);
+      mark(storyNav,index);
+      chapters.forEach((el,i)=>{
+        if(i!==index && active && el.contains(document.activeElement)) storyNav[index].focus({preventScroll:true});
+        el.inert=active && i!==index;
+        el.classList.toggle('past',i<index);
+      });
+      drawProduct(value);
+      $('.stage .readout').textContent=`Capítulo ${index+1} / 3`;
+    }
+    function tilt(box) {
+      const svg=box.querySelector('svg'), sx=spring(105,18), sy=spring(105,18), zoom=spring(105,18);
+      let x=0,y=0,hover=false;
+      box.onpointermove=e=>{
+        if(e.pointerType!=='mouse'||reduce.checked) return;
+        const r=box.getBoundingClientRect();
+        x=(.5-(e.clientY-r.top)/r.height)*28;
+        y=((e.clientX-r.left)/r.width-.5)*28;
+        hover=true; schedule();
+      };
+      box.onpointerleave=box.onpointercancel=()=>{hover=false; schedule()};
+      return (dt,enabled)=>{
+        if(!enabled) hover=false;
+        const a=sx(hover?x:0,dt), b=sy(hover?y:0,dt), s=zoom(hover ? .035 : 0,dt);
+        svg.style.transform=enabled?`perspective(850px) rotateX(${a}deg) rotateY(${b}deg) scale(${1+s})`:'';
+      };
+    }
+    const tiltBear=tilt(figure), tiltProduct=tilt($('.chapter-art'));
+    function update(now) {
+      pending=0;
+      const dt=reset?0:Math.min(.05,(now-last)/1000);
+      last=now;
+      if(preview) {
+        const p=smoothHero(slider.valueAsNumber/100,reduce.checked?0:dt);
+        portada(p,true);
+        tiltBear(dt,p<.18&&!reduce.checked);
+        reset=false;
+        return;
+      }
+      const a=hero.getBoundingClientRect(), b=story.getBoundingClientRect();
+      const progress=ambient.map(({section})=>crossing(section.getBoundingClientRect()));
+      const d=$('#measure').getBoundingClientRect();
+      const e=$('.panel').parentElement.getBoundingClientRect();
+      const h=hero.classList.contains('pinned'), s=story.classList.contains('pinned');
+      const target=h?pinned(a,frame.clientHeight):0, q=s?2*pinned(b,stage.clientHeight):0;
+      const p=smoothHero(target,visible(a)?dt:0), value=smoothProduct(q,visible(b)?dt:0);
+      $('.bar').style.setProperty('--bar',reduce.checked?'100%':clamp(scrollY/100)*100+'%');
+      if(reset||h&&visible(a)) portada(p,h);
+      if(reset||s&&visible(b)) product(q,value,s);
+      tiltBear(dt, h&&visible(a)&&p<.18);
+      tiltProduct(dt, s&&visible(b));
+      const motion=!reduce.checked;
+      if(motion) ambient.forEach(({planes},i)=>{
+        const p=progress[i];
+        planes.style.opacity=unit(p,0,.18)*(1-unit(p,.82,1));
+        planes.firstElementChild.style.transform=`translateY(${-16+40*p}%)`;
+        planes.lastElementChild.style.transform=`translateY(${22-40*p}%)`;
+      });
+      shiftY($('.steps'),motion?22*(1-2*crossing(d)):0);
+      shiftY($('.panel'),motion?20*(1-2*crossing(e)):0);
+      reset=false;
+    }
+    function jump(section,screen,t) {
+      if(preview) {
+        slider.valueAsNumber=t*100;
+        schedule();
+        return;
+      }
+      const rect=section.getBoundingClientRect();
+      scrollTo({top:scrollY+rect.top+(rect.height-screen.clientHeight)*t,behavior:reduce.checked?'instant':'smooth'});
+    }
+    heroNav.forEach((button,i)=>button.onclick=()=>jump(hero,frame,[0,.36,1][i]));
+    storyNav.forEach((button,i)=>button.onclick=()=>jump(story,stage,i/2));
+
+    // 4. Entradas una sola vez. El contenido permanece visible si falta la API.
+    const cards=$$('.steps li'), resources=$$('.resources a');
+    function reveal(el) {
+      if(reduce.checked || !el.animate) return;
+      const row=resources.includes(el);
+      const i=(row?resources:cards).indexOf(el);
+      el.getAnimations().forEach(a=>a.cancel());
+      el.animate([{opacity:0,transform:`translateY(${row?26:i<0?28:20}px)`},{opacity:1,transform:'translateY(0)'}],
+        {duration:i<0?620:580,delay:Math.max(0,i)*(row?90:100),easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'});
+    }
+    if(!preview && 'IntersectionObserver' in window) {
+      function observe(list,threshold) {
+        const observer=new IntersectionObserver(entries=>{
+          entries.forEach(entry=>{
+            if(entry.intersectionRatio<threshold) return;
+            observer.unobserve(entry.target);
+            reveal(entry.target);
+          });
+        },{threshold});
+        list.forEach(el=>observer.observe(el));
+      }
+      observe([$('.reveal')],.16);
+      observe([...cards,...resources],.14);
+    }
+    $('#replay').onclick=()=>cards.forEach(reveal);
+    function layout() {
+      narrow=innerWidth<=(preview?560:800);
+      const still=reduce.checked;
+      if(preview) {
+        if(still) slider.valueAsNumber=slider.valueAsNumber<18?0:slider.valueAsNumber<55?36:100;
+        document.body.classList.remove('static');
+        hero.classList.add('pinned');
+        resizeField(); reset=true; schedule();
+        return;
+      }
+      document.body.classList.toggle('static',still);
+      $('#replay').hidden=still||!Element.prototype.animate;
+      if(still) [...cards,...resources,$('.reveal')].forEach(el=>el.getAnimations?.().forEach(a=>a.cancel()));
+      hero.classList.toggle('pinned',!still && innerHeight>629);
+      story.classList.toggle('pinned',!still && innerHeight>599);
+      const header=$('.bar').offsetHeight;
+      if(hero.classList.contains('pinned')) {
+        $('.intro p').textContent='Desplázate para transformar el oso en órbitas. Usa los números para saltar entre escenas.';
+        const room=frame.clientHeight*(narrow ? .60 : 1)-header-(narrow?16:90);
+        if(intro.offsetHeight>room || question.offsetHeight>frame.clientHeight-header-90) hero.classList.remove('pinned');
+      }
+      if(story.classList.contains('pinned')) {
+        const textHeight=Math.max(...chapters.map(el=>el.offsetHeight));
+        const artHeight=$('.chapter-art').offsetHeight;
+        const content=innerWidth<=900?textHeight+artHeight+parseFloat(getComputedStyle(stage).rowGap):Math.max(textHeight,artHeight);
+        if(content+header+80>stage.clientHeight) story.classList.remove('pinned');
+      }
+      if(!story.classList.contains('pinned')) staticIllustrations();
+      hero.classList.toggle('static',!hero.classList.contains('pinned'));
+      story.classList.toggle('static',!story.classList.contains('pinned'));
+      if(!hero.classList.contains('pinned')) $('.intro p').textContent='Una figura acompaña la promesa, se transforma y deja libre el centro para la acción.';
+      resizeField(); reset=true; schedule();
+    }
+    function systemMotion() {
+      reduce.checked=preference.matches;
+      reduce.disabled=preference.matches;
+      layout();
+    }
+    reduce.onchange=layout;
+    preference.addEventListener('change',systemMotion);
+    $('#profile').onchange=e=>{ root.dataset.profile=e.target.value; layout() };
+    $('#theme').onclick=e=>{
+      const dark=root.dataset.theme==='dark';
+      root.dataset.theme=dark?'light':'dark';
+      const label=dark?'Modo oscuro':'Modo claro';
+      e.currentTarget.setAttribute('aria-label',label);
+      $('#theme .long').textContent=label;
+      $('#theme .compact').textContent=dark?'☾':'☀';
+      resizeField(); reset=true; schedule();
+    };
+    if(preview) {
+      slider.oninput=schedule;
+      $$('.hero .button').forEach(link=>{
+        link.href='./tinku-web-motion.html#flujo';
+        link.target='_blank';
+        link.rel='noopener';
+      });
+      // La vista integrada comparte el tema de la documentación.
+      if(window.frameElement) {
+        const host=window.frameElement.ownerDocument.documentElement;
+        const sync=()=>{root.dataset.theme=host.dataset.theme; resizeField(); reset=true; schedule()};
+        const observer=new MutationObserver(sync);
+        observer.observe(host,{attributes:true,attributeFilter:['data-theme']});
+        addEventListener('pagehide',()=>observer.disconnect(),{once:true});
+        sync();
+      }
+    } else $('.tools').hidden=false;
+    addEventListener('scroll',schedule,{passive:true});
+    addEventListener('resize',layout);
+    document.fonts.ready.then(layout);
+    systemMotion();
+  </script>
+</body>
+</html>

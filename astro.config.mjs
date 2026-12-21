@@ -25,6 +25,7 @@ export default defineConfig({
     '/desktop/patrones': '/desktop#patrones',
     '/desktop/rust': '/desktop#rust',
     '/desktop/ai-rules': '/desktop#ai-rules',
+    '/web/landing': '/web#landing',
   },
   integrations: [react(), sitemap()],
   vite: {

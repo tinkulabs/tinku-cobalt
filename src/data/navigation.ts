@@ -37,7 +37,7 @@ export const topPlatforms = [
     label: 'Web',
     href: '/web',
     icon: 'world',
-    status: 'planned' as const,
+    status: 'active' as const,
   },
   {
     id: 'mobile',
@@ -134,6 +134,42 @@ export const desktopNavGroups: NavGroup[] = [
   },
 ];
 
+export const webPlatforms: NavGroup = {
+  title: 'Tinku Web',
+  items: [
+    { label: 'Landing', href: '/web#landing', icon: 'world', tags: 'movimiento narrativa demo portada web' },
+    { label: 'Dashboards', href: '/web/dashboards', icon: 'layout-dashboard', badge: 'Pronto' },
+  ],
+};
+
+// Los números corresponden a los capítulos de TINKU-WEB-MOTION.md.
+export const landingChapters = [
+  { number: 1, id: 'instruccion', label: 'Instrucción para IA', icon: 'terminal-2', tags: 'prompt ejemplo' },
+  { number: 2, id: 'perfiles', label: 'Perfiles y color', icon: 'palette', tags: 'web landing tipografía tema' },
+  { number: 3, id: 'composicion', label: 'Márgenes y escala', icon: 'layout-sidebar', tags: 'composición tipografía medidas grilla espaciado' },
+  { number: 4, id: 'parametros', label: 'Movimiento en JSON', icon: 'adjustments-horizontal', tags: 'parámetros resortes tiempos' },
+  { number: 5, id: 'portada', label: 'Escenas de portada', icon: 'wave-sine', tags: 'hero scroll sticky morph svg órbitas' },
+  { number: 6, id: 'capitulos', label: 'Capítulos de producto', icon: 'stack-2', tags: 'capacidades ilustración persistente' },
+  { number: 7, id: 'profundidad', label: 'Parallax y destellos', icon: 'sparkles', tags: 'halos profundidad animaciones entradas puntero microinteracciones' },
+  { number: 8, id: 'movil', label: 'Móvil y accesibilidad', icon: 'device-mobile', tags: 'responsive breakpoints reducción movimiento rendimiento' },
+  { number: 9, id: 'presentaciones', label: 'Presentaciones y PDF', icon: 'file-type-pdf', tags: 'diapositivas 16:9' },
+  { number: 10, id: 'integracion', label: 'Integración y tokens', icon: 'file-code', tags: 'css tailwind astro react' },
+  { number: 11, id: 'verificacion', label: 'Verificación', icon: 'check', tags: 'criterios aceptación pruebas' },
+];
+
+export const webNavGroups: NavGroup[] = [
+  {
+    ...webPlatforms,
+    items: [{ ...webPlatforms.items[0], sectionId: 'landing' }, webPlatforms.items[1]],
+  },
+  {
+    title: 'Guía de landing',
+    items: landingChapters.map(({ id, label, icon, tags }) => ({
+      label, icon, tags, href: `/web#${id}`, sectionId: id,
+    })),
+  },
+];
+
 export const identityNavGroups: NavGroup[] = [
   {
     title: 'Identidad Tinku Cobalt',
@@ -170,7 +206,7 @@ export const identityNavGroups: NavGroup[] = [
         href: '/identidad#web',
         sectionId: 'web',
         icon: 'world',
-        badge: 'Pronto',
+        badge: 'Activa',
         tags: 'identidad web astro react tailwind favicon opengraph editorial',
       },
       {
@@ -235,13 +271,15 @@ export const searchItems: SearchItem[] = [
     icon: 'shield-check',
     tags: 'ai implementation rules reglas ia codex claude gemini cursor design-tokens.json ai-guidelines.md llms.txt colores prohibidos pure black',
   },
-  {
-    title: 'Tinku Web · Hoja de ruta',
-    section: 'Plataformas',
-    href: '/web',
-    icon: 'world',
-    tags: 'web próximamente astro react tailwind roadmap',
-  },
+  ...webNavGroups.flatMap((group) =>
+    group.items.map((item) => ({
+      title: item.label,
+      section: `Web · ${group.title}`,
+      href: item.href,
+      icon: item.icon,
+      tags: item.tags ?? '',
+    }))
+  ),
   {
     title: 'Tinku Mobile · Hoja de ruta',
     section: 'Plataformas',

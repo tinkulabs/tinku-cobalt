@@ -20,6 +20,9 @@ importers:
       '@fontsource/poppins':
         specifier: ^5.3.1
         version: 5.3.1
+      '@fontsource/space-grotesk':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@tabler/icons-react':
         specifier: ^3.59.0
         version: 3.59.0(react@19.3.1)
@@ -688,6 +691,9 @@ packages:
 
   '@fontsource/poppins@5.3.1':
     resolution: {integrity: sha512-sH7ktN6Hs8VatX6SgvQCVDXk3HonZZNMPhjJT3PaY/4qhzDWKDcqydQG/550sqbjiSLrEqHTsr0EnAT+zcgq/A==}
+
+  '@fontsource/space-grotesk@5.3.1':
+    resolution: {integrity: sha512-z5zh+8Ik923J2wJy51NxiDVcGEV5PAkYCXKJ4PMle6m6A6p4nIYKdTcN+MWxxRvsQG25/8Cg3FzY7gn0V9Xsnw==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -3506,6 +3512,8 @@ snapshots:
   '@fontsource/inter@5.3.2': {}
 
   '@fontsource/poppins@5.3.1': {}
+
+  '@fontsource/space-grotesk@5.3.1': {}
 
   '@humanfs/core@0.19.2':
     dependencies:

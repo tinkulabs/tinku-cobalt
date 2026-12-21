@@ -401,33 +401,13 @@ mod tests {
 `;
 }
 
-export function generateWebTokensCss(): string {
+export function generateWebPaletteCss(): string {
   const baseVars = baseColors.map((c) => `  ${c.variable}: ${c.hex};`).join('\n');
   const brandVars = brandScale.map((s) => `  --brand-${s.index}: ${s.hex};`).join('\n');
   const darkVars = darkScale.map((s) => `  --dark-${s.index}: ${s.hex};`).join('\n');
   const darkSemantic = allSemanticTokens.map((t) => `  ${t.variable}: ${t.dark};`).join('\n');
   const lightSemantic = allSemanticTokens.map((t) => `  ${t.variable}: ${t.light};`).join('\n');
-  const themeInline = allSemanticTokens
-    .map((t) => `  --color-${t.variable.slice(2)}: var(${t.variable});`)
-    .join('\n');
-
-  return `/* Tinku Labs · Tinku Cobalt & Tinku Pure Black — Web Tokens (Tailwind CSS v4)
- * Fuente única derivada de https://design.tinkulabs.com/desktop/design-tokens.json
- * Misma paleta semántica que Desktop y Mobile; aplica geometría editorial Web (38–44 px).
- */
-@import "tailwindcss";
-
-@theme inline {
-${themeInline}
-  --color-obsidian: var(--obsidian);
-  --color-pure-black: var(--pure-black);
-  --color-sillar: var(--sillar);
-  --color-glacier: var(--glacier);
-  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-brand: "Poppins", "Inter", system-ui, sans-serif;
-}
-
-:root {
+  return `:root {
 ${baseVars}
 
   /* Escala Brand (0–9) · primaryShade: 6 */
@@ -448,6 +428,30 @@ ${lightSemantic}
   color-scheme: light;
 }
 `;
+}
+
+export function generateWebTokensCss(): string {
+  const themeInline = allSemanticTokens
+    .map((t) => `  --color-${t.variable.slice(2)}: var(${t.variable});`)
+    .join('\n');
+
+  return `/* Tinku Labs · Tinku Cobalt & Tinku Pure Black — Web Tokens (Tailwind CSS v4)
+ * Fuente única derivada de https://design.tinkulabs.com/desktop/design-tokens.json
+ * Misma paleta semántica que Desktop y Mobile; aplica geometría editorial Web (38–44 px).
+ */
+@import "tailwindcss";
+
+@theme inline {
+${themeInline}
+  --color-obsidian: var(--obsidian);
+  --color-pure-black: var(--pure-black);
+  --color-sillar: var(--sillar);
+  --color-glacier: var(--glacier);
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-brand: "Poppins", "Inter", system-ui, sans-serif;
+}
+
+${generateWebPaletteCss()}`;
 }
 
 export interface PlatformErgonomicsRow {

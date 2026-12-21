@@ -25,7 +25,8 @@ export const GET: APIRoute = ({ site }) => {
 
 - [Web LLM Specification](${origin}/web/llms.txt): Reglas editoriales y SaaS (controles de 38–44 px, subrayado deslizante de 2 px, grillas anchas).
 - [Raw Tailwind v4 Tokens CSS](${origin}/web/tokens.css): Variables CSS y bloque @theme derivados de design-tokens.json.
-- [Web Platform Guide](${origin}/web): Especificación base y hoja de ruta Web.
+- [Web · Landing](${origin}/web): Guía de composición, medidas y demostración interactiva.
+- [Movimiento y narrativa de producto](${origin}/web/TINKU-WEB-MOTION.md): Escenas, resortes, parallax, SVG, móvil, accesibilidad y presentaciones.
 
 ## 3. Tinku Mobile (iOS & Android Touch)
 

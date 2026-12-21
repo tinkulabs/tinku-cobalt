@@ -12,7 +12,7 @@ El sistema conserva la identidad **Tinku Cobalt** (oso de anteojos, `#2455E6` Az
 | Plataforma | Estado | Stack objetivo | Rutas |
 | :--- | :--- | :--- | :--- |
 | **Desktop** | Activa | Rust + `iced 0.14` | `/desktop/*`, `/identidad/desktop` |
-| **Web** | Próximamente | Astro + Tailwind / React | `/web`, `/identidad/web` |
+| **Web** | Landing activa | Astro + Tailwind / React | `/web`, `/web/dashboards`, `/identidad/web` |
 | **Mobile** | Próximamente | iOS y Android (táctil) | `/mobile`, `/identidad/mobile` |
 
 ## Fuente única de verdad y archivos para IA
@@ -37,7 +37,7 @@ Toda la documentación, vistas de ejemplo y el generador `src/tinku.rs` consumen
     │   ├── llms.txt.ts              # Índice raíz para LLMs
     │   ├── identidad/               # Identidad separada: núcleo, desktop, web y mobile
     │   ├── desktop/                 # Guía completa + design-tokens.json + AI-GUIDELINES.md + llms.txt
-    │   ├── web/index.astro          # Hoja de ruta Web
+    │   ├── web/                     # Landing (TINKU-WEB-MOTION.md), tokens y Dashboards
     │   └── mobile/index.astro       # Hoja de ruta Mobile
     └── styles/global.css
 ```

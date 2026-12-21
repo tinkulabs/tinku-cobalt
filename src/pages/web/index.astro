@@ -1,109 +1,176 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import DocsLayout from '../../layouts/DocsLayout.astro';
 import Icon from '../../components/Icon.astro';
-import BearTopography from '../../components/BearTopography.astro';
 import CodeBlock from '../../components/CodeBlock.astro';
-import { generateWebTokensCss, semanticTokenCount } from '../../data/tokens';
+import { landingChapters, webNavGroups } from '../../data/navigation';
+import { generateWebTokensCss } from '../../data/tokens';
+import { compiledContent } from '../../../TINKU-WEB-MOTION.md';
 
-const tailwindTokensCss = generateWebTokensCss();
+// El Markdown descargable es también la fuente de los capítulos y sus ejemplos.
+const guide = (await compiledContent())
+  .replaceAll('href="./tinku-web-motion.html', 'data-astro-reload href="/web/tinku-web-motion.html')
+  .replaceAll('href="https://design.tinkulabs.com/', 'href="/')
+  .replaceAll('<table>', '<div class="table-scroll"><table>')
+  .replaceAll('</table>', '</table></div>');
+const chapters = guide.split(/(?=<h2\b)/).slice(1);
+const language = (block: string) => block.match(/data-language="([^"]+)"/)?.[1] ?? 'Ejemplo';
+const sections = landingChapters.map((chapter) => {
+  const html = chapters[chapter.number - 1];
+  if (html?.match(/^<h2\b[^>]*>(\d+)\./)?.[1] !== String(chapter.number)) {
+    throw new Error(`Revisa el capítulo ${chapter.number} en TINKU-WEB-MOTION.md`);
+  }
+  return { ...chapter, blocks: html.split(/(<pre\b[\s\S]*?<\/pre>)/) };
+});
 ---
 
-<BaseLayout
-  title="Tinku Web · Tinku Cobalt · Especificación y Hoja de ruta"
-  description="Reglas cromáticas, hoja CSS Tailwind v4 y diferenciación ergonómica de Tinku Web dentro del sistema de diseño Tinku Cobalt de Tinku Labs."
+<DocsLayout
+  title="Landing · Movimiento y narrativa · Tinku Web"
+  description="Guía de landing de Tinku Labs: composición, márgenes, tipografía, animaciones de portada, capítulos, parallax y accesibilidad."
   activeSection="web"
-  brandSub="Web · Roadmap"
-  breadcrumbs={[{ name: 'Tinku Web', href: '/web' }]}
+  brandSub="Web · Landing"
+  navGroups={webNavGroups}
+  breadcrumbSection="Tinku Web"
+  breadcrumbCurrent="Landing"
 >
-  <main class="landing-main">
-    <div class="t-crumb">
-      <a href="/">Inicio</a>
-      <span>/</span>
-      <span>Tinku Web</span>
+  <section id="landing" data-spy-section="landing" data-spy-label="Landing">
+    <div class="t-intro">
+      <div>
+        <h1 class="t-section-title">Movimiento y narrativa</h1>
+        <p>La portada de una landing en tres escenas. Elige 01, 02 o 03 para ver cómo el oso se transforma en órbitas y da paso a la acción.</p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <a class="t-btn primary lg" href="/web/tinku-web-motion.html" target="_blank" rel="noopener">
+          Abrir demo <Icon name="arrow-up-right" />
+        </a>
+        <a class="t-btn lg" href="/web/TINKU-WEB-MOTION.md" download>
+          <Icon name="download" /> Guía .md
+        </a>
+      </div>
     </div>
 
-    <section class="t-hero">
-      <BearTopography variant="hero-compact" animated={true} />
-      <div class="mb-3 flex items-center gap-2 flex-wrap">
-        <span class="t-badge" style="background:rgba(255,255,255,0.14);border-color:rgba(255,255,255,0.3);color:#ffffff;">
-          Tokens listos · Librería UI en Fase 2
-        </span>
-        <span class="t-badge" style="background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.2);color:#F4F1E9;">
-          Astro · Tailwind CSS v4 · React
-        </span>
-      </div>
-      <h1>Tinku Web</h1>
-      <p>
-        Comparte el 100 % de los {semanticTokenCount} tokens cromáticos de <strong>Tinku Cobalt · Pure Black</strong> con
-        Desktop y Mobile, pero aplica una geometría editorial y SaaS propia (controles de <code>38–44 px</code>,
-        subrayado deslizante y grillas amplias).
-      </p>
-      <div class="flex items-center gap-3 flex-wrap">
-        <a href="/web/tokens.css" target="_blank" rel="noopener" class="t-btn sillar lg">
-          <Icon name="file-code" size={16} />
-          Descargar tokens.css
-        </a>
-        <a href="/web/llms.txt" target="_blank" rel="noopener" class="t-btn plain lg">
-          <Icon name="terminal-2" size={16} />
-          /web/llms.txt para IA
-        </a>
-        <a href="/identidad#web" class="t-btn plain lg">
-          <Icon name="paw" size={16} />
-          Identidad Web
-        </a>
-      </div>
+    <iframe
+      class="preview"
+      src="/web/tinku-web-motion.html?preview"
+      title="Portada interactiva: promesa, transformación y acción"
+    ></iframe>
+    <noscript><style is:inline>.preview { display: none }</style></noscript>
+
+    <nav class="resources" aria-label="Recursos de landing">
+      <a href="/web#composicion"><Icon name="layout-sidebar" /> Márgenes y tipografía</a>
+      <a href="/web/tinku-web-motion.html#profundidad" target="_blank" rel="noopener"><Icon name="sparkles" /> Ver destellos</a>
+      <a href="/web/tokens.css" download><Icon name="file-code" /> tokens.css</a>
+      <a href="/web/llms.txt" target="_blank" rel="noopener"><Icon name="terminal-2" /> llms.txt</a>
+      <a href="/identidad#web"><Icon name="paw" /> Identidad Web</a>
+    </nav>
+  </section>
+
+  {sections.map(({ id, label, blocks }) => (
+    <section id={id} data-spy-section={id} data-spy-label={label} class="guide">
+      {blocks.map((block) => block.startsWith('<pre') ? (
+        <div class="t-box example">
+          <div class="flex items-center justify-between gap-3">
+            <small>{language(block)}</small>
+            <button type="button" class="t-btn" data-copy-target>
+              <Icon name="copy" size={15} /> Copiar
+            </button>
+          </div>
+          <Fragment set:html={block} />
+        </div>
+      ) : <Fragment set:html={block} />)}
+      {id === 'integracion' && (
+        <details>
+          <summary>Ver y copiar los tokens CSS de Tailwind v4</summary>
+          <CodeBlock code={generateWebTokensCss()} label="/web/tokens.css" />
+        </details>
+      )}
     </section>
+  ))}
+</DocsLayout>
 
-    <div class="t-cols my-8">
-      <section class="t-box">
-        <h3>Reglas ergonómicas Web (diferencia frente a Desktop)</h3>
-        <div class="t-spec">
-          <span>Altura de controles</span>
-          <code>38–44 px (nunca 28 px de escritorio)</code>
-        </div>
-        <div class="t-spec">
-          <span>Navegación superior</span>
-          <code>Texto limpio + línea deslizante 2 px (sin bloques negros en Light)</code>
-        </div>
-        <div class="t-spec">
-          <span>Contenedores y disposición</span>
-          <code>Grillas 1170–1260 px, tarjetas, tablas y modales</code>
-        </div>
-        <div class="t-spec">
-          <span>Portadas editoriales</span>
-          <code>Azul Cobalto #2455E6 + patrón Encuentro + CTA Sillar</code>
-        </div>
-      </section>
-
-      <section class="t-box">
-        <h3>Estado de entregables Web</h3>
-        <div class="t-spec">
-          <span>{semanticTokenCount} tokens Light / Pure Black</span>
-          <a href="/web/tokens.css" target="_blank" rel="noopener">Activo (/web/tokens.css) →</a>
-        </div>
-        <div class="t-spec">
-          <span>Especificación para agentes IA</span>
-          <a href="/web/llms.txt" target="_blank" rel="noopener">Activo (/web/llms.txt) →</a>
-        </div>
-        <div class="t-spec">
-          <span>Componentes Astro / React</span>
-          <span class="t-badge">Fase 2</span>
-        </div>
-        <div class="t-spec">
-          <span>Consolas web IA y tablas de datos</span>
-          <span class="t-badge">Fase 2</span>
-        </div>
-      </section>
-    </div>
-
-    <h2>Hoja oficial de tokens para Tailwind CSS v4</h2>
-    <p>
-      Generada automáticamente desde <a href="/desktop/design-tokens.json" target="_blank" rel="noopener"><code>design-tokens.json</code></a>
-      y publicada en <a href="/web/tokens.css" target="_blank" rel="noopener"><code>/web/tokens.css</code></a> para
-      importarla directamente en cualquier repositorio web de Tinku Labs.
-    </p>
-    <div data-scroll-reveal class="mt-3 mb-10">
-      <CodeBlock code={tailwindTokensCss} label="/web/tokens.css (Tailwind v4 + Light & Pure Black)" />
-    </div>
-  </main>
-</BaseLayout>
+<style>
+  .t-intro { align-items: center; }
+  .t-intro p { max-width: 59ch; margin-bottom: 0; }
+  .preview {
+    display: block;
+    width: 100%;
+    height: clamp(420px, 36vw, 540px);
+    border: 1px solid var(--line-strong);
+    border-radius: 1rem;
+    background: var(--background);
+  }
+  .resources { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: .75rem; }
+  .resources a {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    min-height: 44px;
+    font-size: .84rem;
+    color: var(--muted);
+  }
+  .resources a:hover { color: var(--accent); }
+  .guide {
+    margin-top: clamp(2.5rem, 5vw, 5rem);
+    padding-top: 2rem;
+    border-top: 1px solid var(--line);
+    font-size: .94rem;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+  }
+  .guide :global(h2) {
+    font: 700 clamp(1.4rem, 2.4vw, 2rem)/1.2 var(--font-brand);
+    letter-spacing: -.04em;
+    margin: 0 0 1.2rem;
+    text-wrap: balance;
+  }
+  .guide :global(h3) { margin: 2rem 0 .75rem; font-size: 1.15rem; }
+  .guide :global(p), .guide :global(li) { max-width: 82ch; color: var(--muted); margin-block: .75rem; }
+  .guide :global(strong) { color: var(--ink); font-weight: 600; }
+  .guide :global(ol) { padding-left: 1.4rem; list-style: decimal; }
+  .guide :global(ul:not(.contains-task-list)) { padding-left: 1.4rem; list-style: disc; }
+  .guide :global(li::marker) { color: var(--accent); }
+  .guide :global(.table-scroll) {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: .85rem;
+    margin-block: 1.5rem;
+  }
+  .guide :global(table) {
+    width: 100%;
+    font-size: .875rem;
+    line-height: 1.55;
+    text-align: left;
+    font-variant-numeric: tabular-nums;
+  }
+  .guide :global(:is(th, td)) {
+    min-width: 9rem;
+    padding: .85rem 1rem;
+    vertical-align: top;
+    overflow-wrap: normal;
+  }
+  .guide :global(th) { background: var(--raised); font-weight: 600; }
+  .guide :global(td) { color: var(--muted); border-top: 1px solid var(--line); }
+  .guide :global(td:first-child) { color: var(--ink); font-weight: 500; }
+  .guide :global(td:last-child) { min-width: 15rem; }
+  .guide :global(code) { font-size: .82rem; overflow-wrap: anywhere; }
+  .example { margin-block: 1.5rem; }
+  .example small { text-transform: uppercase; letter-spacing: .06em; }
+  .guide :global(pre) {
+    max-height: 28rem;
+    overflow: auto;
+    white-space: pre;
+    margin-top: .8rem;
+    padding: 1rem;
+    border-radius: .65rem;
+  }
+  .guide :global(pre code) { color: inherit; }
+  summary { cursor: pointer; color: var(--accent); margin-block: 1rem; }
+  @media (max-width: 560px) {
+    .guide :global(:is(th,td)) { padding: .65rem; min-width: 7rem; }
+    .guide :global(td:last-child) { min-width: 11rem; }
+  }
+  @media print {
+    .preview, .example button { display: none; }
+    .guide :global(pre) { max-height: none; white-space: pre-wrap; }
+    .guide :global(.table-scroll) { overflow: visible; }
+  }
+</style>

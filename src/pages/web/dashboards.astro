@@ -1,0 +1,18 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import { webPlatforms } from '../../data/navigation';
+---
+
+<DocsLayout
+  title="Dashboards · Tinku Web"
+  activeSection="web"
+  brandSub="Web · Dashboards"
+  navGroups={[webPlatforms]}
+  breadcrumbSection="Tinku Web"
+  breadcrumbSectionHref="/web"
+  breadcrumbCurrent="Dashboards"
+>
+  <div class="t-intro">
+    <h1 class="t-section-title">Dashboards</h1>
+  </div>
+</DocsLayout>

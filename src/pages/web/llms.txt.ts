@@ -16,8 +16,17 @@ export const GET: APIRoute = ({ site }) => {
 - [Design Tokens JSON](${origin}/desktop/design-tokens.json): Fuente única de verdad cromática compartida por las tres plataformas.
 - [Official Brand Vector Mark](${origin}/images/tinku-bear.svg): Isotipo oficial del oso de anteojos en SVG.
 - [Web Identity Guide](${origin}/identidad#web): Reglas editoriales, cabeceras, favicons y OpenGraph.
+- [Movimiento y narrativa de producto](${origin}/web/TINKU-WEB-MOTION.md): escenas, resortes, parallax, SVG, móvil, accesibilidad y presentaciones.
+- [Demo interactiva](${origin}/web/tinku-web-motion.html): portada, capítulos, destellos y lectura lineal.
 
-## Web Ergonomics Rules (How Web Differs from Desktop & Mobile)
+## Perfil landing · composición de la home de Tinku Labs
+
+- Sigue la guía de movimiento. Contenedor min(87%, 1320px), márgenes de 1.25rem hasta 760px. Cabecera fija de 84px (72px hasta 1070px).
+- Titulares Inter 500, marca y subtítulos de pasos Space Grotesk 700. Fondo --background, texto --ink, fragmento --accent, CTA --primary / --on-primary.
+- Scroll nativo reversible: promesa, transformación y acción en 0 / .36 / 1. Con movimiento reducido, sin JS o al imprimir, ofrece lectura lineal.
+- Única excepción decorativa a la regla de degradados: destellos laterales locales de la guía §7.1, indigo en proceso y subtle en recursos. Mantén el centro neutro y las superficies de interfaz sin halos.
+
+## Perfil web · por defecto para otros productos
 
 - Control Heights: 38–44 px (do NOT copy Desktop's compact 28 px toolbars).
 - Top Navigation: Sticky header with clean text links and a 2 px sliding bottom indicator (#F5F7FA white in Dark; #193EBC cobalt in Light). Avoid heavy black button pills in Light mode.

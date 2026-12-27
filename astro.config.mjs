@@ -16,7 +16,7 @@ export default defineConfig({
     '/identidad/desktop': '/identidad#desktop',
     '/identidad/web': '/identidad#web',
     '/identidad/mobile': '/identidad#mobile',
-    '/desktop/color': '/desktop#color',
+    '/desktop/color': '/color',
     '/desktop/tipografia': '/desktop#tipografia',
     '/desktop/iconos': '/desktop#iconos',
     '/desktop/movimiento': '/desktop#movimiento',

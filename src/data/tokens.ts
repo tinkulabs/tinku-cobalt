@@ -139,15 +139,7 @@ export const forbiddenDarkSurfaceColors: ForbiddenDarkColor[] =
   rawDesignTokens.aiRules.forbiddenDarkSurfaceColors;
 
 export function getContrastColor(hex: string): '#0B1019' | '#F5F7FA' {
-  const cleanHex = hex.replace('#', '');
-  const r = parseInt(cleanHex.substring(0, 2), 16) / 255;
-  const g = parseInt(cleanHex.substring(2, 4), 16) / 255;
-  const b = parseInt(cleanHex.substring(4, 6), 16) / 255;
-
-  const toLinear = (c: number) => (c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4));
-  const luminance = 0.2126 * toLinear(r) + 0.7152 * toLinear(g) + 0.0722 * toLinear(b);
-
-  return luminance > 0.36 ? '#0B1019' : '#F5F7FA';
+  return getContrastRatio(hex, '#0B1019') >= getContrastRatio(hex, '#F5F7FA') ? '#0B1019' : '#F5F7FA';
 }
 
 export function getContrastRatio(hexA: string, hexB: string): number {
@@ -155,7 +147,7 @@ export function getContrastRatio(hexA: string, hexB: string): number {
     const clean = hex.replace('#', '');
     const [r, g, b] = [0, 2, 4].map((offset) => {
       const channel = parseInt(clean.slice(offset, offset + 2), 16) / 255;
-      return channel <= 0.03928 ? channel / 12.92 : Math.pow((channel + 0.055) / 1.055, 2.4);
+      return channel <= 0.04045 ? channel / 12.92 : Math.pow((channel + 0.055) / 1.055, 2.4);
     });
     return 0.2126 * r + 0.7152 * g + 0.0722 * b;
   };
@@ -310,7 +302,7 @@ export function generateRustTokensModule(): string {
       .join('\n');
 
   return `//! Tinku Labs · Tinku Cobalt Desktop (Variante Tinku Pure Black)
-//! Fuente única derivada de design-tokens.json para aplicaciones nativas en Rust + iced 0.14.
+//! Paleta global de https://design.tinkulabs.com/design-tokens.json para Rust + iced 0.14.
 //! Prohibido escribir colores HEX directamente en las vistas: consume siempre SemanticPalette.
 
 use iced::Color;
@@ -418,13 +410,19 @@ ${darkVars}
 }
 
 :root,
-[data-theme="dark"] {
+[data-theme="dark"],
+[data-mantine-color-scheme="dark"] {
 ${darkSemantic}
+  --hover: var(--primary-hover);
+  --pressed: var(--primary-pressed);
   color-scheme: dark;
 }
 
-[data-theme="light"] {
+[data-theme="light"],
+[data-mantine-color-scheme="light"] {
 ${lightSemantic}
+  --hover: var(--primary-hover);
+  --pressed: var(--primary-pressed);
   color-scheme: light;
 }
 `;
@@ -436,13 +434,15 @@ export function generateWebTokensCss(): string {
     .join('\n');
 
   return `/* Tinku Labs · Tinku Cobalt & Tinku Pure Black — Web Tokens (Tailwind CSS v4)
- * Fuente única derivada de https://design.tinkulabs.com/desktop/design-tokens.json
+ * Fuente única derivada de https://design.tinkulabs.com/design-tokens.json
  * Misma paleta semántica que Desktop y Mobile; aplica geometría editorial Web (38–44 px).
+ * Bordes: border-line / border-default-border en reposo, hover:border-line-strong al pasar el puntero.
  */
 @import "tailwindcss";
 
 @theme inline {
 ${themeInline}
+  --color-default-border: var(--line);
   --color-obsidian: var(--obsidian);
   --color-pure-black: var(--pure-black);
   --color-sillar: var(--sillar);
@@ -451,8 +451,39 @@ ${themeInline}
   --font-brand: "Poppins", "Inter", system-ui, sans-serif;
 }
 
+@layer base {
+  *, ::before, ::after, ::backdrop, ::file-selector-button {
+    border-color: var(--line);
+  }
+}
+
 ${generateWebPaletteCss()}`;
 }
+
+export const mantineBorderCss = `:root[data-mantine-color-scheme] {
+  --mantine-color-default-border: var(--line);
+}
+
+[data-mantine-color-scheme] :is(.mantine-Paper-root, .mantine-Card-root) {
+  --paper-border-color: var(--line);
+}
+
+[data-mantine-color-scheme] .mantine-Input-wrapper[data-variant="default"]:not([data-error], [data-success]) {
+  --input-bd: var(--line);
+  --input-bd-focus: var(--focus);
+}
+
+[data-mantine-color-scheme] .mantine-Popover-dropdown {
+  --popover-border-color: var(--line);
+}
+
+[data-mantine-color-scheme] .mantine-AppShell-root {
+  --app-shell-border-color: var(--line);
+}
+
+[data-mantine-color-scheme] .mantine-Table-table {
+  --table-border-color: var(--line);
+}`;
 
 export interface PlatformErgonomicsRow {
   dimension: string;
@@ -464,9 +495,9 @@ export interface PlatformErgonomicsRow {
 export const platformErgonomicsMatrix: PlatformErgonomicsRow[] = [
   {
     dimension: 'Paleta y semántica',
-    desktop: 'Compartida 100 %: Tinku Cobalt + Pure Black (#000000 / #101010) y Light (#F7F8FA / #FFFFFF)',
-    web: 'Compartida 100 %: mismos 34 tokens vía CSS Variables y Tailwind v4 (@theme)',
-    mobile: 'Compartida 100 %: mismos tokens Pure Black OLED (#000000) y Light',
+    desktop: 'Compartida: SemanticPalette en Rust',
+    web: `Compartida: ${semanticTokenCount} tokens vía variables CSS y Tailwind v4 (@theme)`,
+    mobile: 'Compartida: mismos tokens Light y Dark (Pure Black OLED)',
   },
   {
     dimension: 'Altura de controles',
@@ -488,9 +519,9 @@ export const platformErgonomicsMatrix: PlatformErgonomicsRow[] = [
   },
   {
     dimension: 'Artefactos para IA',
-    desktop: '/desktop/design-tokens.json · /desktop/tinku.rs · tinkulabs-rust-skills',
-    web: '/web/tokens.css · /web/llms.txt · /desktop/design-tokens.json',
-    mobile: '/mobile/llms.txt · /desktop/design-tokens.json',
+    desktop: '/desktop/tinku.rs · tinkulabs-rust-skills',
+    web: '/web/tokens.css · /web/llms.txt',
+    mobile: '/mobile/llms.txt',
   },
 ];
 
@@ -555,7 +586,7 @@ pub fn ai_panel(mode: ThemeMode) -> container::Style {
         background: Some(Background::Color(t.ai_surface)),
         text_color: Some(t.ink),
         border: Border {
-            color: t.ai_border,
+            color: t.line,
             width: 1.0,
             radius: 12.0.into(),
         },

@@ -1,17 +1,17 @@
 {
   "meta": {
-    "name": "Tinku Cobalt Desktop",
+    "name": "Tinku Cobalt",
     "variant": "Tinku Pure Black",
     "version": "2.0.0",
     "organization": "Tinku Labs",
-    "targetStack": "Rust + iced 0.14",
+    "targetStack": "Desktop (Rust + iced 0.14), Web, Mobile",
     "primaryColor": "brand",
     "primaryShade": 6,
     "urls": {
-      "guide": "https://design.tinkulabs.com/desktop",
-      "tokens": "https://design.tinkulabs.com/desktop/design-tokens.json",
+      "guide": "https://design.tinkulabs.com/color",
+      "tokens": "https://design.tinkulabs.com/design-tokens.json",
       "aiGuidelines": "https://design.tinkulabs.com/desktop/AI-GUIDELINES.md",
-      "llms": "https://design.tinkulabs.com/desktop/llms.txt"
+      "llms": "https://design.tinkulabs.com/llms.txt"
     }
   },
   "base": [
@@ -90,8 +90,8 @@
       { "index": 1, "token": "dark.1", "hex": "#E4E4E7", "rgb": [228, 228, 231], "usage": "Texto de controles" },
       { "index": 2, "token": "dark.2", "hex": "#A1A1AA", "rgb": [161, 161, 170], "usage": "Texto secundario" },
       { "index": 3, "token": "dark.3", "hex": "#858585", "rgb": [133, 133, 133], "usage": "Controles auxiliares" },
-      { "index": 4, "token": "dark.4", "hex": "#525252", "rgb": [82, 82, 82], "usage": "Bordes destacados" },
-      { "index": 5, "token": "dark.5", "hex": "#292929", "rgb": [41, 41, 41], "usage": "Divisores" },
+      { "index": 4, "token": "dark.4", "hex": "#292929", "rgb": [41, 41, 41], "usage": "Borde en reposo (Mantine)" },
+      { "index": 5, "token": "dark.5", "hex": "#292929", "rgb": [41, 41, 41], "usage": "Divisores y superficie presionada" },
       { "index": 6, "token": "dark.6", "hex": "#191919", "rgb": [25, 25, 25], "usage": "Superficies elevadas" },
       { "index": 7, "token": "dark.7", "hex": "#101010", "rgb": [16, 16, 16], "usage": "Tarjetas y paneles" },
       { "index": 8, "token": "dark.8", "hex": "#0C0C0C", "rgb": [12, 12, 12], "usage": "Barras de herramientas" },
@@ -106,8 +106,8 @@
       { "variable": "--toolbar", "key": "toolbar", "rustConst": "TOOLBAR", "label": "Barra de herramientas", "light": "#FFFFFF", "dark": "#0C0C0C" },
       { "variable": "--sidebar", "key": "sidebar", "rustConst": "SIDEBAR", "label": "Panel lateral", "light": "#FFFFFF", "dark": "#101010" },
       { "variable": "--canvas", "key": "canvas", "rustConst": "CANVAS", "label": "Lienzo de trabajo", "light": "#F7F8FA", "dark": "#000000" },
-      { "variable": "--line", "key": "line", "rustConst": "LINE", "label": "Bordes y divisores", "light": "#DCE2EB", "dark": "#292929" },
-      { "variable": "--line-strong", "key": "lineStrong", "rustConst": "LINE_STRONG", "label": "Bordes destacados", "light": "#C5CDD8", "dark": "#525252" },
+      { "variable": "--line", "key": "line", "rustConst": "LINE", "label": "Único borde por defecto en reposo (1 px)", "light": "#DCE2EB", "dark": "#292929" },
+      { "variable": "--line-strong", "key": "lineStrong", "rustConst": "LINE_STRONG", "label": "Solo hover o énfasis puntual; nunca en reposo", "light": "#C5CDD8", "dark": "#3A3A3A" },
       { "variable": "--surface-hover", "key": "surfaceHover", "rustConst": "SURFACE_HOVER", "label": "Superficie en hover", "light": "#EEF1F6", "dark": "#202020" },
       { "variable": "--surface-pressed", "key": "surfacePressed", "rustConst": "SURFACE_PRESSED", "label": "Superficie presionada", "light": "#E4E8EF", "dark": "#292929" }
     ],
@@ -137,7 +137,7 @@
     "aiAndStatus": [
       { "variable": "--ai", "key": "ai", "rustConst": "AI", "label": "Acento IA", "light": "#036A89", "dark": "#73DCFF" },
       { "variable": "--ai-surface", "key": "aiSurface", "rustConst": "AI_SURFACE", "label": "Superficie IA", "light": "#E4F7FF", "dark": "#101010" },
-      { "variable": "--ai-border", "key": "aiBorder", "rustConst": "AI_BORDER", "label": "Borde contenedor IA", "light": "#B8E6F5", "dark": "#303030" },
+      { "variable": "--ai-border", "key": "aiBorder", "rustConst": "AI_BORDER", "label": "Borde de énfasis específico de IA", "light": "#B8E6F5", "dark": "#303030" },
       { "variable": "--success", "key": "success", "rustConst": "SUCCESS", "label": "Éxito (Success)", "light": "#05744E", "dark": "#34D399" },
       { "variable": "--warning", "key": "warning", "rustConst": "WARNING", "label": "Advertencia (Warning)", "light": "#895300", "dark": "#FBBF24" },
       { "variable": "--danger", "key": "danger", "rustConst": "DANGER", "label": "Peligro (Danger)", "light": "#B5223B", "dark": "#FF626F" },
@@ -189,7 +189,7 @@
       "sidebar": "#101010",
       "canvas": "#000000",
       "line": "#292929",
-      "lineStrong": "#525252",
+      "lineStrong": "#3A3A3A",
       "surfaceHover": "#202020",
       "surfacePressed": "#292929",
       "ink": "#F5F7FA",
@@ -225,6 +225,9 @@
       "Prohibir colores HEX escritos directamente en las vistas.",
       "Utilizar negro puro #000000 como fondo principal del modo Dark.",
       "Utilizar grises neutros para todas las superficies oscuras.",
+      "Usar --line (#292929 Dark / #DCE2EB Light) como único borde por defecto en reposo de 1 px para tarjetas, paneles, inputs, modales, tablas y divisores.",
+      "Reservar --line-strong (#3A3A3A Dark / #C5CDD8 Light) solo para :hover o énfasis puntual, nunca en reposo. Usar --focus para el foco visible por teclado.",
+      "En Web, mapear los bordes en reposo de Paper, Card, Input, Popover, AppShell y default-border a var(--line) en Tailwind y Mantine. Usar border-line o border-default-border en Tailwind; cargar dark.4 como #292929 en Mantine. No usar #525252 ni blancos con alta opacidad como borde en reposo.",
       "Reservar el azul cobalto (#2455E6) para acciones principales.",
       "Reservar el cian glaciar (#73DCFF / #036A89) para inteligencia artificial.",
       "Utilizar blanco (#F5F7FA con texto #0B1019) para la navegación activa en Dark y cobalto suave (#E4ECFF con texto #193EBC) en Light.",

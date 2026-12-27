@@ -1,7 +1,6 @@
 ---
 import DocsLayout from '../../layouts/DocsLayout.astro';
 import IntroSection from '../../components/sections/desktop/IntroSection.astro';
-import ColorSection from '../../components/sections/desktop/ColorSection.astro';
 import TipografiaSection from '../../components/sections/desktop/TipografiaSection.astro';
 import IconosSection from '../../components/sections/desktop/IconosSection.astro';
 import MovimientoSection from '../../components/sections/desktop/MovimientoSection.astro';
@@ -14,7 +13,7 @@ import { desktopNavGroups } from '../../data/navigation';
 
 <DocsLayout
   title="Tinku Cobalt · Tinku Desktop (Rust e iced)"
-  description="Sistema de diseño Tinku Cobalt de Tinku Labs para aplicaciones nativas de escritorio en Rust e iced: paleta, escalas, componentes, Tinku PDF y código Rust."
+  description="Sistema de diseño Tinku Cobalt para aplicaciones nativas en Rust e iced: componentes, Tinku PDF, código Rust y acceso a la paleta global."
   activeSection="desktop"
   brandSub="Desktop · Rust"
   navGroups={desktopNavGroups}
@@ -22,7 +21,6 @@ import { desktopNavGroups } from '../../data/navigation';
   breadcrumbCurrent="Introducción"
 >
   <IntroSection />
-  <ColorSection />
   <TipografiaSection />
   <IconosSection />
   <MovimientoSection />

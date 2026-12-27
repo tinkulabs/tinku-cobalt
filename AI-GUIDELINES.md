@@ -5,7 +5,8 @@ Especificación técnica oficial e inequívoca para que cualquier agente de IA (
 ## Fuentes canónicas y Agent Skills
 
 - **Guía interactiva:** `https://design.tinkulabs.com/desktop`
-- **Fuente única de verdad (JSON):** `https://design.tinkulabs.com/desktop/design-tokens.json`
+- **Guía global de color y contraste:** `https://design.tinkulabs.com/color`
+- **Fuente única de verdad (JSON):** `https://design.tinkulabs.com/design-tokens.json`
 - **Módulo Rust descargable:** `https://design.tinkulabs.com/desktop/tinku.rs`
 - **Directrices para agentes IA (Markdown):** `https://design.tinkulabs.com/desktop/AI-GUIDELINES.md`
 - **Índice compacto para LLMs:** `https://design.tinkulabs.com/desktop/llms.txt`
@@ -23,11 +24,17 @@ Especificación técnica oficial e inequívoca para que cualquier agente de IA (
 3. **Prohibir colores HEX o tuplas RGB escritas directamente en las vistas (`view()`).**
 4. **No utilizar los colores predeterminados de `iced` cuando exista un token de Tinku.**
 5. **Utilizar negro puro `#000000` como fondo principal (`--background`) y lienzo (`--canvas`) del modo Dark.**
-6. **Utilizar exclusivamente grises neutros para todas las superficies estructurales oscuras** (`#0C0C0C` barras, `#101010` paneles/tarjetas, `#191919` superficies elevadas, `#202020` hover, `#292929` divisores/pressed, `#525252` bordes destacados).
+6. **Utilizar exclusivamente grises neutros para todas las superficies estructurales oscuras** (`#0C0C0C` barras, `#101010` paneles/tarjetas, `#191919` superficies elevadas, `#202020` hover, `#292929` superficie presionada).
 7. **Reservar el Azul Cobalto (`#2455E6`) para acciones principales** (`--primary`, con `--primary-hover: #3565ED`, `--primary-pressed: #193EBC`, `--on-primary: #FFFFFF`).
 8. **Reservar el Cian Glaciar (`#73DCFF` en Dark / `#036A89` en Light) para funciones de Inteligencia Artificial** (`--ai`, `--ai-surface`, `--ai-border`).
 9. **Utilizar blanco (`#F5F7FA`) con texto `#0B1019` para la navegación activa en Dark, y cobalto suave (`#E4ECFF`) con texto `#193EBC` para la navegación activa en Light** (`--nav-active` / `--nav-active-ink`). No usar pastillas negras en modo Light.
 10. **Mantener intacto el color original de los documentos PDF y medios en ambos temas**, y **evitar degradados, resplandores (`box-shadow` azulados) y transparencias azuladas**.
+
+### Bordes obligatorios en Desktop, Web y Mobile
+
+- **En reposo:** `--line` (`#292929` Dark / `#DCE2EB` Light) es el único borde por defecto de `1 px` para tarjetas, paneles, inputs, modales, tablas y divisores.
+- **En interacción:** `--line-strong` (`#3A3A3A` Dark / `#C5CDD8` Light) solo se usa en `:hover` o énfasis puntual, nunca en reposo. Usa `--focus` para el foco visible por teclado.
+- **Web:** mapea los bordes de `Paper`, `Card`, `Input`, `Popover`, `AppShell` y `default-border` en reposo a `var(--line)`, sin `#525252` ni blancos con alta opacidad. En Tailwind usa `border-line` o `border-default-border`; en Mantine carga `dark.4` como `#292929`. El [mapeo CSS exacto](https://design.tinkulabs.com/color#bordes) cubre `--paper-border-color`, `--input-bd`, `--popover-border-color`, `--app-shell-border-color` y `--mantine-color-default-border`.
 
 ### Colores prohibidos en superficies generales del modo Dark
 
@@ -81,7 +88,7 @@ Estos colores pueden existir únicamente en constantes corporativas o en la esca
 | `dark.1` | `#E4E4E7` | `[228, 228, 231]` | Texto e iconografía de controles |
 | `dark.2` | `#A1A1AA` | `[161, 161, 170]` | Texto secundario |
 | `dark.3` | `#858585` | `[133, 133, 133]` | Controles auxiliares y rieles |
-| `dark.4` | `#525252` | `[82, 82, 82]` | Bordes destacados |
+| `dark.4` | `#292929` | `[41, 41, 41]` | Borde en reposo (Mantine); coincide con `--line` en Dark |
 | `dark.5` | `#292929` | `[41, 41, 41]` | Divisores y superficie presionada |
 | `dark.6` | `#191919` | `[25, 25, 25]` | Superficies elevadas y hover de navegación |
 | `dark.7` | `#101010` | `[16, 16, 16]` | Tarjetas, paneles laterales y superficie IA |
@@ -102,8 +109,8 @@ Estos colores pueden existir únicamente en constantes corporativas o en la esca
 | `--toolbar` | `toolbar` | `#FFFFFF` | `#0C0C0C` | Barras superiores y barras de herramientas |
 | `--sidebar` | `sidebar` | `#FFFFFF` | `#101010` | Paneles laterales de navegación o inspector |
 | `--canvas` | `canvas` | `#F7F8FA` | `#000000` | Escenario central detrás de páginas PDF o vídeo |
-| `--line` | `line` | `#DCE2EB` | `#292929` | Divisores estructurales y bordes por defecto (`1 px`) |
-| `--line-strong` | `line_strong` | `#C5CDD8` | `#525252` | Bordes enfatizados y borde en estado hover |
+| `--line` | `line` | `#DCE2EB` | `#292929` | Único borde por defecto en reposo (`1 px`) |
+| `--line-strong` | `line_strong` | `#C5CDD8` | `#3A3A3A` | Solo hover o énfasis puntual; nunca en reposo |
 | `--surface-hover` | `surface_hover` | `#EEF1F6` | `#202020` | Fondo de controles secundarios al pasar el cursor |
 | `--surface-pressed` | `surface_pressed` | `#E4E8EF` | `#292929` | Fondo de controles secundarios al presionar |
 
@@ -145,7 +152,7 @@ Estos colores pueden existir únicamente en constantes corporativas o en la esca
 | :--- | :--- | :--- | :--- | :--- |
 | `--ai` | `ai` | `#036A89` | `#73DCFF` | Texto, borde activo e icono (`sparkles`) de funciones de IA |
 | `--ai-surface` | `ai_surface` | `#E4F7FF` | `#101010` | Fondo de paneles, tarjetas y botones de IA |
-| `--ai-border` | `ai_border` | `#B8E6F5` | `#303030` | Borde (`1 px`) de contenedores y botones de IA |
+| `--ai-border` | `ai_border` | `#B8E6F5` | `#303030` | Borde de énfasis específico de IA |
 | `--success` | `success` | `#05744E` | `#34D399` | Estado completado / validación correcta |
 | `--warning` | `warning` | `#895300` | `#FBBF24` | Advertencia preventiva |
 | `--danger` | `danger` | `#B5223B` | `#FF626F` | Error o acción destructiva |
@@ -160,10 +167,10 @@ Estos colores pueden existir únicamente en constantes corporativas o en la esca
 | Componente | `Active` (Normal) | `Hovered` | `Pressed` | `Selected` / Activo | `Disabled` | `Focused` |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Botón primario** | bg `primary`, fg `on_primary` | bg `primary_hover`, fg `on_primary` | bg `primary_pressed`, fg `on_primary` | — | bg `raised`, fg `disabled`, border `line` | border/ring `focus` |
-| **Botón secundario** | bg `surface`, fg `ink`, icon `icon`, border `line` | bg `surface_hover`, fg `ink`, border `line_strong` | bg `surface_pressed`, fg `ink`, border `line_strong` | bg `selected`, fg `selected_ink` | bg `raised`, fg `disabled`, border `line` | border `focus` |
+| **Botón secundario** | bg `surface`, fg `ink`, icon `icon`, border `line` | bg `surface_hover`, fg `ink`, border `line_strong` | bg `surface_pressed`, fg `ink`, border `line` | bg `selected`, fg `selected_ink` | bg `raised`, fg `disabled`, border `line` | border `focus` |
 | **Botón ghost / icono** | bg `transparent`, fg `muted`, icon `icon` | bg `surface_hover`, fg `ink` | bg `surface_pressed`, fg `ink` | bg `selected`, fg `selected_ink` | bg `transparent`, fg `disabled` | border `focus` |
 | **Pestaña de navegación** | bg `transparent`, fg `nav_ink` | bg `nav_hover`, fg `ink` | bg `nav_hover`, fg `ink` | bg `nav_active`, fg `nav_active_ink` | bg `transparent`, fg `disabled` | border `focus` |
-| **Botón / Acción IA** | bg `ai_surface`, fg `ai`, border `ai_border` | bg `surface_hover`, fg `ai`, border `ai` | bg `surface_pressed`, fg `ai`, border `ai` | bg `ai_surface`, fg `ai`, border `ai` | bg `raised`, fg `disabled`, border `line` | border `focus` |
+| **Botón / Acción IA** | bg `ai_surface`, fg `ai`, border `line` | bg `surface_hover`, fg `ai`, border `ai` | bg `surface_pressed`, fg `ai`, border `ai` | bg `ai_surface`, fg `ai`, border `ai` | bg `raised`, fg `disabled`, border `line` | border `focus` |
 | **Input / Select** | bg `surface`, fg `ink`, placeholder `muted`, border `line` | border `line_strong` | — | — | bg `raised`, fg `disabled`, border `line` | border `focus` (`1.5 px`) |
 
 ### Arquitectura recomendada en Rust (`tinkulabs-rust-skills`)
@@ -201,6 +208,7 @@ Estos colores pueden existir únicamente en constantes corporativas o en la esca
 - [ ] ¿Existen literales HEX (`#...`) o `Color::from_rgb8(...)` fuera de `src/tinku.rs`? *(Debe ser NO).*
 - [ ] ¿Aparece alguno de los colores prohibidos (`#111824`, `#192231`, `#283344`, `#192D59`, `#102936`, o `#0B1019` como fondo oscuro general)? *(Debe ser NO).*
 - [ ] ¿El fondo principal y el lienzo Dark usan `#000000` y las superficies usan `#0C0C0C` / `#101010` / `#191919`? *(Debe ser SÍ).*
+- [ ] ¿Los bordes por defecto en reposo usan solo `--line` de `1 px`, con `--line-strong` reservado para hover o énfasis puntual? *(Debe ser SÍ).*
 - [ ] ¿La pestaña de navegación activa usa `#F5F7FA` con texto `#0B1019` en Dark y `#E4ECFF` con texto `#193EBC` en Light? *(Debe ser SÍ).*
 - [ ] ¿Los documentos PDF e imágenes conservan su color original sin invertirse en modo Dark? *(Debe ser SÍ).*
 - [ ] ¿Todos los controles implementan los estados `Active`, `Hovered`, `Pressed`, `Selected`, `Disabled` y `Focused` con contraste WCAG AA? *(Debe ser SÍ).*

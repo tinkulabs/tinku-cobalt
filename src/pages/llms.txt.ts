@@ -1,7 +1,9 @@
 import type { APIRoute } from 'astro';
+import { aiMandatoryRules, semanticTokenCount } from '../data/tokens';
 
 export const GET: APIRoute = ({ site }) => {
   const origin = site ? site.origin : 'https://design.tinkulabs.com';
+  const ruleLines = aiMandatoryRules.map((rule) => `- ${rule}`).join('\n');
 
   const body = `# Tinku Cobalt Design System — Tinku Labs
 
@@ -9,9 +11,14 @@ export const GET: APIRoute = ({ site }) => {
 
 ## Shared Source of Truth & Brand Assets
 
-- [Design Tokens JSON](${origin}/desktop/design-tokens.json): Fuente única de verdad con variables base, escalas Brand/Dark 0–9 y los 34 tokens semánticos Light/Dark.
+- [Color y contraste](${origin}/color): Guía global para Desktop, Web y Mobile con validación WCAG AA y mapeo de bordes.
+- [Design Tokens JSON](${origin}/design-tokens.json): Fuente única de verdad con variables base, escalas Brand/Dark 0–9 y los ${semanticTokenCount} tokens semánticos Light/Dark.
 - [Official Bear Mark SVG](${origin}/images/tinku-bear.svg): Isotipo vectorial oficial del oso de anteojos de Tinku Labs.
 - [Brand Identity Guide](${origin}/identidad): Identidad visual, física y reglas por plataforma.
+
+## Reglas cromáticas obligatorias
+
+${ruleLines}
 
 ## 1. Tinku Desktop (Active · Rust + iced 0.14)
 

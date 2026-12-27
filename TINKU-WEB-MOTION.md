@@ -49,7 +49,7 @@ los criterios del apartado 11 en el formato entregado.
 
 ## 2. Contrato de diseño y prioridades
 
-1. **Norma:** accesibilidad, contenido real, [contrato Web](https://design.tinkulabs.com/web/llms.txt) y [fuente cromática](https://design.tinkulabs.com/desktop/design-tokens.json). La paleta ya existe. Este documento no la redefine.
+1. **Norma:** accesibilidad, contenido real, [contrato Web](https://design.tinkulabs.com/web/llms.txt) y [paleta global](https://design.tinkulabs.com/color) ([tokens JSON](https://design.tinkulabs.com/design-tokens.json)).
 2. **Referencia medida:** los intervalos, dimensiones y resortes indicados como «landing» proceden del frontend de Tinku Labs. Usa ese comportamiento para el movimiento.
 3. **Adaptación:** las reglas para diapositivas y el perfil web traducen la referencia a otros soportes. No presentes estas recomendaciones como valores extraídos del sitio.
 
@@ -70,7 +70,7 @@ No mezcles pesos de los dos perfiles en un mismo titular. En ambos perfiles, con
 |---|---|
 | Página, lienzo, panel, elevación | `--background`, `--canvas`, `--surface`, `--raised` |
 | Título, explicación, iconos y palabra destacada | `--ink`, `--muted`, `--icon`, `--accent` |
-| Separación / borde interactivo / foco | `--line` / `--line-strong` / `--focus` |
+| Borde en reposo (1 px) / hover / foco | `--line` / `--line-strong` / `--focus` |
 | Primario en superficie neutra | `--primary` → `--primary-hover` → `--primary-pressed`; texto `--on-primary` |
 | Secundario | `--surface` → `--surface-hover` → `--surface-pressed`; texto `--ink` |
 | Función real de IA | `--ai`, `--ai-surface`, `--ai-border`. Evitar cian en decoración genérica. |
@@ -78,7 +78,7 @@ No mezcles pesos de los dos perfiles en un mismo titular. En ambos perfiles, con
 
 En Tailwind v4 descarga `tokens.css` e impórtalo una vez en el punto de entrada CSS; ya incluye `@import "tailwindcss"` y `@theme inline`. Ejemplo de composición: `bg-background text-ink`, `font-brand font-bold`, `font-sans text-muted`, `bg-primary text-on-primary hover:bg-primary-hover`. Carga las fuentes: declarar la familia no descarga archivos. Para CSS plano o Tailwind v3 consume las variables semánticas del tema anfitrión. No pegues directivas de v4 en v3.
 
-La hoja Web usa `data-theme="dark|light"`; la home usa `data-mantine-color-scheme`. Conecta un único estado de tema a la hoja correspondiente. Si usas canvas, vuelve a leer los tokens con `getComputedStyle` cuando cambie ese estado. Mantén los colores originales de capturas y documentos.
+La hoja Web reconoce `data-theme="dark|light"` y `data-mantine-color-scheme="dark|light"`. Conecta un único estado de tema y sigue el [mapeo obligatorio de bordes](https://design.tinkulabs.com/color#bordes) para Tailwind y Mantine. Si usas canvas, vuelve a leer los tokens con `getComputedStyle` cuando cambie ese estado. Mantén los colores originales de capturas y documentos.
 
 ## 3. Composición antes de animar
 

@@ -1,0 +1,18 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ColorSection from '../../components/sections/ColorSection.astro';
+import { colorNavGroups } from '../../data/navigation';
+---
+
+<DocsLayout
+  title="Color y contraste · Tinku Cobalt"
+  description="Paleta global para Desktop, Web y Mobile: escalas Brand y Dark, tokens Light/Dark, bordes para Tailwind y Mantine y contraste WCAG AA."
+  activeSection="color"
+  brandSub="Design System"
+  navGroups={colorNavGroups}
+  breadcrumbSection="Inicio"
+  breadcrumbSectionHref="/"
+  breadcrumbCurrent="Color y contraste"
+>
+  <ColorSection />
+</DocsLayout>

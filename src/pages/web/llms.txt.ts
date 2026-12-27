@@ -1,19 +1,20 @@
 import type { APIRoute } from 'astro';
-import { aiMandatoryRules, forbiddenDarkSurfaceColors } from '../../data/tokens';
+import { aiMandatoryRules, forbiddenDarkSurfaceColors, mantineBorderCss, semanticTokenCount } from '../../data/tokens';
 
 export const GET: APIRoute = ({ site }) => {
   const origin = site ? site.origin : 'https://design.tinkulabs.com';
   const forbiddenLines = forbiddenDarkSurfaceColors.map((f) => `- ${f.hex}: ${f.reason}`).join('\n');
-  const sharedColorRules = aiMandatoryRules.slice(0, 7).map((r) => `- ${r}`).join('\n');
+  const sharedColorRules = aiMandatoryRules.map((r) => `- ${r}`).join('\n');
 
   const body = `# Tinku Web (Tinku Cobalt · Pure Black) — Tinku Labs
 
-> Especificación para agentes IA al construir portales, documentación y aplicaciones web de Tinku Labs (Astro, Tailwind CSS v4, React). Comparte el 100 % de la paleta Tinku Cobalt + Pure Black con Desktop y Mobile, pero aplica ergonomía y componentes propios de la Web.
+> Especificación para agentes IA al construir portales, documentación y aplicaciones web de Tinku Labs (Astro, Tailwind CSS, React y Mantine). Comparte el 100 % de la paleta Tinku Cobalt + Pure Black con Desktop y Mobile, pero aplica ergonomía y componentes propios de la Web.
 
 ## Canonical Resources
 
-- [Tailwind v4 CSS Tokens](${origin}/web/tokens.css): Hoja CSS lista para importar con @theme inline, escalas 0–9 y los 34 tokens Light/Dark.
-- [Design Tokens JSON](${origin}/desktop/design-tokens.json): Fuente única de verdad cromática compartida por las tres plataformas.
+- [Color y contraste](${origin}/color): Paleta global, validación WCAG AA y mapeo de bordes para Tailwind y Mantine.
+- [Design Tokens JSON](${origin}/design-tokens.json): Fuente única de verdad cromática compartida por las tres plataformas.
+- [Tailwind v4 CSS Tokens](${origin}/web/tokens.css): Hoja CSS lista para importar con @theme inline, escalas 0–9 y los ${semanticTokenCount} tokens Light/Dark.
 - [Official Brand Vector Mark](${origin}/images/tinku-bear.svg): Isotipo oficial del oso de anteojos en SVG.
 - [Web Identity Guide](${origin}/identidad#web): Reglas editoriales, cabeceras, favicons y OpenGraph.
 - [Movimiento y narrativa de producto](${origin}/web/TINKU-WEB-MOTION.md): escenas, resortes, parallax, SVG, móvil, accesibilidad y presentaciones.
@@ -37,7 +38,16 @@ export const GET: APIRoute = ({ site }) => {
 ## Shared Color Contract (Tinku Pure Black & Light)
 
 ${sharedColorRules}
-- Evitar degradados, resplandores (box-shadow azulados) y transparencias azuladas sobre fondos oscuros.
+
+## Mapeo obligatorio de bordes en Web
+
+- Tailwind v4: usa \`border border-line\` o \`border border-default-border\` (ambos resuelven a \`var(--line)\`). Añade \`hover:border-line-strong\` solo a elementos interactivos. En v3, asigna \`theme.extend.colors['default-border']\` a \`var(--line)\`.
+- Mantine: usa los diez valores HEX de \`scales.dark\` como \`theme.colors.dark\`. Carga los tokens CSS con un solo estado de tema (\`data-theme\` o \`data-mantine-color-scheme\`) y coloca este mapeo después de los estilos de Mantine. Si no usas Tailwind, copia solo los bloques de variables de \`/web/tokens.css\`. Usa \`withBorder\` en Paper y Card cuando deban llevar borde. Si personalizas los selectores, aplica las mismas variables a los slots correspondientes con Styles API.
+- Mantén el foco visible con \`--focus\` y respeta los estados de validación de los campos. Si un indicador visual es necesario para identificar un control o su estado, debe alcanzar 3:1 frente a los colores adyacentes.
+
+\`\`\`css
+${mantineBorderCss}
+\`\`\`
 
 ## Forbidden Colors on General Dark Surfaces
 

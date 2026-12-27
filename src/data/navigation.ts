@@ -26,6 +26,12 @@ export const topPlatforms = [
     icon: 'paw',
   },
   {
+    id: 'color',
+    label: 'Color',
+    href: '/color',
+    icon: 'palette',
+  },
+  {
     id: 'desktop',
     label: 'Desktop',
     href: '/desktop',
@@ -46,6 +52,30 @@ export const topPlatforms = [
     icon: 'device-mobile',
     status: 'planned' as const,
   },
+] as const;
+
+export type TopPlatformId = (typeof topPlatforms)[number]['id'];
+
+const colorGuide: NavItem = {
+  label: 'Color y contraste',
+  href: '/color',
+  icon: 'palette',
+  tags: 'paleta hex pure black negro puro obsidiana sillar cobalto glaciar escalas brand dark neutral tokens semánticos light wcag',
+};
+
+export const colorNavGroups: NavGroup[] = [
+  {
+    title: 'Color y contraste',
+    items: [
+      { ...colorGuide, href: '/color#color', sectionId: 'color' },
+      { label: 'Variables base', href: '/color#base', sectionId: 'base', icon: 'palette' },
+      { label: 'Escala Brand', href: '/color#brand', sectionId: 'brand', icon: 'palette' },
+      { label: 'Escala Dark', href: '/color#dark', sectionId: 'dark', icon: 'moon' },
+      { label: 'Tokens semánticos', href: '/color#tokens', sectionId: 'tokens', icon: 'file-code' },
+      { label: 'Bordes en Tailwind y Mantine', href: '/color#bordes', sectionId: 'bordes', icon: 'adjustments-horizontal', tags: 'default-border line line-strong 292929 3a3a3a hover reposo dark.4 paper card input popover appshell' },
+      { label: 'Validación WCAG AA', href: '/color#contraste', sectionId: 'contraste', icon: 'shield-check', tags: 'accesibilidad ratios foco' },
+    ],
+  },
 ];
 
 export const desktopNavGroups: NavGroup[] = [
@@ -64,13 +94,7 @@ export const desktopNavGroups: NavGroup[] = [
   {
     title: 'Fundamentos',
     items: [
-      {
-        label: 'Color y contraste',
-        href: '/desktop#color',
-        sectionId: 'color',
-        icon: 'palette',
-        tags: 'paleta hex tema pure black negro puro obsidiana blanco sillar azul cobalto cian glaciar ia escala brand dark neutral 0-9 tokens semanticos light wcag',
-      },
+      colorGuide,
       {
         label: 'Tipografía y medidas',
         href: '/desktop#tipografia',
@@ -139,6 +163,7 @@ export const webPlatforms: NavGroup = {
   items: [
     { label: 'Landing', href: '/web#landing', icon: 'world', tags: 'movimiento narrativa demo portada web' },
     { label: 'Dashboards', href: '/web/dashboards', icon: 'layout-dashboard', badge: 'Pronto' },
+    colorGuide,
   ],
 };
 
@@ -160,7 +185,7 @@ export const landingChapters = [
 export const webNavGroups: NavGroup[] = [
   {
     ...webPlatforms,
-    items: [{ ...webPlatforms.items[0], sectionId: 'landing' }, webPlatforms.items[1]],
+    items: [{ ...webPlatforms.items[0], sectionId: 'landing' }, ...webPlatforms.items.slice(1)],
   },
   {
     title: 'Guía de landing',
@@ -246,9 +271,30 @@ export const searchItems: SearchItem[] = [
       tags: item.tags ?? '',
     }))
   ),
+  {
+    title: colorGuide.label,
+    section: 'Color global',
+    href: colorGuide.href,
+    icon: colorGuide.icon,
+    tags: colorGuide.tags ?? '',
+  },
+  ...colorNavGroups[0].items.slice(1).map((item) => ({
+    title: item.label,
+    section: 'Color global',
+    href: item.href,
+    icon: item.icon,
+    tags: item.tags ?? '',
+  })),
+  {
+    title: 'Design Tokens JSON',
+    section: 'Color global',
+    href: '/design-tokens.json',
+    icon: 'file-code',
+    tags: 'design-tokens.json descarga fuente canónica paleta global light dark',
+  },
   ...desktopNavGroups.flatMap((g) =>
     g.items
-      .filter((item) => !item.href.startsWith('/identidad'))
+      .filter((item) => item.href.startsWith('/desktop'))
       .map((item) => ({
         title: item.label,
         section: `Desktop · ${g.title}`,
@@ -272,7 +318,7 @@ export const searchItems: SearchItem[] = [
     tags: 'ai implementation rules reglas ia codex claude gemini cursor design-tokens.json ai-guidelines.md llms.txt colores prohibidos pure black',
   },
   ...webNavGroups.flatMap((group) =>
-    group.items.map((item) => ({
+    group.items.filter((item) => item.href.startsWith('/web')).map((item) => ({
       title: item.label,
       section: `Web · ${group.title}`,
       href: item.href,

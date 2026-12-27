@@ -68,7 +68,7 @@ import {
                 </a>
               </div>
 
-              <div data-hero-intro class="mt-6 sm:mt-8 pt-4 sm:pt-5 border-t border-white/30 grid grid-cols-3 gap-2 sm:gap-6 max-w-[480px]">
+              <div data-hero-intro class="mt-6 sm:mt-8 pt-4 sm:pt-5 grid grid-cols-3 gap-2 sm:gap-6 max-w-[480px]">
                 <div>
                   <div class="font-brand text-xl sm:text-2xl font-bold tracking-tight text-sillar tabular-nums">{semanticTokenCount}</div>
                   <div class="text-xs mt-0.5">Tokens semánticos</div>
@@ -213,7 +213,7 @@ import {
 
         <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
           <!-- Featured Desktop Bento Card -->
-          <article class="reveal-card min-w-0 md:col-span-12 lg:col-span-6 group relative overflow-hidden rounded-2xl border border-line-strong bg-surface p-6 sm:p-7 flex flex-col justify-between transition-colors duration-300 hover:border-primary">
+          <article class="reveal-card min-w-0 md:col-span-12 lg:col-span-6 group relative overflow-hidden rounded-2xl border border-line bg-surface p-6 sm:p-7 flex flex-col justify-between transition-colors duration-300 hover:border-line-strong">
             <div class="relative z-10">
               <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
                 <div class="flex items-center gap-3">
@@ -267,7 +267,7 @@ import {
           </article>
 
           <!-- Web Bento Card -->
-          <article class="reveal-card md:col-span-6 lg:col-span-3 rounded-2xl border border-border bg-surface p-6 flex flex-col justify-between transition-colors duration-200 hover:border-track">
+          <article class="reveal-card md:col-span-6 lg:col-span-3 rounded-2xl border border-line bg-surface p-6 flex flex-col justify-between transition-colors duration-200 hover:border-line-strong">
             <div>
               <div class="flex items-center justify-between gap-2 mb-4">
                 <div class="w-10 h-10 rounded-xl bg-raised text-ink flex items-center justify-center">
@@ -294,7 +294,7 @@ import {
           </article>
 
           <!-- Mobile Bento Card -->
-          <article class="reveal-card md:col-span-6 lg:col-span-3 rounded-2xl border border-border bg-surface p-6 flex flex-col justify-between transition-colors duration-200 hover:border-track">
+          <article class="reveal-card md:col-span-6 lg:col-span-3 rounded-2xl border border-line bg-surface p-6 flex flex-col justify-between transition-colors duration-200 hover:border-line-strong">
             <div>
               <div class="flex items-center justify-between gap-2 mb-4">
                 <div class="w-10 h-10 rounded-xl bg-raised text-ink flex items-center justify-center">
@@ -330,7 +330,7 @@ import {
               </h3>
               <p class="!m-0 text-xs sm:text-sm text-muted">
                 Contrato explícito para equipos y agentes IA: las tres plataformas comparten el 100 % de los tokens
-                cromáticos, pero nunca copian la geometría de otra plataforma.
+                cromáticos de <a href="/color">Color y contraste</a>, con geometría propia para cada plataforma.
               </p>
             </div>
             <a href="/llms.txt" target="_blank" rel="noopener" class="t-btn shrink-0 text-xs">
@@ -350,7 +350,7 @@ import {
               </thead>
               <tbody>
                 {platformErgonomicsMatrix.map((row) => (
-                  <tr class="border-b border-line/70 last:border-0 align-top">
+                  <tr class="border-b border-line last:border-0 align-top">
                     <td class="py-3 pr-4 font-semibold text-ink whitespace-nowrap">{row.dimension}</td>
                     <td class="py-3 px-3 text-muted">{row.desktop}</td>
                     <td class="py-3 px-3 text-muted">{row.web}</td>
@@ -370,7 +370,7 @@ import {
           <div>
             <div class="flex items-center justify-between gap-2 mb-2">
               <h3 class="font-brand !mb-0 text-lg font-bold text-ink">Paleta de marca · Tinku Cobalt</h3>
-              <a href="/desktop#color" class="text-xs font-medium text-accent no-underline hover:underline">
+              <a href="/color" class="text-xs font-medium text-accent no-underline hover:underline">
                 Ver escalas y tokens →
               </a>
             </div>
@@ -383,10 +383,10 @@ import {
                 <button
                   type="button"
                   data-copy-value={sw.hex}
-                  class="group rounded-xl border border-border bg-raised/60 p-2 text-left transition-all hover:border-focus hover:-translate-y-0.5 cursor-pointer"
+                  class="group rounded-xl border border-line bg-raised/60 p-2 text-left transition-all hover:border-line-strong hover:-translate-y-0.5 cursor-pointer"
                   title={`Copiar ${sw.hex}`}
                 >
-                  <div class="h-14 w-full rounded-lg border border-black/15" style={`background:${sw.hex};`} />
+                  <div class="h-14 w-full rounded-lg border border-line" style={`background:${sw.hex};`} />
                   <div class="mt-2 px-0.5">
                     <div class="text-xs font-semibold text-ink truncate">{sw.name}</div>
                     <code class="text-[11px]">{sw.hex}</code>
@@ -407,7 +407,7 @@ import {
                     data-copy-value={step.hex}
                     title={`brand.${step.index} · ${step.hex}`}
                     aria-label={`Copiar brand.${step.index}: ${step.hex}`}
-                    class="h-8 rounded-md border border-black/15 transition-transform hover:-translate-y-0.5 cursor-pointer"
+                    class="h-8 rounded-md border border-line transition-[border-color,translate] hover:border-line-strong hover:-translate-y-0.5 cursor-pointer"
                     style={`background:${step.hex};`}
                   />
                 ))}
@@ -418,7 +418,7 @@ import {
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-6 pt-5 border-t border-border">
             <a
               href="/desktop#tipografia"
-              class="rounded-xl border border-border bg-raised/50 p-3.5 no-underline text-ink hover:border-focus transition-colors"
+              class="rounded-xl border border-line bg-raised/50 p-3.5 no-underline text-ink hover:border-line-strong transition-colors"
             >
               <div class="flex items-baseline gap-1.5">
                 <span class="font-brand text-2xl font-bold tracking-tight">Aa</span>
@@ -428,7 +428,7 @@ import {
             </a>
             <a
               href="/desktop#iconos"
-              class="rounded-xl border border-border bg-raised/50 p-3.5 no-underline text-ink hover:border-focus transition-colors"
+              class="rounded-xl border border-line bg-raised/50 p-3.5 no-underline text-ink hover:border-line-strong transition-colors"
             >
               <div class="flex items-center gap-2 text-ink">
                 <Icon name="brand-rust" size={18} />
@@ -439,7 +439,7 @@ import {
             </a>
             <a
               href="/desktop#movimiento"
-              class="rounded-xl border border-border bg-raised/50 p-3.5 no-underline text-ink hover:border-focus transition-colors"
+              class="rounded-xl border border-line bg-raised/50 p-3.5 no-underline text-ink hover:border-line-strong transition-colors"
             >
               <div class="flex items-center gap-2 text-accent">
                 <Icon name="wave-sine" size={18} />
@@ -529,7 +529,6 @@ import {
 
   .home-art-plate {
     padding: clamp(8px, 1.8vw, 22px);
-    border: 1px solid rgb(255 255 255 / 0.24);
     border-radius: 16px;
     background-image:
       linear-gradient(to right, rgb(255 255 255 / 0.08) 1px, transparent 1px),

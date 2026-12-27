@@ -8,7 +8,7 @@
   --color-toolbar: var(--toolbar);
   --color-sidebar: var(--sidebar);
   --color-canvas: var(--canvas);
-  --color-border: var(--border);
+  --color-border: var(--line);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
   --color-surface-hover: var(--surface-hover);
@@ -68,144 +68,12 @@
   --font-brand: "Poppins", "Inter", system-ui, sans-serif;
 }
 
-/* Variables Base Globales y Escalas (0–9) */
-:root {
-  --obsidian: #0B1019;
-  --pure-black: #000000;
-  --sillar: #F4F1E9;
-  --glacier: #73DCFF;
-  --primary: #2455E6;
-  --hover: #3565ED;
-  --pressed: #193EBC;
-
-  /* Escala Brand (0–9) · primaryShade: 6 */
-  --brand-0: #E4ECFF;
-  --brand-1: #C7D7FF;
-  --brand-2: #A8C1FF;
-  --brand-3: #89ABFF;
-  --brand-4: #5984FC;
-  --brand-5: #3565ED;
-  --brand-6: #2455E6;
-  --brand-7: #193EBC;
-  --brand-8: #162F88;
-  --brand-9: #192D59;
-
-  /* Escala Dark Neutral (0–9) · Tinku Pure Black */
-  --dark-0: #F5F7FA;
-  --dark-1: #E4E4E7;
-  --dark-2: #A1A1AA;
-  --dark-3: #858585;
-  --dark-4: #525252;
-  --dark-5: #292929;
-  --dark-6: #191919;
-  --dark-7: #101010;
-  --dark-8: #0C0C0C;
-  --dark-9: #000000;
-}
-
-/* Tinku Cobalt Desktop · Variante Tinku Pure Black (Dark) */
+/* BaseLayout carga la paleta global generada desde design-tokens.json. */
 :root,
-[data-theme="dark"] {
-  /* Superficies y estructura */
-  --background: #000000;
-  --bg: var(--background);
-  --surface: #101010;
-  --raised: #191919;
-  --toolbar: #0C0C0C;
-  --sidebar: #101010;
-  --canvas: #000000;
-  --line: #292929;
-  --border: var(--line);
-  --line-strong: #525252;
-  --surface-hover: #202020;
-  --surface-pressed: #292929;
-
-  /* Texto e interacción */
-  --ink: #F5F7FA;
-  --muted: #A1A1AA;
-  --icon: #E4E4E7;
-  --accent: #89ABFF;
-  --selected: #242424;
-  --selected-ink: #89ABFF;
-  --focus: #89ABFF;
-  --track: #858585;
-  --disabled: #636363;
-
-  /* Navegación principal */
-  --nav-active: #F5F7FA;
-  --nav-active-ink: #0B1019;
-  --nav-hover: #191919;
-  --nav-ink: #E4E4E7;
-
-  /* Botones principales */
-  --primary: #2455E6;
-  --primary-hover: #3565ED;
-  --primary-pressed: #193EBC;
-  --on-primary: #FFFFFF;
-  --hover: var(--primary-hover);
-  --pressed: var(--primary-pressed);
-
-  /* Inteligencia artificial y estados */
-  --ai: #73DCFF;
-  --ai-surface: #101010;
-  --ai-border: #303030;
-  --success: #34D399;
-  --warning: #FBBF24;
-  --danger: #FF626F;
-  --info: #89ABFF;
-  color-scheme: dark;
-}
-
-/* Tinku Cobalt Desktop · Modo Claro (Light) */
+[data-theme="dark"],
 [data-theme="light"] {
-  /* Superficies y estructura */
-  --background: #F7F8FA;
   --bg: var(--background);
-  --surface: #FFFFFF;
-  --raised: #EEF1F6;
-  --toolbar: #FFFFFF;
-  --sidebar: #FFFFFF;
-  --canvas: #F7F8FA;
-  --line: #DCE2EB;
   --border: var(--line);
-  --line-strong: #C5CDD8;
-  --surface-hover: #EEF1F6;
-  --surface-pressed: #E4E8EF;
-
-  /* Texto e interacción */
-  --ink: #0B1019;
-  --muted: #526176;
-  --icon: #526176;
-  --accent: #193EBC;
-  --selected: #E4ECFF;
-  --selected-ink: #193EBC;
-  --focus: #2455E6;
-  --track: #65758A;
-  --disabled: #8A94A3;
-
-  /* Navegación principal (Light: cobalto suave sin bloques negros) */
-  --nav-active: #E4ECFF;
-  --nav-active-ink: #193EBC;
-  --nav-hover: #EEF1F6;
-  --nav-ink: #526176;
-
-  /* Botones principales */
-  --primary: #2455E6;
-  --primary-hover: #3565ED;
-  --primary-pressed: #193EBC;
-  --on-primary: #FFFFFF;
-  --hover: var(--primary-hover);
-  --pressed: var(--primary-pressed);
-
-  /* Inteligencia artificial y estados */
-  --ai: #036A89;
-  --ai-surface: #E4F7FF;
-  --ai-border: #B8E6F5;
-  --success: #05744E;
-  --warning: #895300;
-  --danger: #B5223B;
-  --info: #204CBF;
-  color-scheme: light;
 }
 
 :root .logo-light-only,
@@ -687,7 +555,6 @@ input.t-input:not([type="checkbox"], [type="range"]):disabled {
 .t-badge.brand {
   background: var(--selected);
   color: var(--selected-ink);
-  border-color: var(--line-strong);
 }
 
 .t-badge.ai {

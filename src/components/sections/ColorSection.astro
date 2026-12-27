@@ -1,5 +1,6 @@
 ---
-import Icon from '../../Icon.astro';
+import CodeBlock from '../CodeBlock.astro';
+import Icon from '../Icon.astro';
 import {
   baseColors,
   brandScale,
@@ -7,8 +8,9 @@ import {
   semanticGroups,
   getContrastColor,
   getContrastRatio,
+  mantineBorderCss,
   tokens,
-} from '../../../data/tokens';
+} from '../../data/tokens';
 
 const semanticSections = [
   {
@@ -80,7 +82,16 @@ const wcagChecks = [
     darkRatio: getContrastRatio(tokens.colors.dark.ai, tokens.colors.dark.aiSurface),
     min: 4.5,
   },
+  {
+    pair: '--focus sobre --surface',
+    lightRatio: getContrastRatio(tokens.colors.light.focus, tokens.colors.light.surface),
+    darkRatio: getContrastRatio(tokens.colors.dark.focus, tokens.colors.dark.surface),
+    min: 3,
+  },
 ];
+
+const allChecksPass = wcagChecks.every(({ lightRatio, darkRatio, min }) => lightRatio >= min && darkRatio >= min);
+const { dark, light } = tokens.colors;
 ---
 
 <section id="color" data-spy-section="color" data-spy-label="Color y contraste" class="docs-spy-section">
@@ -88,14 +99,19 @@ const wcagChecks = [
     <div>
       <div class="mb-2 flex items-center gap-2 flex-wrap">
         <span class="t-badge active">Variante Tinku Pure Black</span>
-        <span class="t-badge">WCAG AA verificado</span>
+        <span class="t-badge">{allChecksPass ? 'Pares WCAG AA verificados' : 'Contraste por revisar'}</span>
       </div>
-      <h2 class="t-section-title">Color y contraste</h2>
+      <h1 class="t-section-title">Color y contraste</h1>
       <p>
-        Haz clic en cualquier muestra para copiar su código HEX. Usa el botón de tema en la barra superior para
-        comprobar cómo responden las superficies neutras de <strong>Tinku Pure Black</strong> en Modo Oscuro y la
-        jerarquía clara en Modo Claro.
+        Paleta global de Tinku Cobalt para <a href="/desktop">Desktop</a>, <a href="/web">Web</a> y
+        <a href="/mobile">Mobile</a>. Usa el selector de tema para comparar Light y Dark, y haz clic en cualquier
+        muestra para copiar su HEX.
       </p>
+      <div class="flex flex-wrap gap-2 mt-4">
+        <a class="t-btn" href="#bordes"><Icon name="adjustments-horizontal" /> Reglas de bordes</a>
+        <a class="t-btn" href="/design-tokens.json" download><Icon name="download" /> design-tokens.json</a>
+        <a class="t-btn" href="/llms.txt"><Icon name="terminal-2" /> llms.txt</a>
+      </div>
     </div>
     <div class="inline-flex items-center gap-2 text-xs text-muted px-3 py-1.5 rounded-lg border border-line bg-raised">
       <span class="w-2.5 h-2.5 rounded-full bg-primary shrink-0" />
@@ -104,8 +120,10 @@ const wcagChecks = [
       </span>
     </div>
   </div>
+</section>
 
-  <div aria-labelledby="base-colors-heading">
+<div>
+  <section id="base" data-spy-section="base" data-spy-label="Variables base" aria-labelledby="base-colors-heading">
     <h2 id="base-colors-heading">Variables Base Globales</h2>
     <p class="!mt-0 mb-4">
       Colores corporativos de Tinku Labs junto con <code>--pure-black</code> (<code>#000000</code>). Obsidiana
@@ -121,13 +139,13 @@ const wcagChecks = [
             type="button"
             data-copy-value={c.hex}
             aria-label={`Copiar ${c.name}: ${c.hex}`}
-            class="palette-swatch p-4 sm:p-5 flex flex-col justify-between min-h-[124px] text-left rounded-xl border cursor-pointer"
-            style={`background-color: ${c.hex}; color: ${textColor}; border-color: rgba(128,128,128,0.26);`}
+            class="palette-swatch p-4 sm:p-5 flex flex-col justify-between min-h-[124px] text-left rounded-xl border border-line cursor-pointer"
+            style={`background-color: ${c.hex}; color: ${textColor};`}
           >
             <div class="flex items-start justify-between gap-2 w-full">
               <div>
                 <div class="font-brand font-bold text-base leading-snug">{c.name}</div>
-                <div class="text-xs font-mono opacity-80">{c.variable}</div>
+                <div class="text-xs font-mono">{c.variable}</div>
               </div>
               <span
                 class="text-[11px] font-medium px-2 py-0.5 rounded-md shrink-0"
@@ -138,22 +156,22 @@ const wcagChecks = [
             </div>
             <div class="flex items-center justify-between pt-4 text-xs font-mono font-semibold w-full">
               <span>{c.hex}</span>
-              <span class="opacity-75 text-[11px] font-sans font-medium">Clic para copiar</span>
+              <span class="text-[11px] font-sans font-medium">Clic para copiar</span>
             </div>
           </button>
         );
       })}
     </div>
-  </div>
+  </section>
 
-  <div aria-labelledby="brand-scale-heading">
+  <section id="brand" data-spy-section="brand" data-spy-label="Escala Brand" aria-labelledby="brand-scale-heading">
     <h2 id="brand-scale-heading">Escala Brand (0–9)</h2>
     <p class="!mt-0 mb-4">
       Escala oficial de Azul Cobalto. El índice <code>6</code> (<code>#2455E6</code>) actúa como
       <code>primaryShade</code> para acciones principales.
     </p>
 
-    <div class="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-10 gap-2.5">
+    <div class="grid grid-cols-2 sm:grid-cols-5 xl:grid-cols-10 gap-2.5">
       {brandScale.map((item) => {
         const textColor = getContrastColor(item.hex);
         return (
@@ -162,8 +180,8 @@ const wcagChecks = [
             data-copy-value={item.hex}
             title={`Copiar ${item.hex}`}
             aria-label={`Copiar brand.${item.index}: ${item.hex}`}
-            class="palette-swatch p-3 flex flex-col justify-between min-h-[114px] text-left rounded-xl border cursor-pointer"
-            style={`background-color: ${item.hex}; color: ${textColor}; border-color: rgba(128,128,128,0.24);`}
+            class="palette-swatch p-3 flex flex-col justify-between min-h-[114px] text-left rounded-xl border border-line cursor-pointer"
+            style={`background-color: ${item.hex}; color: ${textColor};`}
           >
             <div class="w-full">
               <div class="font-brand font-bold text-sm leading-tight">brand.{item.index}</div>
@@ -176,21 +194,22 @@ const wcagChecks = [
                 </span>
               )}
             </div>
-            <div class="font-mono text-xs font-semibold opacity-90 pt-3">{item.hex}</div>
+            <div class="font-mono text-xs font-semibold pt-3">{item.hex}</div>
           </button>
         );
       })}
     </div>
-  </div>
+  </section>
 
-  <div aria-labelledby="dark-scale-heading">
+  <section id="dark" data-spy-section="dark" data-spy-label="Escala Dark" aria-labelledby="dark-scale-heading">
     <h2 id="dark-scale-heading">Escala Dark (0–9) · Neutral</h2>
     <p class="!mt-0 mb-4">
-      Escala de grises neutros puros que elimina cualquier tonalidad azulada de la estructura de la aplicación en modo
-      oscuro.
+      Escala neutra de Tinku Pure Black. <code>dark.4</code> y <code>dark.5</code> comparten
+      <code>{dark.line}</code> para conservar los índices de la escala y que Mantine use un borde suave
+      por defecto. En los componentes usa el token semántico <code>--line</code>.
     </p>
 
-    <div class="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-10 gap-2.5">
+    <div class="grid grid-cols-2 sm:grid-cols-5 xl:grid-cols-10 gap-2.5">
       {darkScale.map((item) => {
         const textColor = getContrastColor(item.hex);
         return (
@@ -199,27 +218,27 @@ const wcagChecks = [
             data-copy-value={item.hex}
             title={`${item.token}: ${item.hex}${item.usage ? ` · ${item.usage}` : ''}`}
             aria-label={`Copiar dark.${item.index}: ${item.hex}`}
-            class="palette-swatch p-3 flex flex-col justify-between min-h-[128px] text-left rounded-xl border cursor-pointer"
-            style={`background-color: ${item.hex}; color: ${textColor}; border-color: rgba(128,128,128,0.26);`}
+            class="palette-swatch p-3 flex flex-col justify-between min-h-[128px] text-left rounded-xl border border-line cursor-pointer"
+            style={`background-color: ${item.hex}; color: ${textColor};`}
           >
             <div class="w-full">
               <div class="font-brand font-bold text-sm leading-tight">dark.{item.index}</div>
               {item.usage && (
-                <div class="text-[10px] leading-snug opacity-80 mt-1">{item.usage}</div>
+                <div class="text-[10px] leading-snug mt-1">{item.usage}</div>
               )}
             </div>
-            <div class="font-mono text-xs font-semibold opacity-95 pt-3">{item.hex}</div>
+            <div class="font-mono text-xs font-semibold pt-3">{item.hex}</div>
           </button>
         );
       })}
     </div>
-  </div>
+  </section>
 
-  <div aria-labelledby="semantic-tokens-heading">
+  <section id="tokens" data-spy-section="tokens" data-spy-label="Tokens semánticos" aria-labelledby="semantic-tokens-heading">
     <h2 id="semantic-tokens-heading">Tokens Semánticos Definitivos (Light vs Dark)</h2>
     <p class="!mt-0 mb-5">
       Especificación completa de tokens semánticos que toda implementación e IA debe consumir desde
-      <a href="/desktop/design-tokens.json" target="_blank" rel="noopener"><code>design-tokens.json</code></a>. Haz clic
+      <a href="/design-tokens.json"><code>design-tokens.json</code></a>. Haz clic
       en cualquiera de las dos mitades para copiar su valor HEX.
     </p>
 
@@ -235,7 +254,7 @@ const wcagChecks = [
                 <div class="rounded-xl border border-line bg-surface overflow-hidden flex flex-col">
                   <div class="px-3.5 py-2.5 border-b border-line flex items-center justify-between gap-2">
                     <code class="font-mono text-xs font-semibold !text-ink">{t.variable}</code>
-                    <span class="text-xs text-muted truncate">{t.label}</span>
+                    <span class="text-xs text-muted text-right">{t.label}</span>
                   </div>
                   <div class="grid grid-cols-2 flex-1">
                     <button
@@ -245,17 +264,17 @@ const wcagChecks = [
                       class="p-3.5 text-left flex flex-col justify-between min-h-[76px] transition-opacity hover:opacity-90 cursor-pointer border-0"
                       style={`background-color: ${t.light}; color: ${lightInk};`}
                     >
-                      <span class="text-[10px] font-semibold uppercase tracking-wider opacity-75">Light</span>
+                      <span class="text-[10px] font-semibold uppercase tracking-wider">Light</span>
                       <span class="font-mono text-xs font-semibold pt-2">{t.light}</span>
                     </button>
                     <button
                       type="button"
                       data-copy-value={t.dark}
                       aria-label={`Copiar ${t.variable} Dark: ${t.dark}`}
-                      class="p-3.5 text-left flex flex-col justify-between min-h-[76px] transition-opacity hover:opacity-90 cursor-pointer border-0 border-l"
-                      style={`background-color: ${t.dark}; color: ${darkInk}; border-color: rgba(128,128,128,0.26);`}
+                      class="p-3.5 text-left flex flex-col justify-between min-h-[76px] transition-opacity hover:opacity-90 cursor-pointer border-l border-line"
+                      style={`background-color: ${t.dark}; color: ${darkInk};`}
                     >
-                      <span class="text-[10px] font-semibold uppercase tracking-wider opacity-75">Dark</span>
+                      <span class="text-[10px] font-semibold uppercase tracking-wider">Dark</span>
                       <span class="font-mono text-xs font-semibold pt-2">{t.dark}</span>
                     </button>
                   </div>
@@ -266,8 +285,47 @@ const wcagChecks = [
         </div>
       ))}
     </div>
-  </div>
+  </section>
+</div>
 
+<section id="bordes" data-spy-section="bordes" data-spy-label="Bordes en Tailwind y Mantine">
+  <h2>Bordes en reposo, hover y foco</h2>
+  <div class="t-box space-y-3">
+    <p class="!m-0">
+      <strong><code>--line</code> ({dark.line} Dark / {light.line} Light)</strong> es el único borde por defecto en
+      reposo: <code>1px solid var(--line)</code> para tarjetas, paneles, inputs, modales, tablas y divisores.
+    </p>
+    <p class="!m-0">
+      <strong><code>--line-strong</code> ({dark.lineStrong} Dark / {light.lineStrong} Light)</strong> se reserva
+      para <code>:hover</code> o énfasis puntual, nunca como borde en reposo. Usa <code>--focus</code> para el foco
+      visible por teclado.
+    </p>
+    <p class="!m-0">
+      En Web, mapea <code>Paper</code>, <code>Card</code>, <code>Input</code>, <code>Popover</code>,
+      <code>AppShell</code> y <code>default-border</code> a <code>var(--line)</code> en reposo. Evita
+      <code>#525252</code> y blancos con alta opacidad.
+    </p>
+  </div>
+  <h3 class="mt-5">Tailwind</h3>
+  <p>
+    Importa <a href="/web/tokens.css" download><code>/web/tokens.css</code></a> en Tailwind v4. Usa
+    <code>border border-line</code> o <code>border border-default-border</code> y añade
+    <code>hover:border-line-strong</code> solo en componentes interactivos. En v3 mapea
+    <code>theme.extend.colors['default-border']</code> a <code>var(--line)</code>.
+  </p>
+  <h3 class="mt-5">Mantine</h3>
+  <p>
+    Carga <code>theme.colors.dark</code> con los diez tonos de <code>scales.dark</code> del JSON;
+    <code>dark.4</code> debe quedar en <code>{dark.line}</code>. Aplica el siguiente CSS después de los estilos de
+    Mantine. Usa un solo estado de tema: los tokens CSS reconocen tanto <code>data-theme</code> como
+    <code>data-mantine-color-scheme</code>. Si no usas Tailwind, copia solo los bloques de variables desde
+    <code>/web/tokens.css</code>. Para <code>Paper</code> y <code>Card</code>, activa <code>withBorder</code> cuando
+    el diseño requiera borde.
+  </p>
+  <CodeBlock code={mantineBorderCss} label="Mapeo Mantine · Light y Dark" />
+</section>
+
+<section id="contraste" data-spy-section="contraste" data-spy-label="Validación WCAG AA">
   <h2>Estados, IA y validación de contraste WCAG AA</h2>
   <div class="t-cols">
     <div class="t-box space-y-4">
@@ -277,50 +335,43 @@ const wcagChecks = [
       </div>
       <div class="flex flex-wrap items-center gap-2">
         <span
-          class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-semibold border bg-surface"
-          style="color: var(--success); border-color: var(--line-strong);"
+          class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-semibold border border-line bg-surface text-success"
         >
           <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--success);" />
           Éxito (Success)
         </span>
         <span
-          class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-semibold border bg-surface"
-          style="color: var(--warning); border-color: var(--line-strong);"
+          class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-semibold border border-line bg-surface text-warning"
         >
           <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--warning);" />
           Advertencia (Warning)
         </span>
         <span
-          class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-semibold border bg-surface"
-          style="color: var(--danger); border-color: var(--line-strong);"
+          class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-semibold border border-line bg-surface text-danger"
         >
           <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--danger);" />
           Peligro (Danger)
         </span>
         <span
-          class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-semibold border bg-surface"
-          style="color: var(--info); border-color: var(--line-strong);"
+          class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-semibold border border-line bg-surface text-info"
         >
           <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--info);" />
           Información (Info)
         </span>
       </div>
 
-      <div
-        class="p-4 rounded-xl border space-y-1.5"
-        style="background-color: var(--ai-surface); border-color: var(--ai-border);"
-      >
+      <div class="p-4 rounded-xl border border-line bg-ai-surface space-y-1.5">
         <div class="flex items-center justify-between gap-2 flex-wrap">
           <span class="inline-flex items-center gap-1.5 text-sm font-semibold" style="color: var(--ai);">
             <Icon name="sparkles" size={16} />
             Asistencia IA Destacada
           </span>
-          <span class="text-xs font-mono" style="color: var(--ai);">--ai / --ai-surface / --ai-border</span>
+          <span class="text-xs font-mono text-ai">--ai / --ai-surface / --line</span>
         </div>
         <p class="!m-0 text-xs leading-relaxed !text-ink">
-          En modo Dark, el contenedor de IA utiliza gris neutro <code>#101010</code> (<code>--ai-surface</code>) con
-          borde <code>#303030</code> (<code>--ai-border</code>) y acento Cian Glaciar <code>#73DCFF</code>
-          (<code>--ai</code>), sin fondos azulados ni resplandores.
+          El contenedor de IA usa <code>--ai-surface</code> y acento Cian Glaciar
+          (<code>--ai</code>). El borde en reposo sigue siendo <code>--line</code>;
+          <code>--ai-border</code> se reserva para énfasis específico de IA.
         </p>
       </div>
 
@@ -340,21 +391,22 @@ const wcagChecks = [
     <div class="t-box">
       <div class="flex items-center justify-between gap-2 mb-3">
         <h3 class="!mb-0">Ratios de contraste WCAG AA</h3>
-        <span class="t-badge">Mínimo 4.5:1</span>
+        <span class="t-badge">Texto 4.5:1 · Foco 3:1</span>
       </div>
       <p class="!mt-0 mb-3 text-xs">
-        Valores calculados automáticamente desde <code>design-tokens.json</code> para texto e interacción en ambos
-        temas.
+        Pares calculados desde <code>design-tokens.json</code> para ambos temas. Los bordes sutiles son separadores:
+        si una señal visual es necesaria para identificar un control o su estado, debe alcanzar <strong>3:1</strong>
+        respecto al color adyacente. No dependas solo de <code>--line</code> ni de <code>--line-strong</code>.
       </p>
       <div>
         {wcagChecks.map((item) => (
           <div class="t-spec text-xs">
             <code class="!text-ink">{item.pair}</code>
             <div class="flex items-center gap-2 tabular-nums font-mono">
-              <span class="px-2 py-0.5 rounded bg-raised text-ink" title="Contraste en modo Light">
+              <span class:list={['px-2 py-0.5 rounded bg-raised', item.lightRatio >= item.min ? 'text-ink' : 'text-danger']} title={`Light · mínimo ${item.min}:1`}>
                 ☀️ {item.lightRatio.toFixed(2)}:1
               </span>
-              <span class="px-2 py-0.5 rounded bg-raised text-ink" title="Contraste en modo Dark">
+              <span class:list={['px-2 py-0.5 rounded bg-raised', item.darkRatio >= item.min ? 'text-ink' : 'text-danger']} title={`Dark · mínimo ${item.min}:1`}>
                 🌙 {item.darkRatio.toFixed(2)}:1
               </span>
             </div>
@@ -367,10 +419,11 @@ const wcagChecks = [
 
 <style>
   .palette-swatch {
-    transition: transform 0.16s ease, box-shadow 0.16s ease;
+    transition: border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
   }
 
   .palette-swatch:hover {
+    border-color: var(--line-strong);
     transform: translateY(-2px);
     box-shadow: 0 10px 22px -8px rgba(0, 0, 0, 0.36);
   }

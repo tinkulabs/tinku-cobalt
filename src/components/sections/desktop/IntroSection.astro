@@ -29,17 +29,17 @@ import { tokens } from '../../../data/tokens';
 
   <h2>Fundamentos</h2>
   <div class="t-tiles">
-    <a href="#color" class="t-tile">
+    <a id="color" href="/color" class="t-tile">
       <div class="t-tile-head px-4">
         {tokens.brand.map((c) => (
           <span
-            class="rounded-md border border-[#88888855]"
+            class="rounded-md border border-line"
             style={`width:19%;height:64px;background:${c};display:inline-block;`}
           />
         ))}
       </div>
       <div class="t-tile-foot">
-        <span>Color y contraste</span>
+        <span>Color y contraste · Paleta global</span>
         <Icon name="arrow-right" size={18} />
       </div>
     </a>

@@ -1,13 +1,13 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 import Icon from '../components/Icon.astro';
-import type { NavGroup } from '../data/navigation';
+import type { NavGroup, TopPlatformId } from '../data/navigation';
 import { figmaUrl } from '../data/tokens';
 
 interface Props {
   title: string;
   description?: string;
-  activeSection: 'identidad' | 'desktop' | 'web' | 'mobile';
+  activeSection: Exclude<TopPlatformId, 'overview'>;
   brandSub: string;
   navGroups: NavGroup[];
   breadcrumbSection: string;

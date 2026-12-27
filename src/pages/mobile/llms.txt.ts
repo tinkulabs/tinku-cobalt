@@ -1,9 +1,10 @@
 import type { APIRoute } from 'astro';
-import { forbiddenDarkSurfaceColors } from '../../data/tokens';
+import { aiMandatoryRules, forbiddenDarkSurfaceColors } from '../../data/tokens';
 
 export const GET: APIRoute = ({ site }) => {
   const origin = site ? site.origin : 'https://design.tinkulabs.com';
   const forbiddenLines = forbiddenDarkSurfaceColors.map((f) => `- ${f.hex}: ${f.reason}`).join('\n');
+  const ruleLines = aiMandatoryRules.map((rule) => `- ${rule}`).join('\n');
 
   const body = `# Tinku Mobile (Tinku Cobalt · Pure Black) — Tinku Labs
 
@@ -11,7 +12,8 @@ export const GET: APIRoute = ({ site }) => {
 
 ## Canonical Resources
 
-- [Design Tokens JSON](${origin}/desktop/design-tokens.json): Fuente única de verdad cromática (Pure Black OLED #000000 en Dark y #F7F8FA / #FFFFFF en Light).
+- [Color y contraste](${origin}/color): Paleta global y validación WCAG AA.
+- [Design Tokens JSON](${origin}/design-tokens.json): Fuente única de verdad cromática para Desktop, Web y Mobile.
 - [Official Brand Vector Mark](${origin}/images/tinku-bear.svg): Isotipo oficial del oso de anteojos (usar solo la cabeza sin texto en barras e íconos móviles).
 - [Mobile Identity Guide](${origin}/identidad#mobile): Íconos adaptativos (Android safe zone 66 %), splash screen y navegación táctil.
 
@@ -21,7 +23,11 @@ export const GET: APIRoute = ({ site }) => {
 - Primary Navigation: Bottom tab bar (3 to 5 destinations) reachable with one thumb, respecting OS safe areas.
 - Panels & Properties: Draggable bottom sheets and stacked full-screen views; never use Desktop side inspectors.
 - Brand Signature: Use the spectacled bear head alone without wordmark in compact mobile bars; keep app launcher names <= 12 characters (e.g. "Tinku PDF").
-- Dark Mode OLED: Root background and canvas must be Pure Black #000000, cards/sheets #101010, elevated sheets #191919, dividers #292929, primary action Cobalt #2455E6, AI camera/OCR tools Glacier #73DCFF.
+- Dark Mode OLED: usa --background y --canvas para el fondo y el lienzo, --surface para tarjetas y sheets, y --raised para sheets elevadas. Usa --primary para la acción principal y --ai para cámara/OCR con IA.
+
+## Reglas cromáticas compartidas
+
+${ruleLines}
 
 ## Forbidden Colors on General Dark Surfaces
 

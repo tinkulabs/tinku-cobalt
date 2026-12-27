@@ -11,13 +11,13 @@ import Icon from '../components/Icon.astro';
 import PageMetadata from '../components/PageMetadata.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import TinkuLogo from '../components/TinkuLogo.astro';
-import { topPlatforms, searchItems } from '../data/navigation';
-import { figmaUrl } from '../data/tokens';
+import { topPlatforms, searchItems, type TopPlatformId } from '../data/navigation';
+import { figmaUrl, generateWebPaletteCss } from '../data/tokens';
 
 interface Props {
   title: string;
   description?: string;
-  activeSection?: 'overview' | 'identidad' | 'desktop' | 'web' | 'mobile';
+  activeSection?: TopPlatformId;
   brandSub?: string;
   hasSidebar?: boolean;
   breadcrumbs?: { name: string; href: string }[];
@@ -38,6 +38,7 @@ const {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style is:inline set:html={generateWebPaletteCss()} />
     <PageMetadata title={title} description={description} breadcrumbs={breadcrumbs} />
     <ClientRouter fallback="swap" />
     <script is:inline>
@@ -101,7 +102,7 @@ const {
             aria-current={activeSection === platform.id ? 'page' : undefined}
           >
             {platform.label}
-            {platform.status === 'planned' && <span class="sr-only"> (próximamente)</span>}
+            {'status' in platform && platform.status === 'planned' && <span class="sr-only"> (próximamente)</span>}
           </a>
         ))}
       </nav>
@@ -145,7 +146,7 @@ const {
         id="tinku-search-input"
         type="search"
         class="t-input w-full mb-3"
-        placeholder="Identidad, Desktop, Rust, iced, botones, iconos…"
+        placeholder="Color, bordes, Identidad, Rust, botones, iconos…"
         aria-label="Buscar"
       />
       <div id="tinku-search-results" class="flex flex-col gap-1 max-h-[340px] overflow-auto"></div>
@@ -174,14 +175,12 @@ const {
     />
 
     <script>
-      import type { SearchItem } from '../data/navigation';
+      import { topPlatforms, type SearchItem } from '../data/navigation';
       import { initSiteMotion } from '../scripts/site-motion';
 
       let toastTimer: number | undefined;
       let stopSiteMotion: (() => void) | undefined;
       let entranceDirection: 'forward' | 'back' | undefined;
-
-      const ROUTE_ORDER = ['/', '/identidad', '/desktop', '/web', '/mobile'];
 
       function prefersReducedMotion() {
         return (
@@ -192,7 +191,7 @@ const {
 
       function normalizeRoute(pathname: string): string {
         const clean = pathname.replace(/\/$/, '') || '/';
-        for (const base of ROUTE_ORDER) {
+        for (const { href: base } of topPlatforms) {
           if (base !== '/' && (clean === base || clean.startsWith(`${base}/`))) {
             return base;
           }

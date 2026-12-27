@@ -6,6 +6,7 @@ import {
   brandScale,
   darkScale,
   forbiddenDarkSurfaceColors,
+  semanticTokenCount,
 } from '../../data/tokens';
 
 export const GET: APIRoute = ({ site }) => {
@@ -40,7 +41,8 @@ export const GET: APIRoute = ({ site }) => {
 ## Canonical Resources
 
 - [Desktop Design Guide](${origin}/desktop): Documentación interactiva completa, componentes, Tinku PDF, Tinku Encoder, Tinku Stream y módulo Rust.
-- [Design Tokens JSON](${origin}/desktop/design-tokens.json): Fuente única de verdad legible por máquina con variables base, escalas 0–9, los 34 tokens semánticos Light/Dark y reglas de validación.
+- [Color y contraste](${origin}/color): Paleta global para Desktop, Web y Mobile, con validación WCAG AA.
+- [Design Tokens JSON](${origin}/design-tokens.json): Fuente única de verdad legible por máquina con variables base, escalas 0–9, los ${semanticTokenCount} tokens semánticos Light/Dark y reglas de implementación.
 - [Raw Rust Tokens Module](${origin}/desktop/tinku.rs): Módulo Rust tipado con SemanticPalette y test unitario WCAG AA listo para descargar.
 - [AI Implementation Guidelines](${origin}/desktop/AI-GUIDELINES.md): Especificación técnica en Markdown para implementar temas, estados, barra integrada de 46 px y widgets en Rust + iced 0.14.
 - [Tinku Labs Rust Skills](https://github.com/tinkulabs/tinkulabs-rust-skills): Agent Skills oficiales (rust-project-structuring para inicializar el workspace desktop/engine/platform y tinku-iced-ui para pantallas Iced).

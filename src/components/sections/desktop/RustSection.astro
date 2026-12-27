@@ -24,7 +24,8 @@ const rustTokensSource = generateRustTokensModule();
 const aiAgentPrompt = `Implementa la interfaz en Rust + iced 0.14 siguiendo estrictamente el sistema de diseño Tinku Cobalt Desktop (variante Tinku Pure Black).
 
 Fuentes de verdad obligatorias:
-- https://design.tinkulabs.com/desktop/design-tokens.json
+- https://design.tinkulabs.com/color
+- https://design.tinkulabs.com/design-tokens.json
 - https://design.tinkulabs.com/desktop/tinku.rs
 - https://design.tinkulabs.com/desktop/AI-GUIDELINES.md
 - https://design.tinkulabs.com/desktop/llms.txt
@@ -138,7 +139,7 @@ Reglas innegociables:
 
   <h2>5. Módulo completo tinku.rs (con test WCAG AA)</h2>
   <p>
-    Generado desde <a href="/desktop/design-tokens.json" target="_blank" rel="noopener"><code>design-tokens.json</code></a>
+    Generado desde <a href="/design-tokens.json" target="_blank" rel="noopener"><code>design-tokens.json</code></a>
     y disponible para descarga directa en
     <a href="/desktop/tinku.rs" target="_blank" rel="noopener"><code>/desktop/tinku.rs</code></a>. Incluye verificación
     unitaria con <code>Color::relative_contrast</code> para validar contraste en <code>cargo test</code>.
@@ -166,7 +167,7 @@ Reglas innegociables:
     <!-- Machine-readable source links (4 endpoints) -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 my-5">
       <a
-        href="/desktop/design-tokens.json"
+        href="/design-tokens.json"
         target="_blank"
         rel="noopener"
         class="t-box !p-4 no-underline hover:border-line-strong transition-colors flex flex-col justify-between gap-2"

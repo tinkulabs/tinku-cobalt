@@ -51,7 +51,8 @@
     .tools { display:flex; align-items:center; gap:clamp(.7rem,2vw,2rem) }
     .tools > * { display:inline-flex; align-items:center; min-height:44px; gap:.45rem }
     .tools button:hover,.tools a:hover,footer a:hover { color:var(--accent) }
-    .tools select { height:38px; border:1px solid var(--line-strong); border-radius:.65rem; padding:0 .55rem; background:var(--surface) }
+    .tools select { height:38px; border:1px solid var(--line); border-radius:.65rem; padding:0 .55rem; background:var(--surface) }
+    .tools select:hover { border-color:var(--line-strong) }
     .tools input { accent-color:var(--primary); width:1rem; height:1rem }
     .tools label { cursor:pointer; white-space:nowrap }
     .compact { display:none }
@@ -122,7 +123,7 @@
     .section h2 { margin:1.2rem 0; line-height:1.05; max-width:17ch }
     .section .wrap { position:relative; z-index:1 }
     .steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.15rem; list-style:none; margin-top:clamp(2rem,4vw,4rem); font-variant-numeric:tabular-nums }
-    .steps li { border-top:1px solid var(--line-strong); padding:1.75rem 1.25rem 1rem 0 }
+    .steps li { border-top:1px solid var(--line); padding:1.75rem 1.25rem 1rem 0 }
     .steps strong { display:block; font:400 clamp(3rem,5vw,5rem)/1 var(--sans); letter-spacing:-.075em; color:var(--accent); margin-bottom:2.5rem }
     h3 { font:700 clamp(1.35rem,1.8vw,1.75rem)/1.15 var(--brand); letter-spacing:-.045em; margin-bottom:.8rem }
     /* ParallaxSection de la home: el halo nace fuera del borde de la sección. */
@@ -153,7 +154,7 @@
     .resources a:is(:hover,:focus-visible) span { transform:rotate(45deg) }
     .resources a:is(:hover,:focus-visible) { color:var(--accent) }
     .panel { padding:clamp(2rem,5vw,5rem); border-radius:1.6rem; background:var(--surface); border:1px solid var(--line); transition:border-color .26s }
-    .panel:is(:hover,:focus-within) { border-color:var(--line-strong) }
+    .panel:hover { border-color:var(--line-strong) }
     .panel .button { flex-shrink:0 }
     footer { font-size:.85rem; padding:1.5rem 0; color:var(--muted) }
     footer a:hover { text-decoration:underline; text-underline-offset:4px }
